@@ -82,7 +82,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "status": {
@@ -198,7 +197,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "priority": {
@@ -434,7 +432,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "priority": {
@@ -1288,7 +1285,7 @@
       "type": "object"
     },
     "identity.v1.IssuedSession": {
-      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer \u003ctoken\u003e\".",
+      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer <token>\".",
       "properties": {
         "expires_at": {
           "format": "date-time",
@@ -1751,7 +1748,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "payout": {
@@ -1761,7 +1757,6 @@
           "type": "string"
         },
         "player_id": {
-          "format": "uint64",
           "type": "string"
         },
         "possible_win": {
@@ -2922,7 +2917,7 @@
     }
   },
   "info": {
-    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer \u003ctoken\u003e`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
+    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer <token>`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
     "title": "Back-office API",
     "version": "v1"
   },
@@ -6371,7 +6366,6 @@
             "type": "string"
           },
           {
-            "format": "uint64",
             "in": "query",
             "name": "player_id",
             "required": false,
@@ -6568,6 +6562,37 @@
           "sportsbook.v1.SportsbookAdminService"
         ]
       }
+    },
+    "/v1/casino/providers/{provider_uuid}/games/enable": {
+      "post": {
+        "operationId": "casino.v1.CasinoOperatorAdminService.EnableBrandProviderGames",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider_uuid",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/casino.v1.OperationResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "Enables every synchronized game for the provider on the gateway-resolved brand.",
+        "tags": [
+          "casino.v1.CasinoOperatorAdminService"
+        ]
+      }
     }
   },
   "produces": [
@@ -6581,7 +6606,7 @@
   ],
   "securityDefinitions": {
     "bearer": {
-      "description": "`Bearer \u003ctoken\u003e`, the token login returns.",
+      "description": "`Bearer <token>`, the token login returns.",
       "in": "header",
       "name": "Authorization",
       "type": "apiKey"

@@ -45,6 +45,7 @@ const (
 	CasinoOperatorAdminService_ConfigureOperatorLimits_FullMethodName   = "/casino.v1.CasinoOperatorAdminService/ConfigureOperatorLimits"
 	CasinoOperatorAdminService_ConfigureBrandLimits_FullMethodName      = "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits"
 	CasinoOperatorAdminService_ConfigureBrandGameLimits_FullMethodName  = "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits"
+	CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName  = "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames"
 )
 
 // CasinoOperatorAdminServiceClient is the client API for CasinoOperatorAdminService service.
@@ -100,6 +101,8 @@ type CasinoOperatorAdminServiceClient interface {
 	// ConfigureBrandGameLimits sets one game's limits for a brand in a currency, overriding
 	// the brand's and the operator's.
 	ConfigureBrandGameLimits(ctx context.Context, in *ConfigureBrandGameLimitsRequest, opts ...grpc.CallOption) (*GameLimitsResponse, error)
+	// EnableBrandProviderGames enables every synchronized game for the provider on the resolved brand.
+	EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error)
 }
 
 type casinoOperatorAdminServiceClient struct {
@@ -300,6 +303,16 @@ func (c *casinoOperatorAdminServiceClient) ConfigureBrandGameLimits(ctx context.
 	return out, nil
 }
 
+func (c *casinoOperatorAdminServiceClient) EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CasinoOperatorAdminServiceServer is the server API for CasinoOperatorAdminService service.
 // All implementations must embed UnimplementedCasinoOperatorAdminServiceServer
 // for forward compatibility.
@@ -353,6 +366,7 @@ type CasinoOperatorAdminServiceServer interface {
 	// ConfigureBrandGameLimits sets one game's limits for a brand in a currency, overriding
 	// the brand's and the operator's.
 	ConfigureBrandGameLimits(context.Context, *ConfigureBrandGameLimitsRequest) (*GameLimitsResponse, error)
+	EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error)
 	mustEmbedUnimplementedCasinoOperatorAdminServiceServer()
 }
 
@@ -419,6 +433,9 @@ func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureBrandLimits(contex
 }
 func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureBrandGameLimits(context.Context, *ConfigureBrandGameLimitsRequest) (*GameLimitsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConfigureBrandGameLimits not implemented")
+}
+func (UnimplementedCasinoOperatorAdminServiceServer) EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EnableBrandProviderGames not implemented")
 }
 func (UnimplementedCasinoOperatorAdminServiceServer) mustEmbedUnimplementedCasinoOperatorAdminServiceServer() {
 }
@@ -784,6 +801,21 @@ func _CasinoOperatorAdminService_ConfigureBrandGameLimits_Handler(srv interface{
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CasinoOperatorAdminService_EnableBrandProviderGames_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{Server: srv, FullMethod: CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, req.(*ProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CasinoOperatorAdminService_ServiceDesc is the grpc.ServiceDesc for CasinoOperatorAdminService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -866,6 +898,10 @@ var CasinoOperatorAdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ConfigureBrandGameLimits",
 			Handler:    _CasinoOperatorAdminService_ConfigureBrandGameLimits_Handler,
+		},
+		{
+			MethodName: "EnableBrandProviderGames",
+			Handler:    _CasinoOperatorAdminService_EnableBrandProviderGames_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

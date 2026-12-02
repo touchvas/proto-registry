@@ -19,6 +19,8 @@ message SelectionRequest {
   string market_id = 2;
   string outcome_id = 3;
   string specifier = 4;
+  // Decimal odds displayed to the player by the UI.
+  string odds = 5;
 }
 
 message PricedSelection {
@@ -40,6 +42,8 @@ message PlaceBetRequest {
   string stake = 2;
   string source = 3;
   repeated SelectionRequest selections = 4;
+  // Accept any higher or lower odds returned by final ValidateBetSlip validation.
+  bool accept_odds_change = 5;
 }
 
 message BetPlacement {
@@ -71,7 +75,7 @@ message PlayerListBetsRequest {
 
 message AdminListBetsRequest {
   string brand_id = 1;
-  uint64 player_id = 2;
+  string player_id = 2;
   string placement_status = 3;
   string settlement_status = 4;
   uint32 page = 5;
@@ -83,9 +87,9 @@ message BetSummary {
   string operation_id = 2;
   string bet_uuid = 3;
   string reference = 4;
-  uint64 operator_id = 5;
+  string operator_id = 5;
   string brand_id = 6;
-  uint64 player_id = 7;
+  string player_id = 7;
   string placement_status = 8;
   string settlement_status = 9;
   string bet_type = 10;
@@ -121,7 +125,7 @@ message PlayerGetBetslipRequest {
 }
 
 message AdminGetBetslipRequest {
-  // Zero searches every brand owned by this operator deployment.
+  // Empty searches every brand owned by this operator deployment.
   string brand_id = 1;
   string identifier = 2;
 }

@@ -98,7 +98,7 @@
       "type": "object"
     },
     "casino.v1.CasinoPublicService.LaunchGameBody": {
-      "description": "A real-money launch is the session's player: casino-service takes the player from the\nAuthorization header's token, so the request names neither the player nor the token.",
+      "description": "Launch context resolved and forwarded by the trusted gateway.",
       "properties": {
         "country": {
           "type": "string"
@@ -114,6 +114,15 @@
           "type": "string"
         },
         "language": {
+          "type": "string"
+        },
+        "brand_id": {
+          "type": "string"
+        },
+        "player_id": {
+          "type": "string"
+        },
+        "player_token": {
           "type": "string"
         }
       },
@@ -154,7 +163,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "priority": {
@@ -442,7 +450,7 @@
       "type": "object"
     },
     "identity.v1.IssuedSession": {
-      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer \u003ctoken\u003e\".",
+      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer <token>\".",
       "properties": {
         "expires_at": {
           "format": "date-time",
@@ -956,7 +964,6 @@
           "type": "string"
         },
         "operator_id": {
-          "format": "uint64",
           "type": "string"
         },
         "payout": {
@@ -966,7 +973,6 @@
           "type": "string"
         },
         "player_id": {
-          "format": "uint64",
           "type": "string"
         },
         "possible_win": {
@@ -1476,6 +1482,10 @@
         },
         "stake": {
           "type": "string"
+        },
+        "accept_odds_change": {
+          "description": "Accept the final current price when it differs from the submitted odds.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -1545,6 +1555,10 @@
           "type": "string"
         },
         "specifier": {
+          "type": "string"
+        },
+        "odds": {
+          "description": "Odds displayed to the player and checked against ValidateBetSlip.current_price.",
           "type": "string"
         }
       },
@@ -1951,7 +1965,7 @@
     }
   },
   "info": {
-    "description": "What the player apps call, through api-gateway-service's player profile. Send `X-Brand-Code` (the brand's code, e.g. betxyz-ke) on every request, and `Authorization: Bearer \u003ctoken\u003e` once logged in.\n\n",
+    "description": "What the player apps call, through api-gateway-service's player profile. Send `X-Brand-Code` (the brand's code, e.g. betxyz-ke) on every request, and `Authorization: Bearer <token>` once logged in.\n\n",
     "title": "Player API",
     "version": "v1"
   },
@@ -1999,6 +2013,14 @@
         "summary": "ListCategories returns the brand's active categories, in the brand's priority order.",
         "tags": [
           "casino.v1.CasinoPublicService"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          }
         ]
       }
     },
@@ -2006,6 +2028,12 @@
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListGames",
         "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -2092,7 +2120,7 @@
             }
           }
         },
-        "summary": "LaunchGame returns the provider's URL that opens the game. A real-money launch needs the\nplayer's session (Authorization: Bearer \u003ctoken\u003e); a demo launch (demo true) needs none.",
+        "summary": "LaunchGame returns the provider's URL that opens the game. A real-money launch needs the\nplayer's session (Authorization: Bearer <token>); a demo launch (demo true) needs none.",
         "tags": [
           "casino.v1.CasinoPublicService"
         ]
@@ -2111,6 +2139,12 @@
           {
             "in": "query",
             "name": "currency",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "brand_id",
             "required": false,
             "type": "string"
           }
@@ -2155,6 +2189,14 @@
         "summary": "ListProviders returns the brand's active providers, in the brand's priority order.",
         "tags": [
           "casino.v1.CasinoPublicService"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          }
         ]
       }
     },
@@ -2858,7 +2900,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": "Only these market types, by ID or slug (e.g. \"1\", \"1x2\", \"totals\"). Repeat the query\nparameter for several: market_type=1x2\u0026market_type=totals.",
+            "description": "Only these market types, by ID or slug (e.g. \"1\", \"1x2\", \"totals\"). Repeat the query\nparameter for several: market_type=1x2&market_type=totals.",
             "in": "query",
             "items": {
               "type": "string"
@@ -3101,7 +3143,7 @@
   ],
   "securityDefinitions": {
     "bearer": {
-      "description": "`Bearer \u003ctoken\u003e`, the token login returns.",
+      "description": "`Bearer <token>`, the token login returns.",
       "in": "header",
       "name": "Authorization",
       "type": "apiKey"

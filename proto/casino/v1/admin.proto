@@ -119,6 +119,12 @@ service CasinoOperatorAdminService {
     };
   }
 
+  // EnableBrandProviderGames enables every synchronized catalogue game for the provider on
+  // the gateway-resolved brand. Per-game names and other presentation fields are not needed.
+  rpc EnableBrandProviderGames(ProviderRequest) returns (OperationResponse) {
+    option (google.api.http) = {post: "/v1/casino/providers/{provider_uuid}/games/enable"};
+  }
+
   // RemoveBrandGame removes a game from a brand's lobby. The provider's game stays.
   rpc RemoveBrandGame(BrandGameRequest) returns (OperationResponse) {
     option (google.api.http) = {delete: "/v1/casino/brands/{brand_id}/games/{game_uuid}"};

@@ -22,7 +22,7 @@ service SportsbookAdminService {
 
   // GetBetslip returns one bet with its events and selections, its risk decision and its
   // wallet references. identifier is the bet's UUID, its public reference or its operation
-  // ID; brand_id 0 searches every brand of the operator.
+  // ID; an empty brand_id searches every brand of the operator.
   rpc GetBetslip(AdminGetBetslipRequest) returns (GetBetslipResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/bets/{identifier}"};
   }

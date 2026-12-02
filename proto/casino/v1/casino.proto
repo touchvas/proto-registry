@@ -16,7 +16,7 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/casino/v1;casinov
 
 message EmptyRequest {}
 
-message ProviderRequest { string provider_uuid = 1; }
+message ProviderRequest {string provider_uuid = 1;}
 
 message BrandProviderRequest {
   string brand_id = 1;
@@ -28,22 +28,14 @@ message BrandGameRequest {
   string game_uuid = 2;
 }
 
-// The player API's requests carry no brand: api-gateway-service resolves it from the player's
-// token, the site's domain or the app's X-Brand-Code and passes it to casino-service, which
-// ignores any brand a client names. Its fields are reserved so their numbers aren't reused.
-message ListPublicProvidersRequest {
-  reserved 1;
-  reserved "brand_id";
-}
+// api-gateway-service resolves the trusted brand and forwards it as metadata. A supplied
+// brand_id is retained for compatibility and must match the gateway-resolved platform UUID.
+message ListPublicProvidersRequest {string brand_id = 1;}
 
-message ListPublicCategoriesRequest {
-  reserved 1;
-  reserved "brand_id";
-}
+message ListPublicCategoriesRequest {string brand_id = 1;}
 
 message ListPublicGamesRequest {
-  reserved 1;
-  reserved "brand_id";
+  string brand_id = 1;
   string provider_uuid = 2;
   string category_uuid = 3;
   string search = 4;
@@ -52,19 +44,18 @@ message ListPublicGamesRequest {
 }
 
 message GetEffectiveGameLimitsRequest {
-  reserved 1;
-  reserved "brand_id";
+  string brand_id = 1;
   string game_uuid = 2;
   string currency = 3;
 }
 
-// A real-money launch is the session's player: casino-service takes the player from the
-// Authorization header's token, so the request names neither the player nor the token.
+// A real-money launch is still authenticated from the forwarded Authorization metadata.
+// player_id and player_token remain for compatibility and are checked against that session.
 message LaunchGameRequest {
-  reserved 1, 3, 4;
-  reserved "brand_id", "player_id", "player_token";
+  string brand_id = 1;
   string game_uuid = 2;
-  // The player's currency; a real-money launch in another currency is refused.
+  string player_id = 3;
+  string player_token = 4;
   string currency = 5;
   bool demo = 6;
   string country = 7;
@@ -74,8 +65,10 @@ message LaunchGameRequest {
 
 message SyncProviderGamesRequest {
   string provider_uuid = 1;
-  string brand_id = 2;
-  uint32 batch_size = 3;
+  // Deprecated: brand is resolved from trusted gateway metadata.
+  string brand_id = 2 [deprecated = true];
+  // Deprecated: synchronization always retrieves the complete catalogue.
+  uint32 batch_size = 3 [deprecated = true];
 }
 
 message CreateBrandRequest {
@@ -124,7 +117,7 @@ message CreateCategoryRequest {
   string status = 5;
 }
 
-message ListAdminCategoriesRequest { string brand_id = 1; }
+message ListAdminCategoriesRequest {string brand_id = 1;}
 
 message UpdateCategoryRequest {
   string brand_id = 1;
@@ -181,7 +174,7 @@ message ConfigureBrandGameLimitsRequest {
 message Brand {
   uint64 id = 1;
   string uuid = 2;
-  uint64 operator_id = 3;
+  string operator_id = 3;
   string brand_id = 4;
   string name = 5;
   string status = 6;
@@ -210,7 +203,7 @@ message Provider {
 message BrandProviderAccount {
   uint64 id = 1;
   string provider_account_uuid = 2;
-  uint64 operator_id = 3;
+  string operator_id = 3;
   string brand_id = 4;
   uint64 provider_id = 5;
   string provider_uuid = 6;
@@ -239,7 +232,7 @@ message Game {
 message Category {
   uint64 id = 1;
   string uuid = 2;
-  uint64 operator_id = 3;
+  string operator_id = 3;
   string brand_id = 4;
   string name = 5;
   string image_url = 6;
@@ -283,19 +276,19 @@ message BrandGamePage {
   uint64 total = 4;
 }
 
-message OperationResult { bool completed = 1; }
+message OperationResult {bool completed = 1;}
 
-message BrandResponse { int32 status_code = 1; string status_description = 2; Brand data = 3; }
-message BrandsResponse { int32 status_code = 1; string status_description = 2; repeated Brand data = 3; }
-message AvailableProvidersResponse { int32 status_code = 1; string status_description = 2; repeated AvailableProvider data = 3; }
-message ProvidersResponse { int32 status_code = 1; string status_description = 2; repeated Provider data = 3; }
-message BrandProviderResponse { int32 status_code = 1; string status_description = 2; BrandProviderAccount data = 3; }
-message GamesResponse { int32 status_code = 1; string status_description = 2; repeated Game data = 3; }
-message CategoryResponse { int32 status_code = 1; string status_description = 2; Category data = 3; }
-message CategoriesResponse { int32 status_code = 1; string status_description = 2; repeated Category data = 3; }
-message BrandGameResponse { int32 status_code = 1; string status_description = 2; BrandGame data = 3; }
-message BrandGamesResponse { int32 status_code = 1; string status_description = 2; BrandGamePage data = 3; }
-message GameLimitsResponse { int32 status_code = 1; string status_description = 2; GameLimits data = 3; }
-message SyncGamesResponse { int32 status_code = 1; string status_description = 2; SyncResult data = 3; }
-message LaunchGameResponse { int32 status_code = 1; string status_description = 2; LaunchResult data = 3; }
-message OperationResponse { int32 status_code = 1; string status_description = 2; OperationResult data = 3; }
+message BrandResponse {int32 status_code = 1; string status_description = 2; Brand data = 3;}
+message BrandsResponse {int32 status_code = 1; string status_description = 2; repeated Brand data = 3;}
+message AvailableProvidersResponse {int32 status_code = 1; string status_description = 2; repeated AvailableProvider data = 3;}
+message ProvidersResponse {int32 status_code = 1; string status_description = 2; repeated Provider data = 3;}
+message BrandProviderResponse {int32 status_code = 1; string status_description = 2; BrandProviderAccount data = 3;}
+message GamesResponse {int32 status_code = 1; string status_description = 2; repeated Game data = 3;}
+message CategoryResponse {int32 status_code = 1; string status_description = 2; Category data = 3;}
+message CategoriesResponse {int32 status_code = 1; string status_description = 2; repeated Category data = 3;}
+message BrandGameResponse {int32 status_code = 1; string status_description = 2; BrandGame data = 3;}
+message BrandGamesResponse {int32 status_code = 1; string status_description = 2; BrandGamePage data = 3;}
+message GameLimitsResponse {int32 status_code = 1; string status_description = 2; GameLimits data = 3;}
+message SyncGamesResponse {int32 status_code = 1; string status_description = 2; SyncResult data = 3;}
+message LaunchGameResponse {int32 status_code = 1; string status_description = 2; LaunchResult data = 3;}
+message OperationResponse {int32 status_code = 1; string status_description = 2; OperationResult data = 3;}

@@ -58,7 +58,7 @@ message ValidateProviderConfigResponse {
 message LaunchGameRequest {
   string request_id = 1;
   reserved 2, 3;
-  uint64 operator_id = 4;
+  string operator_id = 4;
   string brand_id = 5;
   // Required only when demo is false.
   string player_id = 6;
@@ -79,14 +79,15 @@ message LaunchGameRequest {
 }
 
 message LaunchGameResponse {
-  reserved 1, 2, 4;
+  reserved 1, 2;
   string launch_url = 3;
+  string provider_uuid = 4;
 }
 
 message GetGamesRequest {
   string request_id = 1;
   reserved 2, 3;
-  uint64 operator_id = 4;
+  string operator_id = 4;
   string brand_id = 5;
   uint32 page = 6;
   uint32 per_page = 7;
@@ -122,7 +123,7 @@ message GetGamesResponse {
 message SyncGamesRequest {
   string request_id = 1;
   string provider_uuid = 2;
-  uint64 operator_id = 3;
+  string operator_id = 3;
   string brand_id = 4;
   google.protobuf.Struct provider_config = 5;
   // Provider page size and streamed batch size. Defaults to 200; maximum 500.
@@ -154,7 +155,7 @@ message UpsertProviderRequest {
 
 message UpsertBrandRequest {
   string request_id = 1;
-  uint64 operator_id = 2;
+  string operator_id = 2;
   string brand_id = 3;
   string name = 4;
   string status = 5;
@@ -163,7 +164,7 @@ message UpsertBrandRequest {
 message UpsertBrandProviderAccountRequest {
   string request_id = 1;
   string provider_account_uuid = 2;
-  uint64 operator_id = 3;
+  string operator_id = 3;
   string brand_id = 4;
   string provider_uuid = 5;
   string environment = 6;
@@ -172,7 +173,7 @@ message UpsertBrandProviderAccountRequest {
 
 message UpsertTransactionRouteRequest {
   string request_id = 1;
-  uint64 operator_id = 2;
+  string operator_id = 2;
   string base_url = 3;
   uint32 authentication_key_version = 4;
   bytes authentication_key_ciphertext = 5;
