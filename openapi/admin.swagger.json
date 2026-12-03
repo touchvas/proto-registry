@@ -341,10 +341,12 @@
     "casino.v1.CasinoOperatorAdminService.SyncProviderGamesBody": {
       "properties": {
         "batch_size": {
+          "description": "Deprecated: synchronization always retrieves the complete catalogue.",
           "format": "int64",
           "type": "integer"
         },
         "brand_id": {
+          "description": "Deprecated: brand is resolved from trusted gateway metadata.",
           "type": "string"
         }
       },
@@ -1285,7 +1287,7 @@
       "type": "object"
     },
     "identity.v1.IssuedSession": {
-      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer <token>\".",
+      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer \u003ctoken\u003e\".",
       "properties": {
         "expires_at": {
           "format": "date-time",
@@ -2917,7 +2919,7 @@
     }
   },
   "info": {
-    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer <token>`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
+    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer \u003ctoken\u003e`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
     "title": "Back-office API",
     "version": "v1"
   },
@@ -5798,6 +5800,37 @@
         ]
       }
     },
+    "/v1/casino/providers/{provider_uuid}/games/enable": {
+      "post": {
+        "operationId": "casino.v1.CasinoOperatorAdminService.EnableBrandProviderGames",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider_uuid",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/casino.v1.OperationResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "EnableBrandProviderGames enables every synchronized catalogue game for the provider on\nthe gateway-resolved brand. Per-game names and other presentation fields are not needed.",
+        "tags": [
+          "casino.v1.CasinoOperatorAdminService"
+        ]
+      }
+    },
     "/v1/casino/providers/{provider_uuid}/sync": {
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.SyncProviderGames",
@@ -6429,7 +6462,7 @@
             "type": "string"
           },
           {
-            "description": "Zero searches every brand owned by this operator deployment.",
+            "description": "Empty searches every brand owned by this operator deployment.",
             "in": "query",
             "name": "brand_id",
             "required": false,
@@ -6450,7 +6483,7 @@
             }
           }
         },
-        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID; brand_id 0 searches every brand of the operator.",
+        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID; an empty brand_id searches every brand of the operator.",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -6562,37 +6595,6 @@
           "sportsbook.v1.SportsbookAdminService"
         ]
       }
-    },
-    "/v1/casino/providers/{provider_uuid}/games/enable": {
-      "post": {
-        "operationId": "casino.v1.CasinoOperatorAdminService.EnableBrandProviderGames",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "provider_uuid",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/casino.v1.OperationResponse"
-            }
-          },
-          "default": {
-            "description": "The request failed; the HTTP status says how.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          }
-        },
-        "summary": "Enables every synchronized game for the provider on the gateway-resolved brand.",
-        "tags": [
-          "casino.v1.CasinoOperatorAdminService"
-        ]
-      }
     }
   },
   "produces": [
@@ -6606,7 +6608,7 @@
   ],
   "securityDefinitions": {
     "bearer": {
-      "description": "`Bearer <token>`, the token login returns.",
+      "description": "`Bearer \u003ctoken\u003e`, the token login returns.",
       "in": "header",
       "name": "Authorization",
       "type": "apiKey"

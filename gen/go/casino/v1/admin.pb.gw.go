@@ -394,41 +394,6 @@ func local_request_CasinoOperatorAdminService_DisableBrandProvider_0(ctx context
 	return msg, metadata, err
 }
 
-func request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq ProviderRequest
-	var metadata runtime.ServerMetadata
-	if req.Body != nil {
-		_, _ = io.Copy(io.Discard, req.Body)
-	}
-	val, ok := pathParams["provider_uuid"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
-	}
-	var err error
-	protoReq.ProviderUuid, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
-	}
-	msg, err := client.EnableBrandProviderGames(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
-	return msg, metadata, err
-}
-
-func local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, server CasinoOperatorAdminServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq ProviderRequest
-	var metadata runtime.ServerMetadata
-	val, ok := pathParams["provider_uuid"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
-	}
-	var err error
-	protoReq.ProviderUuid, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
-	}
-	msg, err := server.EnableBrandProviderGames(ctx, &protoReq)
-	return msg, metadata, err
-}
-
 func request_CasinoOperatorAdminService_ConfigureTransactionRoute_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
 		protoReq ConfigureTransactionRouteRequest
@@ -659,6 +624,45 @@ func local_request_CasinoOperatorAdminService_ConfigureBrandGame_0(ctx context.C
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "game_uuid", err)
 	}
 	msg, err := server.ConfigureBrandGame(ctx, &protoReq)
+	return msg, metadata, err
+}
+
+func request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq ProviderRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	val, ok := pathParams["provider_uuid"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
+	}
+	protoReq.ProviderUuid, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
+	}
+	msg, err := client.EnableBrandProviderGames(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, server CasinoOperatorAdminServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq ProviderRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	val, ok := pathParams["provider_uuid"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
+	}
+	protoReq.ProviderUuid, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
+	}
+	msg, err := server.EnableBrandProviderGames(ctx, &protoReq)
 	return msg, metadata, err
 }
 
@@ -1239,6 +1243,26 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGame_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	mux.Handle(http.MethodDelete, pattern_CasinoOperatorAdminService_RemoveBrandGame_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
@@ -1338,26 +1362,6 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 			return
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
-	})
-	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
-		ctx, cancel := context.WithCancel(req.Context())
-		defer cancel()
-		var stream runtime.ServerTransportStream
-		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
-		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
-		if err != nil {
-			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		resp, md, err := local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, server, req, pathParams)
-		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
-		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
-		if err != nil {
-			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 
 	return nil
@@ -1637,6 +1641,23 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGame_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	mux.Handle(http.MethodDelete, pattern_CasinoOperatorAdminService_RemoveBrandGame_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
@@ -1722,23 +1743,6 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
-	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
-		ctx, cancel := context.WithCancel(req.Context())
-		defer cancel()
-		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
-		if err != nil {
-			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		resp, md, err := request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, client, req, pathParams)
-		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
-		if err != nil {
-			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
-	})
 	return nil
 }
 
@@ -1757,12 +1761,12 @@ var (
 	pattern_CasinoOperatorAdminService_ListCategories_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "categories"}, ""))
 	pattern_CasinoOperatorAdminService_UpdateCategory_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "categories", "category_uuid"}, ""))
 	pattern_CasinoOperatorAdminService_ConfigureBrandGame_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid"}, ""))
+	pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 2, 5}, []string{"v1", "casino", "providers", "provider_uuid", "games", "enable"}, ""))
 	pattern_CasinoOperatorAdminService_RemoveBrandGame_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid"}, ""))
 	pattern_CasinoOperatorAdminService_ListBrandGames_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "games"}, ""))
 	pattern_CasinoOperatorAdminService_ConfigureOperatorLimits_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "casino", "limits", "currency"}, ""))
 	pattern_CasinoOperatorAdminService_ConfigureBrandLimits_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "limits", "currency"}, ""))
 	pattern_CasinoOperatorAdminService_ConfigureBrandGameLimits_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5, 2, 6, 1, 0, 4, 1, 5, 7}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid", "limits", "currency"}, ""))
-	pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 2, 5}, []string{"v1", "casino", "providers", "provider_uuid", "games", "enable"}, ""))
 )
 
 var (
@@ -1780,10 +1784,10 @@ var (
 	forward_CasinoOperatorAdminService_ListCategories_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_UpdateCategory_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandGame_0        = runtime.ForwardResponseMessage
+	forward_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_RemoveBrandGame_0           = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ListBrandGames_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureOperatorLimits_0   = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandLimits_0      = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0  = runtime.ForwardResponseMessage
-	forward_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.ForwardResponseMessage
 )
