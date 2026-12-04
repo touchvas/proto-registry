@@ -7,8 +7,9 @@
 // Player sportsbook API: placing bets and reading the player's own bets, which the player
 // apps call through api-gateway-service's player profile.
 //
-// Every method needs the player's session (Authorization: Bearer <token>); the bets are the
-// session's player, in the brand selected by trusted gateway metadata. Request IDs travel as x-request-id.
+// Every method needs the player's session (Authorization: Bearer <token>). The gateway sends
+// trusted x-gateway-operator-id and x-gateway-brand-id metadata; any brand_id in the request
+// must match the resolved brand. Request IDs travel as x-request-id.
 
 package sportsbookv1
 

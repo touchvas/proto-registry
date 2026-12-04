@@ -98,13 +98,15 @@
       "type": "object"
     },
     "casino.v1.CasinoPublicService.LaunchGameBody": {
-      "description": "Launch context resolved and forwarded by the trusted gateway.",
+      "description": "A real-money launch is still authenticated from the forwarded Authorization metadata.\nplayer_id and player_token remain for compatibility and are checked against that session.",
       "properties": {
+        "brand_id": {
+          "type": "string"
+        },
         "country": {
           "type": "string"
         },
         "currency": {
-          "description": "The player's currency; a real-money launch in another currency is refused.",
           "type": "string"
         },
         "demo": {
@@ -447,7 +449,7 @@
       "type": "object"
     },
     "identity.v1.IssuedSession": {
-      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer <token>\".",
+      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer \u003ctoken\u003e\".",
       "properties": {
         "expires_at": {
           "format": "date-time",
@@ -1464,6 +1466,13 @@
     },
     "sportsbook.v1.PlaceBetRequest": {
       "properties": {
+        "accept_odds_change": {
+          "description": "Accept any higher or lower odds returned by final ValidateBetSlip validation.",
+          "type": "boolean"
+        },
+        "brand_id": {
+          "type": "string"
+        },
         "selections": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
@@ -1476,10 +1485,6 @@
         },
         "stake": {
           "type": "string"
-        },
-        "accept_odds_change": {
-          "description": "Accept the final current price when it differs from the submitted odds.",
-          "type": "boolean"
         }
       },
       "type": "object"
@@ -1545,14 +1550,14 @@
         "match_id": {
           "type": "string"
         },
+        "odds": {
+          "description": "Decimal odds displayed to the player by the UI.",
+          "type": "string"
+        },
         "outcome_id": {
           "type": "string"
         },
         "specifier": {
-          "type": "string"
-        },
-        "odds": {
-          "description": "Odds displayed to the player and checked against ValidateBetSlip.current_price.",
           "type": "string"
         }
       },
@@ -1560,6 +1565,9 @@
     },
     "sportsbook.v1.SportEvent": {
       "properties": {
+        "clock": {
+          "type": "string"
+        },
         "competition_id": {
           "type": "string"
         },
@@ -1592,6 +1600,12 @@
           "type": "array"
         },
         "name": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "result": {
           "type": "string"
         },
         "sport_id": {
@@ -1959,7 +1973,7 @@
     }
   },
   "info": {
-    "description": "What the player apps call, through api-gateway-service's player profile. Send `X-Brand-Code` (the brand's code, e.g. betxyz-ke) on every request, and `Authorization: Bearer <token>` once logged in.\n\n",
+    "description": "What the player apps call, through api-gateway-service's player profile. Send `X-Brand-Code` (the brand's code, e.g. betxyz-ke) on every request, and `Authorization: Bearer \u003ctoken\u003e` once logged in.\n\n",
     "title": "Player API",
     "version": "v1"
   },
@@ -1990,6 +2004,14 @@
     "/v1/casino/categories": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListCategories",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          }
+        ],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2007,14 +2029,19 @@
         "summary": "ListCategories returns the brand's active categories, in the brand's priority order.",
         "tags": [
           "casino.v1.CasinoPublicService"
-        ],
-        "parameters": []
+        ]
       }
     },
     "/v1/casino/games": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListGames",
         "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -2101,7 +2128,7 @@
             }
           }
         },
-        "summary": "LaunchGame returns the provider's URL that opens the game. A real-money launch needs the\nplayer's session (Authorization: Bearer <token>); a demo launch (demo true) needs none.",
+        "summary": "LaunchGame returns the provider's URL that opens the game. A real-money launch needs the\nplayer's session (Authorization: Bearer \u003ctoken\u003e); a demo launch (demo true) needs none.",
         "tags": [
           "casino.v1.CasinoPublicService"
         ]
@@ -2115,6 +2142,12 @@
             "in": "path",
             "name": "game_uuid",
             "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
             "type": "string"
           },
           {
@@ -2147,6 +2180,14 @@
     "/v1/casino/providers": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListProviders",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          }
+        ],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2164,8 +2205,7 @@
         "summary": "ListProviders returns the brand's active providers, in the brand's priority order.",
         "tags": [
           "casino.v1.CasinoPublicService"
-        ],
-        "parameters": []
+        ]
       }
     },
     "/v1/challenge": {
@@ -2600,6 +2640,12 @@
         "parameters": [
           {
             "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
             "name": "placement_status",
             "required": false,
             "type": "string"
@@ -2685,6 +2731,12 @@
             "in": "path",
             "name": "identifier",
             "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
             "type": "string"
           }
         ],
@@ -2856,7 +2908,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": "Only these market types, by ID or slug (e.g. \"1\", \"1x2\", \"totals\"). Repeat the query\nparameter for several: market_type=1x2&market_type=totals.",
+            "description": "Only these market types, by ID or slug (e.g. \"1\", \"1x2\", \"totals\"). Repeat the query\nparameter for several: market_type=1x2\u0026market_type=totals.",
             "in": "query",
             "items": {
               "type": "string"
@@ -3099,7 +3151,7 @@
   ],
   "securityDefinitions": {
     "bearer": {
-      "description": "`Bearer <token>`, the token login returns.",
+      "description": "`Bearer \u003ctoken\u003e`, the token login returns.",
       "in": "header",
       "name": "Authorization",
       "type": "apiKey"

@@ -40,12 +40,12 @@ const (
 	CasinoOperatorAdminService_ListCategories_FullMethodName            = "/casino.v1.CasinoOperatorAdminService/ListCategories"
 	CasinoOperatorAdminService_UpdateCategory_FullMethodName            = "/casino.v1.CasinoOperatorAdminService/UpdateCategory"
 	CasinoOperatorAdminService_ConfigureBrandGame_FullMethodName        = "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGame"
+	CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName  = "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames"
 	CasinoOperatorAdminService_RemoveBrandGame_FullMethodName           = "/casino.v1.CasinoOperatorAdminService/RemoveBrandGame"
 	CasinoOperatorAdminService_ListBrandGames_FullMethodName            = "/casino.v1.CasinoOperatorAdminService/ListBrandGames"
 	CasinoOperatorAdminService_ConfigureOperatorLimits_FullMethodName   = "/casino.v1.CasinoOperatorAdminService/ConfigureOperatorLimits"
 	CasinoOperatorAdminService_ConfigureBrandLimits_FullMethodName      = "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits"
 	CasinoOperatorAdminService_ConfigureBrandGameLimits_FullMethodName  = "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits"
-	CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName  = "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames"
 )
 
 // CasinoOperatorAdminServiceClient is the client API for CasinoOperatorAdminService service.
@@ -89,6 +89,9 @@ type CasinoOperatorAdminServiceClient interface {
 	// ConfigureBrandGame adds a provider's game to a brand's lobby, or changes how the brand
 	// presents it and its categories.
 	ConfigureBrandGame(ctx context.Context, in *ConfigureBrandGameRequest, opts ...grpc.CallOption) (*BrandGameResponse, error)
+	// EnableBrandProviderGames enables every synchronized catalogue game for the provider on
+	// the gateway-resolved brand. Per-game names and other presentation fields are not needed.
+	EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error)
 	// RemoveBrandGame removes a game from a brand's lobby. The provider's game stays.
 	RemoveBrandGame(ctx context.Context, in *BrandGameRequest, opts ...grpc.CallOption) (*OperationResponse, error)
 	// ListBrandGames returns a page of a brand's games, active and inactive.
@@ -101,8 +104,6 @@ type CasinoOperatorAdminServiceClient interface {
 	// ConfigureBrandGameLimits sets one game's limits for a brand in a currency, overriding
 	// the brand's and the operator's.
 	ConfigureBrandGameLimits(ctx context.Context, in *ConfigureBrandGameLimitsRequest, opts ...grpc.CallOption) (*GameLimitsResponse, error)
-	// EnableBrandProviderGames enables every synchronized game for the provider on the resolved brand.
-	EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error)
 }
 
 type casinoOperatorAdminServiceClient struct {
@@ -253,6 +254,16 @@ func (c *casinoOperatorAdminServiceClient) ConfigureBrandGame(ctx context.Contex
 	return out, nil
 }
 
+func (c *casinoOperatorAdminServiceClient) EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *casinoOperatorAdminServiceClient) RemoveBrandGame(ctx context.Context, in *BrandGameRequest, opts ...grpc.CallOption) (*OperationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperationResponse)
@@ -303,16 +314,6 @@ func (c *casinoOperatorAdminServiceClient) ConfigureBrandGameLimits(ctx context.
 	return out, nil
 }
 
-func (c *casinoOperatorAdminServiceClient) EnableBrandProviderGames(ctx context.Context, in *ProviderRequest, opts ...grpc.CallOption) (*OperationResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(OperationResponse)
-	err := c.cc.Invoke(ctx, CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // CasinoOperatorAdminServiceServer is the server API for CasinoOperatorAdminService service.
 // All implementations must embed UnimplementedCasinoOperatorAdminServiceServer
 // for forward compatibility.
@@ -354,6 +355,9 @@ type CasinoOperatorAdminServiceServer interface {
 	// ConfigureBrandGame adds a provider's game to a brand's lobby, or changes how the brand
 	// presents it and its categories.
 	ConfigureBrandGame(context.Context, *ConfigureBrandGameRequest) (*BrandGameResponse, error)
+	// EnableBrandProviderGames enables every synchronized catalogue game for the provider on
+	// the gateway-resolved brand. Per-game names and other presentation fields are not needed.
+	EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error)
 	// RemoveBrandGame removes a game from a brand's lobby. The provider's game stays.
 	RemoveBrandGame(context.Context, *BrandGameRequest) (*OperationResponse, error)
 	// ListBrandGames returns a page of a brand's games, active and inactive.
@@ -366,7 +370,6 @@ type CasinoOperatorAdminServiceServer interface {
 	// ConfigureBrandGameLimits sets one game's limits for a brand in a currency, overriding
 	// the brand's and the operator's.
 	ConfigureBrandGameLimits(context.Context, *ConfigureBrandGameLimitsRequest) (*GameLimitsResponse, error)
-	EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error)
 	mustEmbedUnimplementedCasinoOperatorAdminServiceServer()
 }
 
@@ -419,6 +422,9 @@ func (UnimplementedCasinoOperatorAdminServiceServer) UpdateCategory(context.Cont
 func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureBrandGame(context.Context, *ConfigureBrandGameRequest) (*BrandGameResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConfigureBrandGame not implemented")
 }
+func (UnimplementedCasinoOperatorAdminServiceServer) EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EnableBrandProviderGames not implemented")
+}
 func (UnimplementedCasinoOperatorAdminServiceServer) RemoveBrandGame(context.Context, *BrandGameRequest) (*OperationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RemoveBrandGame not implemented")
 }
@@ -433,9 +439,6 @@ func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureBrandLimits(contex
 }
 func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureBrandGameLimits(context.Context, *ConfigureBrandGameLimitsRequest) (*GameLimitsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConfigureBrandGameLimits not implemented")
-}
-func (UnimplementedCasinoOperatorAdminServiceServer) EnableBrandProviderGames(context.Context, *ProviderRequest) (*OperationResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method EnableBrandProviderGames not implemented")
 }
 func (UnimplementedCasinoOperatorAdminServiceServer) mustEmbedUnimplementedCasinoOperatorAdminServiceServer() {
 }
@@ -711,6 +714,24 @@ func _CasinoOperatorAdminService_ConfigureBrandGame_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CasinoOperatorAdminService_EnableBrandProviderGames_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, req.(*ProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CasinoOperatorAdminService_RemoveBrandGame_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BrandGameRequest)
 	if err := dec(in); err != nil {
@@ -801,21 +822,6 @@ func _CasinoOperatorAdminService_ConfigureBrandGameLimits_Handler(srv interface{
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CasinoOperatorAdminService_EnableBrandProviderGames_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ProviderRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{Server: srv, FullMethod: CasinoOperatorAdminService_EnableBrandProviderGames_FullMethodName}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CasinoOperatorAdminServiceServer).EnableBrandProviderGames(ctx, req.(*ProviderRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // CasinoOperatorAdminService_ServiceDesc is the grpc.ServiceDesc for CasinoOperatorAdminService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -880,6 +886,10 @@ var CasinoOperatorAdminService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CasinoOperatorAdminService_ConfigureBrandGame_Handler,
 		},
 		{
+			MethodName: "EnableBrandProviderGames",
+			Handler:    _CasinoOperatorAdminService_EnableBrandProviderGames_Handler,
+		},
+		{
 			MethodName: "RemoveBrandGame",
 			Handler:    _CasinoOperatorAdminService_RemoveBrandGame_Handler,
 		},
@@ -898,10 +908,6 @@ var CasinoOperatorAdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ConfigureBrandGameLimits",
 			Handler:    _CasinoOperatorAdminService_ConfigureBrandGameLimits_Handler,
-		},
-		{
-			MethodName: "EnableBrandProviderGames",
-			Handler:    _CasinoOperatorAdminService_EnableBrandProviderGames_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

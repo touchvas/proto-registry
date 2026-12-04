@@ -43,7 +43,7 @@ type SportsbookAdminServiceClient interface {
 	ListBets(ctx context.Context, in *AdminListBetsRequest, opts ...grpc.CallOption) (*ListBetsResponse, error)
 	// GetBetslip returns one bet with its events and selections, its risk decision and its
 	// wallet references. identifier is the bet's UUID, its public reference or its operation
-	// ID. Trusted gateway metadata selects the brand.
+	// ID; an empty brand_id searches every brand of the operator.
 	GetBetslip(ctx context.Context, in *AdminGetBetslipRequest, opts ...grpc.CallOption) (*GetBetslipResponse, error)
 	// SetOperatorLimits sets the operator's default limits for a currency, which apply to every
 	// brand without its own.
@@ -124,7 +124,7 @@ type SportsbookAdminServiceServer interface {
 	ListBets(context.Context, *AdminListBetsRequest) (*ListBetsResponse, error)
 	// GetBetslip returns one bet with its events and selections, its risk decision and its
 	// wallet references. identifier is the bet's UUID, its public reference or its operation
-	// ID. Trusted gateway metadata selects the brand.
+	// ID; an empty brand_id searches every brand of the operator.
 	GetBetslip(context.Context, *AdminGetBetslipRequest) (*GetBetslipResponse, error)
 	// SetOperatorLimits sets the operator's default limits for a currency, which apply to every
 	// brand without its own.

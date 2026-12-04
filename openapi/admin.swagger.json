@@ -341,8 +341,13 @@
     "casino.v1.CasinoOperatorAdminService.SyncProviderGamesBody": {
       "properties": {
         "batch_size": {
+          "description": "Deprecated: synchronization always retrieves the complete catalogue.",
           "format": "int64",
           "type": "integer"
+        },
+        "brand_id": {
+          "description": "Deprecated: brand is resolved from trusted gateway metadata.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -479,6 +484,9 @@
     },
     "casino.v1.CreateBrandRequest": {
       "properties": {
+        "brand_id": {
+          "type": "string"
+        },
         "name": {
           "type": "string"
         },
@@ -1279,7 +1287,7 @@
       "type": "object"
     },
     "identity.v1.IssuedSession": {
-      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer <token>\".",
+      "description": "IssuedSession is a player session: send the token as \"Authorization: Bearer \u003ctoken\u003e\".",
       "properties": {
         "expires_at": {
           "format": "date-time",
@@ -2911,7 +2919,7 @@
     }
   },
   "info": {
-    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer <token>`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
+    "description": "What the back office calls, through api-gateway-service's admin profile. Name the brand in `X-Brand-Code` to log in to it, then send `Authorization: Bearer \u003ctoken\u003e`; staff on several brands switch by naming another of theirs. Platform staff (SUPER_ADMIN) leave it empty, to log in and after: they work on no operator's brand.\n\n",
     "title": "Back-office API",
     "version": "v1"
   },
@@ -5216,10 +5224,16 @@
         ]
       }
     },
-    "/v1/casino/brand": {
+    "/v1/casino/brands/{brand_id}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateBrand",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "body",
             "name": "body",
@@ -5249,10 +5263,17 @@
         ]
       }
     },
-    "/v1/casino/brand/categories": {
+    "/v1/casino/brands/{brand_id}/categories": {
       "get": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ListCategories",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -5275,6 +5296,12 @@
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.CreateCategory",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "body",
             "name": "body",
@@ -5304,10 +5331,16 @@
         ]
       }
     },
-    "/v1/casino/brand/categories/{category_uuid}": {
+    "/v1/casino/brands/{brand_id}/categories/{category_uuid}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateCategory",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "category_uuid",
@@ -5343,10 +5376,16 @@
         ]
       }
     },
-    "/v1/casino/brand/games": {
+    "/v1/casino/brands/{brand_id}/games": {
       "get": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ListBrandGames",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -5394,10 +5433,16 @@
         ]
       }
     },
-    "/v1/casino/brand/games/{game_uuid}": {
+    "/v1/casino/brands/{brand_id}/games/{game_uuid}": {
       "delete": {
         "operationId": "casino.v1.CasinoOperatorAdminService.RemoveBrandGame",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5427,6 +5472,12 @@
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandGame",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5462,10 +5513,16 @@
         ]
       }
     },
-    "/v1/casino/brand/games/{game_uuid}/limits/{currency}": {
+    "/v1/casino/brands/{brand_id}/games/{game_uuid}/limits/{currency}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandGameLimits",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5507,10 +5564,16 @@
         ]
       }
     },
-    "/v1/casino/brand/limits/{currency}": {
+    "/v1/casino/brands/{brand_id}/limits/{currency}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandLimits",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "currency",
@@ -5546,10 +5609,16 @@
         ]
       }
     },
-    "/v1/casino/brand/providers": {
+    "/v1/casino/brands/{brand_id}/providers": {
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.AssignBrandProvider",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "body",
             "name": "body",
@@ -5579,10 +5648,16 @@
         ]
       }
     },
-    "/v1/casino/brand/providers/{provider_uuid}": {
+    "/v1/casino/brands/{brand_id}/providers/{provider_uuid}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateBrandProvider",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "provider_uuid",
@@ -5618,10 +5693,16 @@
         ]
       }
     },
-    "/v1/casino/brand/providers/{provider_uuid}/disable": {
+    "/v1/casino/brands/{brand_id}/providers/{provider_uuid}/disable": {
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.DisableBrandProvider",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "path",
             "name": "provider_uuid",
@@ -5714,6 +5795,37 @@
           }
         },
         "summary": "ListProviderGames returns a provider's imported games, including those no brand offers\nyet.",
+        "tags": [
+          "casino.v1.CasinoOperatorAdminService"
+        ]
+      }
+    },
+    "/v1/casino/providers/{provider_uuid}/games/enable": {
+      "post": {
+        "operationId": "casino.v1.CasinoOperatorAdminService.EnableBrandProviderGames",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider_uuid",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/casino.v1.OperationResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "EnableBrandProviderGames enables every synchronized catalogue game for the provider on\nthe gateway-resolved brand. Per-game names and other presentation fields are not needed.",
         "tags": [
           "casino.v1.CasinoOperatorAdminService"
         ]
@@ -6282,6 +6394,12 @@
         "parameters": [
           {
             "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
             "name": "player_id",
             "required": false,
             "type": "string"
@@ -6342,6 +6460,13 @@
             "name": "identifier",
             "required": true,
             "type": "string"
+          },
+          {
+            "description": "Empty searches every brand owned by this operator deployment.",
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "type": "string"
           }
         ],
         "responses": {
@@ -6358,16 +6483,22 @@
             }
           }
         },
-        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID. Trusted gateway metadata selects the brand.",
+        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID; an empty brand_id searches every brand of the operator.",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
       }
     },
-    "/v1/sportsbook/brand/limits": {
+    "/v1/sportsbook/brands/{brand_id}/limits": {
       "get": {
         "operationId": "sportsbook.v1.SportsbookAdminService.GetEffectiveLimits",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "query",
             "name": "currency",
@@ -6397,6 +6528,12 @@
       "put": {
         "operationId": "sportsbook.v1.SportsbookAdminService.SetBrandLimits",
         "parameters": [
+          {
+            "in": "path",
+            "name": "brand_id",
+            "required": true,
+            "type": "string"
+          },
           {
             "in": "body",
             "name": "limits",
@@ -6458,37 +6595,6 @@
           "sportsbook.v1.SportsbookAdminService"
         ]
       }
-    },
-    "/v1/casino/providers/{provider_uuid}/games/enable": {
-      "post": {
-        "operationId": "casino.v1.CasinoOperatorAdminService.EnableBrandProviderGames",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "provider_uuid",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/casino.v1.OperationResponse"
-            }
-          },
-          "default": {
-            "description": "The request failed; the HTTP status says how.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          }
-        },
-        "summary": "Enables every synchronized game for the provider on the gateway-resolved brand.",
-        "tags": [
-          "casino.v1.CasinoOperatorAdminService"
-        ]
-      }
     }
   },
   "produces": [
@@ -6502,7 +6608,7 @@
   ],
   "securityDefinitions": {
     "bearer": {
-      "description": "`Bearer <token>`, the token login returns.",
+      "description": "`Bearer \u003ctoken\u003e`, the token login returns.",
       "in": "header",
       "name": "Authorization",
       "type": "apiKey"

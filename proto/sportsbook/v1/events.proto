@@ -190,6 +190,9 @@ message SportEvent {
   // How many markets the event has; markets carries only the requested types.
   int32 total_markets = 15;
   repeated EventMarketType markets = 16;
+  string period = 17;
+  string clock = 18;
+  string result = 19;
 }
 
 message EventMarketType {

@@ -200,6 +200,14 @@ func request_CasinoOperatorAdminService_UpdateBrand_0(ctx context.Context, marsh
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	msg, err := client.UpdateBrand(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
@@ -212,6 +220,14 @@ func local_request_CasinoOperatorAdminService_UpdateBrand_0(ctx context.Context,
 	)
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
 	}
 	msg, err := server.UpdateBrand(ctx, &protoReq)
 	return msg, metadata, err
@@ -229,6 +245,14 @@ func request_CasinoOperatorAdminService_AssignBrandProvider_0(ctx context.Contex
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	msg, err := client.AssignBrandProvider(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
@@ -241,6 +265,14 @@ func local_request_CasinoOperatorAdminService_AssignBrandProvider_0(ctx context.
 	)
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
 	}
 	msg, err := server.AssignBrandProvider(ctx, &protoReq)
 	return msg, metadata, err
@@ -258,7 +290,15 @@ func request_CasinoOperatorAdminService_UpdateBrandProvider_0(ctx context.Contex
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["provider_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["provider_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
 	}
@@ -279,7 +319,15 @@ func local_request_CasinoOperatorAdminService_UpdateBrandProvider_0(ctx context.
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["provider_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["provider_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
 	}
@@ -300,7 +348,15 @@ func request_CasinoOperatorAdminService_DisableBrandProvider_0(ctx context.Conte
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["provider_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["provider_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
 	}
@@ -318,7 +374,15 @@ func local_request_CasinoOperatorAdminService_DisableBrandProvider_0(ctx context
 		metadata runtime.ServerMetadata
 		err      error
 	)
-	val, ok := pathParams["provider_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["provider_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
 	}
@@ -327,41 +391,6 @@ func local_request_CasinoOperatorAdminService_DisableBrandProvider_0(ctx context
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
 	}
 	msg, err := server.DisableBrandProvider(ctx, &protoReq)
-	return msg, metadata, err
-}
-
-func request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq ProviderRequest
-	var metadata runtime.ServerMetadata
-	if req.Body != nil {
-		_, _ = io.Copy(io.Discard, req.Body)
-	}
-	val, ok := pathParams["provider_uuid"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
-	}
-	var err error
-	protoReq.ProviderUuid, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
-	}
-	msg, err := client.EnableBrandProviderGames(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
-	return msg, metadata, err
-}
-
-func local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, server CasinoOperatorAdminServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq ProviderRequest
-	var metadata runtime.ServerMetadata
-	val, ok := pathParams["provider_uuid"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
-	}
-	var err error
-	protoReq.ProviderUuid, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
-	}
-	msg, err := server.EnableBrandProviderGames(ctx, &protoReq)
 	return msg, metadata, err
 }
 
@@ -404,6 +433,14 @@ func request_CasinoOperatorAdminService_CreateCategory_0(ctx context.Context, ma
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	msg, err := client.CreateCategory(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
@@ -416,6 +453,14 @@ func local_request_CasinoOperatorAdminService_CreateCategory_0(ctx context.Conte
 	)
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
 	}
 	msg, err := server.CreateCategory(ctx, &protoReq)
 	return msg, metadata, err
@@ -430,6 +475,14 @@ func request_CasinoOperatorAdminService_ListCategories_0(ctx context.Context, ma
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	msg, err := client.ListCategories(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
@@ -440,6 +493,14 @@ func local_request_CasinoOperatorAdminService_ListCategories_0(ctx context.Conte
 		metadata runtime.ServerMetadata
 		err      error
 	)
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	msg, err := server.ListCategories(ctx, &protoReq)
 	return msg, metadata, err
 }
@@ -456,7 +517,15 @@ func request_CasinoOperatorAdminService_UpdateCategory_0(ctx context.Context, ma
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["category_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["category_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "category_uuid")
 	}
@@ -477,7 +546,15 @@ func local_request_CasinoOperatorAdminService_UpdateCategory_0(ctx context.Conte
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["category_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["category_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "category_uuid")
 	}
@@ -501,7 +578,15 @@ func request_CasinoOperatorAdminService_ConfigureBrandGame_0(ctx context.Context
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -522,7 +607,15 @@ func local_request_CasinoOperatorAdminService_ConfigureBrandGame_0(ctx context.C
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -531,6 +624,45 @@ func local_request_CasinoOperatorAdminService_ConfigureBrandGame_0(ctx context.C
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "game_uuid", err)
 	}
 	msg, err := server.ConfigureBrandGame(ctx, &protoReq)
+	return msg, metadata, err
+}
+
+func request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq ProviderRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	val, ok := pathParams["provider_uuid"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
+	}
+	protoReq.ProviderUuid, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
+	}
+	msg, err := client.EnableBrandProviderGames(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(ctx context.Context, marshaler runtime.Marshaler, server CasinoOperatorAdminServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq ProviderRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	val, ok := pathParams["provider_uuid"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "provider_uuid")
+	}
+	protoReq.ProviderUuid, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "provider_uuid", err)
+	}
+	msg, err := server.EnableBrandProviderGames(ctx, &protoReq)
 	return msg, metadata, err
 }
 
@@ -543,7 +675,15 @@ func request_CasinoOperatorAdminService_RemoveBrandGame_0(ctx context.Context, m
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -561,7 +701,15 @@ func local_request_CasinoOperatorAdminService_RemoveBrandGame_0(ctx context.Cont
 		metadata runtime.ServerMetadata
 		err      error
 	)
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -573,7 +721,7 @@ func local_request_CasinoOperatorAdminService_RemoveBrandGame_0(ctx context.Cont
 	return msg, metadata, err
 }
 
-var filter_CasinoOperatorAdminService_ListBrandGames_0 = &utilities.DoubleArray{Encoding: map[string]int{}, Base: []int(nil), Check: []int(nil)}
+var filter_CasinoOperatorAdminService_ListBrandGames_0 = &utilities.DoubleArray{Encoding: map[string]int{"brand_id": 0}, Base: []int{1, 1, 0}, Check: []int{0, 1, 2}}
 
 func request_CasinoOperatorAdminService_ListBrandGames_0(ctx context.Context, marshaler runtime.Marshaler, client CasinoOperatorAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
@@ -583,6 +731,14 @@ func request_CasinoOperatorAdminService_ListBrandGames_0(ctx context.Context, ma
 	)
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
 	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
@@ -600,6 +756,14 @@ func local_request_CasinoOperatorAdminService_ListBrandGames_0(ctx context.Conte
 		metadata runtime.ServerMetadata
 		err      error
 	)
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
@@ -667,7 +831,15 @@ func request_CasinoOperatorAdminService_ConfigureBrandLimits_0(ctx context.Conte
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["currency"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["currency"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "currency")
 	}
@@ -688,7 +860,15 @@ func local_request_CasinoOperatorAdminService_ConfigureBrandLimits_0(ctx context
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq.Limits); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["currency"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["currency"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "currency")
 	}
@@ -712,7 +892,15 @@ func request_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(ctx context.C
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -741,7 +929,15 @@ func local_request_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(ctx con
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq.Limits); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["game_uuid"]
+	val, ok := pathParams["brand_id"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
+	}
+	protoReq.BrandId, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
+	}
+	val, ok = pathParams["game_uuid"]
 	if !ok {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "game_uuid")
 	}
@@ -873,7 +1069,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrand", runtime.WithHTTPPathPattern("/v1/casino/brand"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrand", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -893,7 +1089,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/AssignBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/AssignBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -913,7 +1109,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers/{provider_uuid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers/{provider_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -933,7 +1129,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/DisableBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers/{provider_uuid}/disable"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/DisableBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers/{provider_uuid}/disable"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -973,7 +1169,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/CreateCategory", runtime.WithHTTPPathPattern("/v1/casino/brand/categories"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/CreateCategory", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -993,7 +1189,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListCategories", runtime.WithHTTPPathPattern("/v1/casino/brand/categories"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListCategories", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1013,7 +1209,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateCategory", runtime.WithHTTPPathPattern("/v1/casino/brand/categories/{category_uuid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateCategory", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories/{category_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1033,7 +1229,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1047,13 +1243,33 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGame_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	mux.Handle(http.MethodDelete, pattern_CasinoOperatorAdminService_RemoveBrandGame_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/RemoveBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/RemoveBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1073,7 +1289,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListBrandGames", runtime.WithHTTPPathPattern("/v1/casino/brand/games"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListBrandGames", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1113,7 +1329,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits", runtime.WithHTTPPathPattern("/v1/casino/brand/limits/{currency}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/limits/{currency}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1133,7 +1349,7 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}/limits/{currency}"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}/limits/{currency}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1146,26 +1362,6 @@ func RegisterCasinoOperatorAdminServiceHandlerServer(ctx context.Context, mux *r
 			return
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
-	})
-	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
-		ctx, cancel := context.WithCancel(req.Context())
-		defer cancel()
-		var stream runtime.ServerTransportStream
-		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
-		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
-		if err != nil {
-			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		resp, md, err := local_request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, server, req, pathParams)
-		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
-		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
-		if err != nil {
-			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 
 	return nil
@@ -1296,7 +1492,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrand", runtime.WithHTTPPathPattern("/v1/casino/brand"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrand", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1313,7 +1509,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/AssignBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/AssignBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1330,7 +1526,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers/{provider_uuid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers/{provider_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1347,7 +1543,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/DisableBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brand/providers/{provider_uuid}/disable"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/DisableBrandProvider", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/providers/{provider_uuid}/disable"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1381,7 +1577,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/CreateCategory", runtime.WithHTTPPathPattern("/v1/casino/brand/categories"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/CreateCategory", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1398,7 +1594,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListCategories", runtime.WithHTTPPathPattern("/v1/casino/brand/categories"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListCategories", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1415,7 +1611,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateCategory", runtime.WithHTTPPathPattern("/v1/casino/brand/categories/{category_uuid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/UpdateCategory", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/categories/{category_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1432,7 +1628,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1445,11 +1641,28 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGame_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	mux.Handle(http.MethodDelete, pattern_CasinoOperatorAdminService_RemoveBrandGame_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/RemoveBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/RemoveBrandGame", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1466,7 +1679,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListBrandGames", runtime.WithHTTPPathPattern("/v1/casino/brand/games"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ListBrandGames", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1500,7 +1713,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits", runtime.WithHTTPPathPattern("/v1/casino/brand/limits/{currency}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandLimits", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/limits/{currency}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1517,7 +1730,7 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits", runtime.WithHTTPPathPattern("/v1/casino/brand/games/{game_uuid}/limits/{currency}"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/ConfigureBrandGameLimits", runtime.WithHTTPPathPattern("/v1/casino/brands/{brand_id}/games/{game_uuid}/limits/{currency}"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -1530,23 +1743,6 @@ func RegisterCasinoOperatorAdminServiceHandlerClient(ctx context.Context, mux *r
 		}
 		forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
-	mux.Handle(http.MethodPost, pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
-		ctx, cancel := context.WithCancel(req.Context())
-		defer cancel()
-		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/casino.v1.CasinoOperatorAdminService/EnableBrandProviderGames", runtime.WithHTTPPathPattern("/v1/casino/providers/{provider_uuid}/games/enable"))
-		if err != nil {
-			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		resp, md, err := request_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, inboundMarshaler, client, req, pathParams)
-		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
-		if err != nil {
-			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
-			return
-		}
-		forward_CasinoOperatorAdminService_EnableBrandProviderGames_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
-	})
 	return nil
 }
 
@@ -1556,21 +1752,21 @@ var (
 	pattern_CasinoOperatorAdminService_ListProviderGames_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "providers", "provider_uuid", "games"}, ""))
 	pattern_CasinoOperatorAdminService_CreateBrand_0               = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "casino", "brands"}, ""))
 	pattern_CasinoOperatorAdminService_ListBrands_0                = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "casino", "brands"}, ""))
-	pattern_CasinoOperatorAdminService_UpdateBrand_0               = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "casino", "brand"}, ""))
-	pattern_CasinoOperatorAdminService_AssignBrandProvider_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "casino", "brand", "providers"}, ""))
-	pattern_CasinoOperatorAdminService_UpdateBrandProvider_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "casino", "brand", "providers", "provider_uuid"}, ""))
-	pattern_CasinoOperatorAdminService_DisableBrandProvider_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4, 2, 5}, []string{"v1", "casino", "brand", "providers", "provider_uuid", "disable"}, ""))
+	pattern_CasinoOperatorAdminService_UpdateBrand_0               = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "casino", "brands", "brand_id"}, ""))
+	pattern_CasinoOperatorAdminService_AssignBrandProvider_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "providers"}, ""))
+	pattern_CasinoOperatorAdminService_UpdateBrandProvider_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "providers", "provider_uuid"}, ""))
+	pattern_CasinoOperatorAdminService_DisableBrandProvider_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5, 2, 6}, []string{"v1", "casino", "brands", "brand_id", "providers", "provider_uuid", "disable"}, ""))
 	pattern_CasinoOperatorAdminService_ConfigureTransactionRoute_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "casino", "transaction-route"}, ""))
-	pattern_CasinoOperatorAdminService_CreateCategory_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "casino", "brand", "categories"}, ""))
-	pattern_CasinoOperatorAdminService_ListCategories_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "casino", "brand", "categories"}, ""))
-	pattern_CasinoOperatorAdminService_UpdateCategory_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "casino", "brand", "categories", "category_uuid"}, ""))
-	pattern_CasinoOperatorAdminService_ConfigureBrandGame_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "casino", "brand", "games", "game_uuid"}, ""))
-	pattern_CasinoOperatorAdminService_RemoveBrandGame_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "casino", "brand", "games", "game_uuid"}, ""))
-	pattern_CasinoOperatorAdminService_ListBrandGames_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "casino", "brand", "games"}, ""))
-	pattern_CasinoOperatorAdminService_ConfigureOperatorLimits_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "casino", "limits", "currency"}, ""))
-	pattern_CasinoOperatorAdminService_ConfigureBrandLimits_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "casino", "brand", "limits", "currency"}, ""))
-	pattern_CasinoOperatorAdminService_ConfigureBrandGameLimits_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4, 2, 5, 1, 0, 4, 1, 5, 6}, []string{"v1", "casino", "brand", "games", "game_uuid", "limits", "currency"}, ""))
+	pattern_CasinoOperatorAdminService_CreateCategory_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "categories"}, ""))
+	pattern_CasinoOperatorAdminService_ListCategories_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "categories"}, ""))
+	pattern_CasinoOperatorAdminService_UpdateCategory_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "categories", "category_uuid"}, ""))
+	pattern_CasinoOperatorAdminService_ConfigureBrandGame_0        = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid"}, ""))
 	pattern_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 2, 5}, []string{"v1", "casino", "providers", "provider_uuid", "games", "enable"}, ""))
+	pattern_CasinoOperatorAdminService_RemoveBrandGame_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid"}, ""))
+	pattern_CasinoOperatorAdminService_ListBrandGames_0            = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "casino", "brands", "brand_id", "games"}, ""))
+	pattern_CasinoOperatorAdminService_ConfigureOperatorLimits_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "casino", "limits", "currency"}, ""))
+	pattern_CasinoOperatorAdminService_ConfigureBrandLimits_0      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5}, []string{"v1", "casino", "brands", "brand_id", "limits", "currency"}, ""))
+	pattern_CasinoOperatorAdminService_ConfigureBrandGameLimits_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4, 1, 0, 4, 1, 5, 5, 2, 6, 1, 0, 4, 1, 5, 7}, []string{"v1", "casino", "brands", "brand_id", "games", "game_uuid", "limits", "currency"}, ""))
 )
 
 var (
@@ -1588,10 +1784,10 @@ var (
 	forward_CasinoOperatorAdminService_ListCategories_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_UpdateCategory_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandGame_0        = runtime.ForwardResponseMessage
+	forward_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_RemoveBrandGame_0           = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ListBrandGames_0            = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureOperatorLimits_0   = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandLimits_0      = runtime.ForwardResponseMessage
 	forward_CasinoOperatorAdminService_ConfigureBrandGameLimits_0  = runtime.ForwardResponseMessage
-	forward_CasinoOperatorAdminService_EnableBrandProviderGames_0  = runtime.ForwardResponseMessage
 )
