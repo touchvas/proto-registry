@@ -52,7 +52,7 @@ service CasinoOperatorAdminService {
   // UpdateBrand changes a brand's name or status.
   rpc UpdateBrand(UpdateBrandRequest) returns (BrandResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}"
+      put: "/v1/casino/brand"
       body: "*"
     };
   }
@@ -61,7 +61,7 @@ service CasinoOperatorAdminService {
   // credentials), which is validated and stored encrypted.
   rpc AssignBrandProvider(AssignBrandProviderRequest) returns (BrandProviderResponse) {
     option (google.api.http) = {
-      post: "/v1/casino/brands/{brand_id}/providers"
+      post: "/v1/casino/brand/providers"
       body: "*"
     };
   }
@@ -70,14 +70,14 @@ service CasinoOperatorAdminService {
   // change the provider's configuration.
   rpc UpdateBrandProvider(UpdateBrandProviderRequest) returns (BrandProviderResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}/providers/{provider_uuid}"
+      put: "/v1/casino/brand/providers/{provider_uuid}"
       body: "*"
     };
   }
 
   // DisableBrandProvider removes a provider from a brand's lobby.
   rpc DisableBrandProvider(BrandProviderRequest) returns (OperationResponse) {
-    option (google.api.http) = {post: "/v1/casino/brands/{brand_id}/providers/{provider_uuid}/disable"};
+    option (google.api.http) = {post: "/v1/casino/brand/providers/{provider_uuid}/disable"};
   }
 
   // ConfigureTransactionRoute sets where providers' bet and win transactions go, and the key
@@ -92,20 +92,20 @@ service CasinoOperatorAdminService {
   // CreateCategory adds a lobby category to a brand.
   rpc CreateCategory(CreateCategoryRequest) returns (CategoryResponse) {
     option (google.api.http) = {
-      post: "/v1/casino/brands/{brand_id}/categories"
+      post: "/v1/casino/brand/categories"
       body: "*"
     };
   }
 
   // ListCategories returns a brand's categories, active and inactive, in priority order.
   rpc ListCategories(ListAdminCategoriesRequest) returns (CategoriesResponse) {
-    option (google.api.http) = {get: "/v1/casino/brands/{brand_id}/categories"};
+    option (google.api.http) = {get: "/v1/casino/brand/categories"};
   }
 
   // UpdateCategory changes a category's name, image, priority or status.
   rpc UpdateCategory(UpdateCategoryRequest) returns (CategoryResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}/categories/{category_uuid}"
+      put: "/v1/casino/brand/categories/{category_uuid}"
       body: "*"
     };
   }
@@ -114,7 +114,7 @@ service CasinoOperatorAdminService {
   // presents it and its categories.
   rpc ConfigureBrandGame(ConfigureBrandGameRequest) returns (BrandGameResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}/games/{game_uuid}"
+      put: "/v1/casino/brand/games/{game_uuid}"
       body: "*"
     };
   }
@@ -127,12 +127,12 @@ service CasinoOperatorAdminService {
 
   // RemoveBrandGame removes a game from a brand's lobby. The provider's game stays.
   rpc RemoveBrandGame(BrandGameRequest) returns (OperationResponse) {
-    option (google.api.http) = {delete: "/v1/casino/brands/{brand_id}/games/{game_uuid}"};
+    option (google.api.http) = {delete: "/v1/casino/brand/games/{game_uuid}"};
   }
 
   // ListBrandGames returns a page of a brand's games, active and inactive.
   rpc ListBrandGames(ListBrandGamesRequest) returns (BrandGamesResponse) {
-    option (google.api.http) = {get: "/v1/casino/brands/{brand_id}/games"};
+    option (google.api.http) = {get: "/v1/casino/brand/games"};
   }
 
   // ConfigureOperatorLimits sets the operator's limits in a currency, which apply where
@@ -147,7 +147,7 @@ service CasinoOperatorAdminService {
   // ConfigureBrandLimits sets a brand's limits in a currency, overriding the operator's.
   rpc ConfigureBrandLimits(ConfigureBrandLimitsRequest) returns (GameLimitsResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}/limits/{currency}"
+      put: "/v1/casino/brand/limits/{currency}"
       body: "limits"
     };
   }
@@ -156,7 +156,7 @@ service CasinoOperatorAdminService {
   // the brand's and the operator's.
   rpc ConfigureBrandGameLimits(ConfigureBrandGameLimitsRequest) returns (GameLimitsResponse) {
     option (google.api.http) = {
-      put: "/v1/casino/brands/{brand_id}/games/{game_uuid}/limits/{currency}"
+      put: "/v1/casino/brand/games/{game_uuid}/limits/{currency}"
       body: "limits"
     };
   }

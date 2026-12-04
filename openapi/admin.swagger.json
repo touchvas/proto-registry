@@ -343,9 +343,6 @@
         "batch_size": {
           "format": "int64",
           "type": "integer"
-        },
-        "brand_id": {
-          "type": "string"
         }
       },
       "type": "object"
@@ -482,9 +479,6 @@
     },
     "casino.v1.CreateBrandRequest": {
       "properties": {
-        "brand_id": {
-          "type": "string"
-        },
         "name": {
           "type": "string"
         },
@@ -5222,16 +5216,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}": {
+    "/v1/casino/brand": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateBrand",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "body",
             "name": "body",
@@ -5261,17 +5249,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/categories": {
+    "/v1/casino/brand/categories": {
       "get": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ListCategories",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -5294,12 +5275,6 @@
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.CreateCategory",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "body",
             "name": "body",
@@ -5329,16 +5304,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/categories/{category_uuid}": {
+    "/v1/casino/brand/categories/{category_uuid}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateCategory",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "category_uuid",
@@ -5374,16 +5343,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/games": {
+    "/v1/casino/brand/games": {
       "get": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ListBrandGames",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -5431,16 +5394,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/games/{game_uuid}": {
+    "/v1/casino/brand/games/{game_uuid}": {
       "delete": {
         "operationId": "casino.v1.CasinoOperatorAdminService.RemoveBrandGame",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5470,12 +5427,6 @@
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandGame",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5511,16 +5462,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/games/{game_uuid}/limits/{currency}": {
+    "/v1/casino/brand/games/{game_uuid}/limits/{currency}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandGameLimits",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "game_uuid",
@@ -5562,16 +5507,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/limits/{currency}": {
+    "/v1/casino/brand/limits/{currency}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureBrandLimits",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "currency",
@@ -5607,16 +5546,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/providers": {
+    "/v1/casino/brand/providers": {
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.AssignBrandProvider",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "body",
             "name": "body",
@@ -5646,16 +5579,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/providers/{provider_uuid}": {
+    "/v1/casino/brand/providers/{provider_uuid}": {
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.UpdateBrandProvider",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "provider_uuid",
@@ -5691,16 +5618,10 @@
         ]
       }
     },
-    "/v1/casino/brands/{brand_id}/providers/{provider_uuid}/disable": {
+    "/v1/casino/brand/providers/{provider_uuid}/disable": {
       "post": {
         "operationId": "casino.v1.CasinoOperatorAdminService.DisableBrandProvider",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "path",
             "name": "provider_uuid",
@@ -6361,12 +6282,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "in": "query",
             "name": "player_id",
             "required": false,
             "type": "string"
@@ -6427,13 +6342,6 @@
             "name": "identifier",
             "required": true,
             "type": "string"
-          },
-          {
-            "description": "Zero searches every brand owned by this operator deployment.",
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
           }
         ],
         "responses": {
@@ -6450,22 +6358,16 @@
             }
           }
         },
-        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID; brand_id 0 searches every brand of the operator.",
+        "summary": "GetBetslip returns one bet with its events and selections, its risk decision and its\nwallet references. identifier is the bet's UUID, its public reference or its operation\nID. Trusted gateway metadata selects the brand.",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
       }
     },
-    "/v1/sportsbook/brands/{brand_id}/limits": {
+    "/v1/sportsbook/brand/limits": {
       "get": {
         "operationId": "sportsbook.v1.SportsbookAdminService.GetEffectiveLimits",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "query",
             "name": "currency",
@@ -6495,12 +6397,6 @@
       "put": {
         "operationId": "sportsbook.v1.SportsbookAdminService.SetBrandLimits",
         "parameters": [
-          {
-            "in": "path",
-            "name": "brand_id",
-            "required": true,
-            "type": "string"
-          },
           {
             "in": "body",
             "name": "limits",

@@ -38,12 +38,13 @@ message PricedSelection {
 }
 
 message PlaceBetRequest {
-  string brand_id = 1;
+  reserved 1;
   string stake = 2;
   string source = 3;
   repeated SelectionRequest selections = 4;
   // Accept any higher or lower odds returned by final ValidateBetSlip validation.
   bool accept_odds_change = 5;
+  bool book_bet = 6;
 }
 
 message BetPlacement {
@@ -57,6 +58,7 @@ message BetPlacement {
   string balance = 8;
   repeated PricedSelection selections = 9;
   bool duplicate = 10;
+  string share_code = 11;
 }
 
 message PlaceBetResponse {
@@ -66,7 +68,7 @@ message PlaceBetResponse {
 }
 
 message PlayerListBetsRequest {
-  string brand_id = 1;
+  reserved 1;
   string placement_status = 2;
   string settlement_status = 3;
   uint32 page = 4;
@@ -74,7 +76,7 @@ message PlayerListBetsRequest {
 }
 
 message AdminListBetsRequest {
-  string brand_id = 1;
+  reserved 1;
   string player_id = 2;
   string placement_status = 3;
   string settlement_status = 4;
@@ -119,14 +121,13 @@ message ListBetsResponse {
 }
 
 message PlayerGetBetslipRequest {
-  string brand_id = 1;
+  reserved 1;
   // Accepts bet_uuid, public reference, or operation_id.
   string identifier = 2;
 }
 
 message AdminGetBetslipRequest {
-  // Empty searches every brand owned by this operator deployment.
-  string brand_id = 1;
+  reserved 1;
   string identifier = 2;
 }
 
@@ -188,12 +189,12 @@ message SetOperatorLimitsRequest {
 }
 
 message SetBrandLimitsRequest {
-  string brand_id = 1;
+  reserved 1;
   BetLimits limits = 2;
 }
 
 message GetEffectiveLimitsRequest {
-  string brand_id = 1;
+  reserved 1;
   string currency = 2;
 }
 
@@ -201,4 +202,37 @@ message BetLimitsResponse {
   int32 status_code = 1;
   string status_description = 2;
   BetLimits data = 3;
+}
+
+message GetOddsStatusRequest {
+  repeated SelectionRequest selections = 1;
+}
+
+message SelectionOddsStatus {
+  SelectionRequest selection = 1;
+  bool available = 2;
+  bool odds_changed = 3;
+  string current_odds = 4;
+  string reason = 5;
+}
+
+message GetOddsStatusResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  repeated SelectionOddsStatus data = 3;
+}
+
+message GetSharedBetslipRequest {
+  string share_code = 1;
+}
+
+message SharedBetslip {
+  repeated SelectionRequest selections = 1;
+  bool booked = 2;
+}
+
+message GetSharedBetslipResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  SharedBetslip data = 3;
 }

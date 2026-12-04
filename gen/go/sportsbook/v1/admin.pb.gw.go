@@ -162,14 +162,6 @@ func request_SportsbookAdminService_SetBrandLimits_0(ctx context.Context, marsha
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	val, ok := pathParams["brand_id"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
-	}
-	protoReq.BrandId, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
-	}
 	msg, err := client.SetBrandLimits(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
@@ -183,19 +175,11 @@ func local_request_SportsbookAdminService_SetBrandLimits_0(ctx context.Context, 
 	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq.Limits); err != nil && !errors.Is(err, io.EOF) {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	val, ok := pathParams["brand_id"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
-	}
-	protoReq.BrandId, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
-	}
 	msg, err := server.SetBrandLimits(ctx, &protoReq)
 	return msg, metadata, err
 }
 
-var filter_SportsbookAdminService_GetEffectiveLimits_0 = &utilities.DoubleArray{Encoding: map[string]int{"brand_id": 0}, Base: []int{1, 1, 0}, Check: []int{0, 1, 2}}
+var filter_SportsbookAdminService_GetEffectiveLimits_0 = &utilities.DoubleArray{Encoding: map[string]int{}, Base: []int(nil), Check: []int(nil)}
 
 func request_SportsbookAdminService_GetEffectiveLimits_0(ctx context.Context, marshaler runtime.Marshaler, client SportsbookAdminServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
@@ -205,14 +189,6 @@ func request_SportsbookAdminService_GetEffectiveLimits_0(ctx context.Context, ma
 	)
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
-	}
-	val, ok := pathParams["brand_id"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
-	}
-	protoReq.BrandId, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
 	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
@@ -230,14 +206,6 @@ func local_request_SportsbookAdminService_GetEffectiveLimits_0(ctx context.Conte
 		metadata runtime.ServerMetadata
 		err      error
 	)
-	val, ok := pathParams["brand_id"]
-	if !ok {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "brand_id")
-	}
-	protoReq.BrandId, err = runtime.String(val)
-	if err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "brand_id", err)
-	}
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
@@ -320,7 +288,7 @@ func RegisterSportsbookAdminServiceHandlerServer(ctx context.Context, mux *runti
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/SetBrandLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brands/{brand_id}/limits"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/SetBrandLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brand/limits"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -340,7 +308,7 @@ func RegisterSportsbookAdminServiceHandlerServer(ctx context.Context, mux *runti
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brands/{brand_id}/limits"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brand/limits"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -449,7 +417,7 @@ func RegisterSportsbookAdminServiceHandlerClient(ctx context.Context, mux *runti
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/SetBrandLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brands/{brand_id}/limits"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/SetBrandLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brand/limits"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -466,7 +434,7 @@ func RegisterSportsbookAdminServiceHandlerClient(ctx context.Context, mux *runti
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brands/{brand_id}/limits"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits", runtime.WithHTTPPathPattern("/v1/sportsbook/brand/limits"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
@@ -486,8 +454,8 @@ var (
 	pattern_SportsbookAdminService_ListBets_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "bets"}, ""))
 	pattern_SportsbookAdminService_GetBetslip_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "sportsbook", "bets", "identifier"}, ""))
 	pattern_SportsbookAdminService_SetOperatorLimits_0  = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "limits"}, ""))
-	pattern_SportsbookAdminService_SetBrandLimits_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "sportsbook", "brands", "brand_id", "limits"}, ""))
-	pattern_SportsbookAdminService_GetEffectiveLimits_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3, 2, 4}, []string{"v1", "sportsbook", "brands", "brand_id", "limits"}, ""))
+	pattern_SportsbookAdminService_SetBrandLimits_0     = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "sportsbook", "brand", "limits"}, ""))
+	pattern_SportsbookAdminService_GetEffectiveLimits_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "sportsbook", "brand", "limits"}, ""))
 )
 
 var (

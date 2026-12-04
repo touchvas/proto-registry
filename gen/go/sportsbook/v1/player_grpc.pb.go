@@ -8,7 +8,7 @@
 // apps call through api-gateway-service's player profile.
 //
 // Every method needs the player's session (Authorization: Bearer <token>); the bets are the
-// session's player's, in the brand named by brand_id. Request IDs travel as x-request-id.
+// session's player, in the brand selected by trusted gateway metadata. Request IDs travel as x-request-id.
 
 package sportsbookv1
 

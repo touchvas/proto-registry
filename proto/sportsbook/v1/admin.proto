@@ -14,15 +14,15 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 service SportsbookAdminService {
-  // ListBets returns a page of bets, newest first, filtered by brand, player, or placement or
-  // settlement status.
+  // ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
+  // player, placement, or settlement status.
   rpc ListBets(AdminListBetsRequest) returns (ListBetsResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/bets"};
   }
 
   // GetBetslip returns one bet with its events and selections, its risk decision and its
   // wallet references. identifier is the bet's UUID, its public reference or its operation
-  // ID; an empty brand_id searches every brand of the operator.
+  // ID. The trusted gateway metadata selects the brand.
   rpc GetBetslip(AdminGetBetslipRequest) returns (GetBetslipResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/bets/{identifier}"};
   }
@@ -39,7 +39,7 @@ service SportsbookAdminService {
   // SetBrandLimits sets a brand's own limits for a currency, overriding the operator's.
   rpc SetBrandLimits(SetBrandLimitsRequest) returns (BetLimitsResponse) {
     option (google.api.http) = {
-      put: "/v1/sportsbook/brands/{brand_id}/limits"
+      put: "/v1/sportsbook/brand/limits"
       body: "limits"
     };
   }
@@ -47,6 +47,6 @@ service SportsbookAdminService {
   // GetEffectiveLimits returns the limits that apply to a brand in a currency: its own, else
   // the operator's (source says which).
   rpc GetEffectiveLimits(GetEffectiveLimitsRequest) returns (BetLimitsResponse) {
-    option (google.api.http) = {get: "/v1/sportsbook/brands/{brand_id}/limits"};
+    option (google.api.http) = {get: "/v1/sportsbook/brand/limits"};
   }
 }

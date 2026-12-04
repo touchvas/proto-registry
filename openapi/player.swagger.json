@@ -116,9 +116,6 @@
         "language": {
           "type": "string"
         },
-        "brand_id": {
-          "type": "string"
-        },
         "player_id": {
           "type": "string"
         },
@@ -1467,9 +1464,6 @@
     },
     "sportsbook.v1.PlaceBetRequest": {
       "properties": {
-        "brand_id": {
-          "type": "string"
-        },
         "selections": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
@@ -2014,26 +2008,13 @@
         "tags": [
           "casino.v1.CasinoPublicService"
         ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          }
-        ]
+        "parameters": []
       }
     },
     "/v1/casino/games": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListGames",
         "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -2141,12 +2122,6 @@
             "name": "currency",
             "required": false,
             "type": "string"
-          },
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
           }
         ],
         "responses": {
@@ -2190,14 +2165,7 @@
         "tags": [
           "casino.v1.CasinoPublicService"
         ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          }
-        ]
+        "parameters": []
       }
     },
     "/v1/challenge": {
@@ -2632,12 +2600,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "in": "query",
             "name": "placement_status",
             "required": false,
             "type": "string"
@@ -2723,12 +2685,6 @@
             "in": "path",
             "name": "identifier",
             "required": true,
-            "type": "string"
-          },
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
             "type": "string"
           }
         ],

@@ -3,9 +3,10 @@ syntax = "proto3";
 // Player sportsbook API: placing bets and reading the player's own bets, which the player
 // apps call through api-gateway-service's player profile.
 //
-// Every method needs the player's session (Authorization: Bearer <token>). The gateway sends
-// trusted x-gateway-operator-id and x-gateway-brand-id metadata; any brand_id in the request
-// must match the resolved brand. Request IDs travel as x-request-id.
+// Cash placement and private bet history require a player session. Booking,
+// odds status, and share lookup accept guest requests. The gateway sends
+// trusted x-gateway-operator-id and x-gateway-brand-id metadata for all calls.
+// Request IDs travel as x-request-id.
 package sportsbook.v1;
 
 import "google/api/annotations.proto";
@@ -15,10 +16,9 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookPlayerService places a player's bets and lists them.
 service SportsbookPlayerService {
-  // PlaceBet prices the selections, checks the brand's limits and the player's balance, and
-  // places the bet. Send an Idempotency-Key header (8 to 128 printable ASCII characters,
-  // required): a retry with the same key returns the first placement (duplicate is true)
-  // instead of placing a second bet.
+  // PlaceBet books an unfunded slip when book_bet is true. Cash bets require
+  // authorization, a stake, and an Idempotency-Key header (8 to 128 printable
+  // ASCII characters). Both modes return a share code on success.
   rpc PlaceBet(PlaceBetRequest) returns (PlaceBetResponse) {
     option (google.api.http) = {
       post: "/v1/sportsbook/bets"
@@ -36,5 +36,16 @@ service SportsbookPlayerService {
   // is the bet's UUID, its public reference or its operation ID.
   rpc GetBetslip(PlayerGetBetslipRequest) returns (GetBetslipResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/bets/{identifier}"};
+  }
+
+  rpc GetOddsStatus(GetOddsStatusRequest) returns (GetOddsStatusResponse) {
+    option (google.api.http) = {
+      post: "/v1/sportsbook/betslip/odds-status"
+      body: "*"
+    };
+  }
+
+  rpc GetSharedBetslip(GetSharedBetslipRequest) returns (GetSharedBetslipResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/betslip/shared/{share_code}"};
   }
 }
