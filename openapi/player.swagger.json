@@ -100,9 +100,6 @@
     "casino.v1.CasinoPublicService.LaunchGameBody": {
       "description": "A real-money launch is still authenticated from the forwarded Authorization metadata.\nplayer_id and player_token remain for compatibility and are checked against that session.",
       "properties": {
-        "brand_id": {
-          "type": "string"
-        },
         "country": {
           "type": "string"
         },
@@ -923,6 +920,9 @@
           },
           "type": "array"
         },
+        "share_code": {
+          "type": "string"
+        },
         "stake": {
           "type": "string"
         },
@@ -1310,6 +1310,52 @@
       },
       "type": "object"
     },
+    "sportsbook.v1.GetOddsStatusRequest": {
+      "properties": {
+        "selections": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.GetOddsStatusResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SelectionOddsStatus",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.GetSharedBetslipResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportsbook.v1.SharedBetslip"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "sportsbook.v1.ListBetsResponse": {
       "properties": {
         "data": {
@@ -1470,8 +1516,8 @@
           "description": "Accept any higher or lower odds returned by final ValidateBetSlip validation.",
           "type": "boolean"
         },
-        "brand_id": {
-          "type": "string"
+        "book_bet": {
+          "type": "boolean"
         },
         "selections": {
           "items": {
@@ -1542,6 +1588,26 @@
       },
       "type": "object"
     },
+    "sportsbook.v1.SelectionOddsStatus": {
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "current_odds": {
+          "type": "string"
+        },
+        "odds_changed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "selection": {
+          "$ref": "#/definitions/sportsbook.v1.SelectionRequest"
+        }
+      },
+      "type": "object"
+    },
     "sportsbook.v1.SelectionRequest": {
       "properties": {
         "market_id": {
@@ -1559,6 +1625,21 @@
         },
         "specifier": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.SharedBetslip": {
+      "properties": {
+        "booked": {
+          "type": "boolean"
+        },
+        "selections": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
+            "type": "object"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -2004,14 +2085,6 @@
     "/v1/casino/categories": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListCategories",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          }
-        ],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2036,12 +2109,6 @@
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListGames",
         "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
           {
             "in": "query",
             "name": "provider_uuid",
@@ -2146,12 +2213,6 @@
           },
           {
             "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "in": "query",
             "name": "currency",
             "required": false,
             "type": "string"
@@ -2180,14 +2241,6 @@
     "/v1/casino/providers": {
       "get": {
         "operationId": "casino.v1.CasinoPublicService.ListProviders",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          }
-        ],
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2640,12 +2693,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "brand_id",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "in": "query",
             "name": "placement_status",
             "required": false,
             "type": "string"
@@ -2716,7 +2763,7 @@
             }
           }
         },
-        "summary": "PlaceBet prices the selections, checks the brand's limits and the player's balance, and\nplaces the bet. Send an Idempotency-Key header (8 to 128 printable ASCII characters,\nrequired): a retry with the same key returns the first placement (duplicate is true)\ninstead of placing a second bet.",
+        "summary": "PlaceBet books an unfunded slip when book_bet is true. Cash bets require\nauthorization, a stake, and an Idempotency-Key header (8 to 128 printable\nASCII characters). Both modes return a share code on success.",
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]
@@ -2731,12 +2778,6 @@
             "in": "path",
             "name": "identifier",
             "required": true,
-            "type": "string"
-          },
-          {
-            "in": "query",
-            "name": "brand_id",
-            "required": false,
             "type": "string"
           }
         ],
@@ -2755,6 +2796,68 @@
           }
         },
         "summary": "GetBetslip returns one of the player's bets with its events and selections. identifier\nis the bet's UUID, its public reference or its operation ID.",
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
+    "/v1/sportsbook/betslip/odds-status": {
+      "post": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.GetOddsStatus",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.GetOddsStatusRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.GetOddsStatusResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
+    "/v1/sportsbook/betslip/shared/{share_code}": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.GetSharedBetslip",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "share_code",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.GetSharedBetslipResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]

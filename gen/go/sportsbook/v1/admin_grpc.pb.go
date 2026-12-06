@@ -38,12 +38,12 @@ const (
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceClient interface {
-	// ListBets returns a page of bets, newest first, filtered by brand, player, or placement or
-	// settlement status.
+	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
+	// player, placement, or settlement status.
 	ListBets(ctx context.Context, in *AdminListBetsRequest, opts ...grpc.CallOption) (*ListBetsResponse, error)
 	// GetBetslip returns one bet with its events and selections, its risk decision and its
 	// wallet references. identifier is the bet's UUID, its public reference or its operation
-	// ID; an empty brand_id searches every brand of the operator.
+	// ID. The trusted gateway metadata selects the brand.
 	GetBetslip(ctx context.Context, in *AdminGetBetslipRequest, opts ...grpc.CallOption) (*GetBetslipResponse, error)
 	// SetOperatorLimits sets the operator's default limits for a currency, which apply to every
 	// brand without its own.
@@ -119,12 +119,12 @@ func (c *sportsbookAdminServiceClient) GetEffectiveLimits(ctx context.Context, i
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceServer interface {
-	// ListBets returns a page of bets, newest first, filtered by brand, player, or placement or
-	// settlement status.
+	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
+	// player, placement, or settlement status.
 	ListBets(context.Context, *AdminListBetsRequest) (*ListBetsResponse, error)
 	// GetBetslip returns one bet with its events and selections, its risk decision and its
 	// wallet references. identifier is the bet's UUID, its public reference or its operation
-	// ID; an empty brand_id searches every brand of the operator.
+	// ID. The trusted gateway metadata selects the brand.
 	GetBetslip(context.Context, *AdminGetBetslipRequest) (*GetBetslipResponse, error)
 	// SetOperatorLimits sets the operator's default limits for a currency, which apply to every
 	// brand without its own.

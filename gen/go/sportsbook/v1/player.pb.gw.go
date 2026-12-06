@@ -97,8 +97,6 @@ func local_request_SportsbookPlayerService_ListBets_0(ctx context.Context, marsh
 	return msg, metadata, err
 }
 
-var filter_SportsbookPlayerService_GetBetslip_0 = &utilities.DoubleArray{Encoding: map[string]int{"identifier": 0}, Base: []int{1, 1, 0}, Check: []int{0, 1, 2}}
-
 func request_SportsbookPlayerService_GetBetslip_0(ctx context.Context, marshaler runtime.Marshaler, client SportsbookPlayerServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
 		protoReq PlayerGetBetslipRequest
@@ -115,12 +113,6 @@ func request_SportsbookPlayerService_GetBetslip_0(ctx context.Context, marshaler
 	protoReq.Identifier, err = runtime.String(val)
 	if err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "identifier", err)
-	}
-	if err := req.ParseForm(); err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_SportsbookPlayerService_GetBetslip_0); err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
 	msg, err := client.GetBetslip(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
@@ -140,13 +132,73 @@ func local_request_SportsbookPlayerService_GetBetslip_0(ctx context.Context, mar
 	if err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "identifier", err)
 	}
-	if err := req.ParseForm(); err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
-	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_SportsbookPlayerService_GetBetslip_0); err != nil {
-		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
-	}
 	msg, err := server.GetBetslip(ctx, &protoReq)
+	return msg, metadata, err
+}
+
+func request_SportsbookPlayerService_GetOddsStatus_0(ctx context.Context, marshaler runtime.Marshaler, client SportsbookPlayerServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq GetOddsStatusRequest
+		metadata runtime.ServerMetadata
+	)
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	msg, err := client.GetOddsStatus(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_SportsbookPlayerService_GetOddsStatus_0(ctx context.Context, marshaler runtime.Marshaler, server SportsbookPlayerServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq GetOddsStatusRequest
+		metadata runtime.ServerMetadata
+	)
+	if err := marshaler.NewDecoder(req.Body).Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	msg, err := server.GetOddsStatus(ctx, &protoReq)
+	return msg, metadata, err
+}
+
+func request_SportsbookPlayerService_GetSharedBetslip_0(ctx context.Context, marshaler runtime.Marshaler, client SportsbookPlayerServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq GetSharedBetslipRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	val, ok := pathParams["share_code"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "share_code")
+	}
+	protoReq.ShareCode, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "share_code", err)
+	}
+	msg, err := client.GetSharedBetslip(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_SportsbookPlayerService_GetSharedBetslip_0(ctx context.Context, marshaler runtime.Marshaler, server SportsbookPlayerServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq GetSharedBetslipRequest
+		metadata runtime.ServerMetadata
+		err      error
+	)
+	val, ok := pathParams["share_code"]
+	if !ok {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "missing parameter %s", "share_code")
+	}
+	protoReq.ShareCode, err = runtime.String(val)
+	if err != nil {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "type mismatch, parameter: %s, error: %v", "share_code", err)
+	}
+	msg, err := server.GetSharedBetslip(ctx, &protoReq)
 	return msg, metadata, err
 }
 
@@ -215,6 +267,46 @@ func RegisterSportsbookPlayerServiceHandlerServer(ctx context.Context, mux *runt
 			return
 		}
 		forward_SportsbookPlayerService_GetBetslip_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodPost, pattern_SportsbookPlayerService_GetOddsStatus_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookPlayerService/GetOddsStatus", runtime.WithHTTPPathPattern("/v1/sportsbook/betslip/odds-status"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_SportsbookPlayerService_GetOddsStatus_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_SportsbookPlayerService_GetOddsStatus_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodGet, pattern_SportsbookPlayerService_GetSharedBetslip_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/sportsbook.v1.SportsbookPlayerService/GetSharedBetslip", runtime.WithHTTPPathPattern("/v1/sportsbook/betslip/shared/{share_code}"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_SportsbookPlayerService_GetSharedBetslip_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_SportsbookPlayerService_GetSharedBetslip_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 
 	return nil
@@ -307,17 +399,55 @@ func RegisterSportsbookPlayerServiceHandlerClient(ctx context.Context, mux *runt
 		}
 		forward_SportsbookPlayerService_GetBetslip_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
+	mux.Handle(http.MethodPost, pattern_SportsbookPlayerService_GetOddsStatus_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookPlayerService/GetOddsStatus", runtime.WithHTTPPathPattern("/v1/sportsbook/betslip/odds-status"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_SportsbookPlayerService_GetOddsStatus_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_SportsbookPlayerService_GetOddsStatus_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodGet, pattern_SportsbookPlayerService_GetSharedBetslip_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/sportsbook.v1.SportsbookPlayerService/GetSharedBetslip", runtime.WithHTTPPathPattern("/v1/sportsbook/betslip/shared/{share_code}"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_SportsbookPlayerService_GetSharedBetslip_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_SportsbookPlayerService_GetSharedBetslip_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
 	return nil
 }
 
 var (
-	pattern_SportsbookPlayerService_PlaceBet_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "bets"}, ""))
-	pattern_SportsbookPlayerService_ListBets_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "bets"}, ""))
-	pattern_SportsbookPlayerService_GetBetslip_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "sportsbook", "bets", "identifier"}, ""))
+	pattern_SportsbookPlayerService_PlaceBet_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "bets"}, ""))
+	pattern_SportsbookPlayerService_ListBets_0         = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2}, []string{"v1", "sportsbook", "bets"}, ""))
+	pattern_SportsbookPlayerService_GetBetslip_0       = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 1, 0, 4, 1, 5, 3}, []string{"v1", "sportsbook", "bets", "identifier"}, ""))
+	pattern_SportsbookPlayerService_GetOddsStatus_0    = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"v1", "sportsbook", "betslip", "odds-status"}, ""))
+	pattern_SportsbookPlayerService_GetSharedBetslip_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 1, 0, 4, 1, 5, 4}, []string{"v1", "sportsbook", "betslip", "shared", "share_code"}, ""))
 )
 
 var (
-	forward_SportsbookPlayerService_PlaceBet_0   = runtime.ForwardResponseMessage
-	forward_SportsbookPlayerService_ListBets_0   = runtime.ForwardResponseMessage
-	forward_SportsbookPlayerService_GetBetslip_0 = runtime.ForwardResponseMessage
+	forward_SportsbookPlayerService_PlaceBet_0         = runtime.ForwardResponseMessage
+	forward_SportsbookPlayerService_ListBets_0         = runtime.ForwardResponseMessage
+	forward_SportsbookPlayerService_GetBetslip_0       = runtime.ForwardResponseMessage
+	forward_SportsbookPlayerService_GetOddsStatus_0    = runtime.ForwardResponseMessage
+	forward_SportsbookPlayerService_GetSharedBetslip_0 = runtime.ForwardResponseMessage
 )

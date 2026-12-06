@@ -7,9 +7,10 @@
 // Player sportsbook API: placing bets and reading the player's own bets, which the player
 // apps call through api-gateway-service's player profile.
 //
-// Every method needs the player's session (Authorization: Bearer <token>). The gateway sends
-// trusted x-gateway-operator-id and x-gateway-brand-id metadata; any brand_id in the request
-// must match the resolved brand. Request IDs travel as x-request-id.
+// Cash placement and private bet history require a player session. Booking,
+// odds status, and share lookup accept guest requests. The gateway sends
+// trusted x-gateway-operator-id and x-gateway-brand-id metadata for all calls.
+// Request IDs travel as x-request-id.
 
 package sportsbookv1
 
@@ -26,9 +27,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SportsbookPlayerService_PlaceBet_FullMethodName   = "/sportsbook.v1.SportsbookPlayerService/PlaceBet"
-	SportsbookPlayerService_ListBets_FullMethodName   = "/sportsbook.v1.SportsbookPlayerService/ListBets"
-	SportsbookPlayerService_GetBetslip_FullMethodName = "/sportsbook.v1.SportsbookPlayerService/GetBetslip"
+	SportsbookPlayerService_PlaceBet_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/PlaceBet"
+	SportsbookPlayerService_ListBets_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/ListBets"
+	SportsbookPlayerService_GetBetslip_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/GetBetslip"
+	SportsbookPlayerService_GetOddsStatus_FullMethodName    = "/sportsbook.v1.SportsbookPlayerService/GetOddsStatus"
+	SportsbookPlayerService_GetSharedBetslip_FullMethodName = "/sportsbook.v1.SportsbookPlayerService/GetSharedBetslip"
 )
 
 // SportsbookPlayerServiceClient is the client API for SportsbookPlayerService service.
@@ -37,10 +40,9 @@ const (
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceClient interface {
-	// PlaceBet prices the selections, checks the brand's limits and the player's balance, and
-	// places the bet. Send an Idempotency-Key header (8 to 128 printable ASCII characters,
-	// required): a retry with the same key returns the first placement (duplicate is true)
-	// instead of placing a second bet.
+	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
+	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
+	// ASCII characters). Both modes return a share code on success.
 	PlaceBet(ctx context.Context, in *PlaceBetRequest, opts ...grpc.CallOption) (*PlaceBetResponse, error)
 	// ListBets returns a page of the player's bets, newest first, filtered by placement or
 	// settlement status.
@@ -48,6 +50,8 @@ type SportsbookPlayerServiceClient interface {
 	// GetBetslip returns one of the player's bets with its events and selections. identifier
 	// is the bet's UUID, its public reference or its operation ID.
 	GetBetslip(ctx context.Context, in *PlayerGetBetslipRequest, opts ...grpc.CallOption) (*GetBetslipResponse, error)
+	GetOddsStatus(ctx context.Context, in *GetOddsStatusRequest, opts ...grpc.CallOption) (*GetOddsStatusResponse, error)
+	GetSharedBetslip(ctx context.Context, in *GetSharedBetslipRequest, opts ...grpc.CallOption) (*GetSharedBetslipResponse, error)
 }
 
 type sportsbookPlayerServiceClient struct {
@@ -88,16 +92,35 @@ func (c *sportsbookPlayerServiceClient) GetBetslip(ctx context.Context, in *Play
 	return out, nil
 }
 
+func (c *sportsbookPlayerServiceClient) GetOddsStatus(ctx context.Context, in *GetOddsStatusRequest, opts ...grpc.CallOption) (*GetOddsStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetOddsStatusResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_GetOddsStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookPlayerServiceClient) GetSharedBetslip(ctx context.Context, in *GetSharedBetslipRequest, opts ...grpc.CallOption) (*GetSharedBetslipResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetSharedBetslipResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_GetSharedBetslip_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SportsbookPlayerServiceServer is the server API for SportsbookPlayerService service.
 // All implementations must embed UnimplementedSportsbookPlayerServiceServer
 // for forward compatibility.
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceServer interface {
-	// PlaceBet prices the selections, checks the brand's limits and the player's balance, and
-	// places the bet. Send an Idempotency-Key header (8 to 128 printable ASCII characters,
-	// required): a retry with the same key returns the first placement (duplicate is true)
-	// instead of placing a second bet.
+	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
+	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
+	// ASCII characters). Both modes return a share code on success.
 	PlaceBet(context.Context, *PlaceBetRequest) (*PlaceBetResponse, error)
 	// ListBets returns a page of the player's bets, newest first, filtered by placement or
 	// settlement status.
@@ -105,6 +128,8 @@ type SportsbookPlayerServiceServer interface {
 	// GetBetslip returns one of the player's bets with its events and selections. identifier
 	// is the bet's UUID, its public reference or its operation ID.
 	GetBetslip(context.Context, *PlayerGetBetslipRequest) (*GetBetslipResponse, error)
+	GetOddsStatus(context.Context, *GetOddsStatusRequest) (*GetOddsStatusResponse, error)
+	GetSharedBetslip(context.Context, *GetSharedBetslipRequest) (*GetSharedBetslipResponse, error)
 	mustEmbedUnimplementedSportsbookPlayerServiceServer()
 }
 
@@ -123,6 +148,12 @@ func (UnimplementedSportsbookPlayerServiceServer) ListBets(context.Context, *Pla
 }
 func (UnimplementedSportsbookPlayerServiceServer) GetBetslip(context.Context, *PlayerGetBetslipRequest) (*GetBetslipResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBetslip not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) GetOddsStatus(context.Context, *GetOddsStatusRequest) (*GetOddsStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetOddsStatus not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) GetSharedBetslip(context.Context, *GetSharedBetslipRequest) (*GetSharedBetslipResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSharedBetslip not implemented")
 }
 func (UnimplementedSportsbookPlayerServiceServer) mustEmbedUnimplementedSportsbookPlayerServiceServer() {
 }
@@ -200,6 +231,42 @@ func _SportsbookPlayerService_GetBetslip_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SportsbookPlayerService_GetOddsStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetOddsStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).GetOddsStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_GetOddsStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).GetOddsStatus(ctx, req.(*GetOddsStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookPlayerService_GetSharedBetslip_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSharedBetslipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).GetSharedBetslip(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_GetSharedBetslip_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).GetSharedBetslip(ctx, req.(*GetSharedBetslipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SportsbookPlayerService_ServiceDesc is the grpc.ServiceDesc for SportsbookPlayerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -218,6 +285,14 @@ var SportsbookPlayerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetBetslip",
 			Handler:    _SportsbookPlayerService_GetBetslip_Handler,
+		},
+		{
+			MethodName: "GetOddsStatus",
+			Handler:    _SportsbookPlayerService_GetOddsStatus_Handler,
+		},
+		{
+			MethodName: "GetSharedBetslip",
+			Handler:    _SportsbookPlayerService_GetSharedBetslip_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
