@@ -16,6 +16,14 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/casino/v1;casinov
 
 message EmptyRequest {}
 
+message ConfigureWinAlertSettingsRequest {
+  string currency = 1;
+  string minimum_win = 2;
+  repeated string admin_phones = 3;
+  // Defaults to active. Use inactive to stop creating new alerts.
+  string status = 4;
+}
+
 message ProviderRequest { string provider_uuid = 1; }
 
 message BrandProviderRequest {

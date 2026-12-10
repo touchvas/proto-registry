@@ -15,6 +15,13 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/casino/v1;casinov
 
 // CasinoOperatorAdminService administers the operator's casino.
 service CasinoOperatorAdminService {
+  rpc ConfigureWinAlertSettings(ConfigureWinAlertSettingsRequest) returns (OperationResponse) {
+    option (google.api.http) = {
+      put: "/v1/casino/win-alert-settings/{currency}"
+      body: "*"
+    };
+  }
+
   // ListAvailableProviders returns the provider integrations registered in
   // casino-provider-service, which the operator may assign to its brands.
   rpc ListAvailableProviders(EmptyRequest) returns (AvailableProvidersResponse) {
