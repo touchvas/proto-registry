@@ -33,7 +33,7 @@ service SportsbookPlayerService {
   }
 
   // GetBetslip returns one of the player's bets with its events and selections. identifier
-  // is the bet's UUID, its public reference or its operation ID.
+  // is the bet's UUID, public reference, operation ID, or share code.
   rpc GetBetslip(PlayerGetBetslipRequest) returns (GetBetslipResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/bets/{identifier}"};
   }

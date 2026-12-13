@@ -236,3 +236,38 @@ message GetSharedBetslipResponse {
   string status_description = 2;
   SharedBetslip data = 3;
 }
+
+message ListManualReviewPayoutsRequest {
+  uint64 before_wallet_operation_id = 1;
+  uint32 limit = 2;
+}
+
+message ManualReviewPayout {
+  uint64 wallet_operation_id = 1;
+  uint64 bet_id = 2;
+  string bet_uuid = 3;
+  string reference = 4;
+  uint64 settlement_message_id = 5;
+  string wallet_status = 6;
+  uint32 attempts = 7;
+  string amount = 8;
+  string currency = 9;
+  string last_error = 10;
+}
+
+message ListManualReviewPayoutsResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  repeated ManualReviewPayout data = 3;
+  uint64 next_before_wallet_operation_id = 4;
+}
+
+message ResolveManualReviewPayoutRequest {
+  uint64 wallet_operation_id = 1;
+}
+
+message ResolveManualReviewPayoutResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  uint64 wallet_operation_id = 3;
+}
