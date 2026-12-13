@@ -320,6 +320,24 @@
       },
       "type": "object"
     },
+    "casino.v1.CasinoOperatorAdminService.ConfigureWinAlertSettingsBody": {
+      "properties": {
+        "admin_phones": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "minimum_win": {
+          "type": "string"
+        },
+        "status": {
+          "description": "Defaults to active. Use inactive to stop creating new alerts.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "casino.v1.CasinoOperatorAdminService.SyncProviderGamesBody": {
       "properties": {
         "batch_size": {
@@ -1912,6 +1930,87 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "sportsbook.v1.ListManualReviewPayoutsResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.ManualReviewPayout",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_before_wallet_operation_id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.ManualReviewPayout": {
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "attempts": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "bet_id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "bet_uuid": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "last_error": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "settlement_message_id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "wallet_operation_id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "wallet_status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.ResolveManualReviewPayoutResponse": {
+      "properties": {
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        },
+        "wallet_operation_id": {
+          "format": "uint64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.SportsbookAdminService.ResolveManualReviewPayoutBody": {
       "type": "object"
     },
     "wallet.admin.v1.Adjustment": {
@@ -5822,6 +5921,44 @@
         ]
       }
     },
+    "/v1/casino/win-alert-settings/{currency}": {
+      "put": {
+        "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureWinAlertSettings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "currency",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/casino.v1.CasinoOperatorAdminService.ConfigureWinAlertSettingsBody"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/casino.v1.OperationResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "casino.v1.CasinoOperatorAdminService"
+        ]
+      }
+    },
     "/v1/challenge": {
       "post": {
         "operationId": "identity.admin.v1.AuthService.CreateChallenge",
@@ -6304,6 +6441,83 @@
         "summary": "GetOperator reads one operator.",
         "tags": [
           "platform.admin.v1.PlatformService"
+        ]
+      }
+    },
+    "/v1/sportsbook/admin/manual-review-payouts": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookAdminService.ListManualReviewPayouts",
+        "parameters": [
+          {
+            "format": "uint64",
+            "in": "query",
+            "name": "before_wallet_operation_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.ListManualReviewPayoutsResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookAdminService"
+        ]
+      }
+    },
+    "/v1/sportsbook/admin/manual-review-payouts/{wallet_operation_id}/resolve": {
+      "post": {
+        "operationId": "sportsbook.v1.SportsbookAdminService.ResolveManualReviewPayout",
+        "parameters": [
+          {
+            "format": "uint64",
+            "in": "path",
+            "name": "wallet_operation_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.SportsbookAdminService.ResolveManualReviewPayoutBody"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.ResolveManualReviewPayoutResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookAdminService"
         ]
       }
     },

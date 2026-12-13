@@ -25,11 +25,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SportsbookAdminService_ListBets_FullMethodName           = "/sportsbook.v1.SportsbookAdminService/ListBets"
-	SportsbookAdminService_GetBetslip_FullMethodName         = "/sportsbook.v1.SportsbookAdminService/GetBetslip"
-	SportsbookAdminService_SetOperatorLimits_FullMethodName  = "/sportsbook.v1.SportsbookAdminService/SetOperatorLimits"
-	SportsbookAdminService_SetBrandLimits_FullMethodName     = "/sportsbook.v1.SportsbookAdminService/SetBrandLimits"
-	SportsbookAdminService_GetEffectiveLimits_FullMethodName = "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits"
+	SportsbookAdminService_ListManualReviewPayouts_FullMethodName   = "/sportsbook.v1.SportsbookAdminService/ListManualReviewPayouts"
+	SportsbookAdminService_ResolveManualReviewPayout_FullMethodName = "/sportsbook.v1.SportsbookAdminService/ResolveManualReviewPayout"
+	SportsbookAdminService_ListBets_FullMethodName                  = "/sportsbook.v1.SportsbookAdminService/ListBets"
+	SportsbookAdminService_GetBetslip_FullMethodName                = "/sportsbook.v1.SportsbookAdminService/GetBetslip"
+	SportsbookAdminService_SetOperatorLimits_FullMethodName         = "/sportsbook.v1.SportsbookAdminService/SetOperatorLimits"
+	SportsbookAdminService_SetBrandLimits_FullMethodName            = "/sportsbook.v1.SportsbookAdminService/SetBrandLimits"
+	SportsbookAdminService_GetEffectiveLimits_FullMethodName        = "/sportsbook.v1.SportsbookAdminService/GetEffectiveLimits"
 )
 
 // SportsbookAdminServiceClient is the client API for SportsbookAdminService service.
@@ -38,6 +40,8 @@ const (
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceClient interface {
+	ListManualReviewPayouts(ctx context.Context, in *ListManualReviewPayoutsRequest, opts ...grpc.CallOption) (*ListManualReviewPayoutsResponse, error)
+	ResolveManualReviewPayout(ctx context.Context, in *ResolveManualReviewPayoutRequest, opts ...grpc.CallOption) (*ResolveManualReviewPayoutResponse, error)
 	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
 	// player, placement, or settlement status.
 	ListBets(ctx context.Context, in *AdminListBetsRequest, opts ...grpc.CallOption) (*ListBetsResponse, error)
@@ -61,6 +65,26 @@ type sportsbookAdminServiceClient struct {
 
 func NewSportsbookAdminServiceClient(cc grpc.ClientConnInterface) SportsbookAdminServiceClient {
 	return &sportsbookAdminServiceClient{cc}
+}
+
+func (c *sportsbookAdminServiceClient) ListManualReviewPayouts(ctx context.Context, in *ListManualReviewPayoutsRequest, opts ...grpc.CallOption) (*ListManualReviewPayoutsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListManualReviewPayoutsResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ListManualReviewPayouts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) ResolveManualReviewPayout(ctx context.Context, in *ResolveManualReviewPayoutRequest, opts ...grpc.CallOption) (*ResolveManualReviewPayoutResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveManualReviewPayoutResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ResolveManualReviewPayout_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sportsbookAdminServiceClient) ListBets(ctx context.Context, in *AdminListBetsRequest, opts ...grpc.CallOption) (*ListBetsResponse, error) {
@@ -119,6 +143,8 @@ func (c *sportsbookAdminServiceClient) GetEffectiveLimits(ctx context.Context, i
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceServer interface {
+	ListManualReviewPayouts(context.Context, *ListManualReviewPayoutsRequest) (*ListManualReviewPayoutsResponse, error)
+	ResolveManualReviewPayout(context.Context, *ResolveManualReviewPayoutRequest) (*ResolveManualReviewPayoutResponse, error)
 	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
 	// player, placement, or settlement status.
 	ListBets(context.Context, *AdminListBetsRequest) (*ListBetsResponse, error)
@@ -144,6 +170,12 @@ type SportsbookAdminServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSportsbookAdminServiceServer struct{}
 
+func (UnimplementedSportsbookAdminServiceServer) ListManualReviewPayouts(context.Context, *ListManualReviewPayoutsRequest) (*ListManualReviewPayoutsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListManualReviewPayouts not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) ResolveManualReviewPayout(context.Context, *ResolveManualReviewPayoutRequest) (*ResolveManualReviewPayoutResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResolveManualReviewPayout not implemented")
+}
 func (UnimplementedSportsbookAdminServiceServer) ListBets(context.Context, *AdminListBetsRequest) (*ListBetsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListBets not implemented")
 }
@@ -179,6 +211,42 @@ func RegisterSportsbookAdminServiceServer(s grpc.ServiceRegistrar, srv Sportsboo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SportsbookAdminService_ServiceDesc, srv)
+}
+
+func _SportsbookAdminService_ListManualReviewPayouts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListManualReviewPayoutsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ListManualReviewPayouts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ListManualReviewPayouts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ListManualReviewPayouts(ctx, req.(*ListManualReviewPayoutsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_ResolveManualReviewPayout_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveManualReviewPayoutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ResolveManualReviewPayout(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ResolveManualReviewPayout_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ResolveManualReviewPayout(ctx, req.(*ResolveManualReviewPayoutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SportsbookAdminService_ListBets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -278,6 +346,14 @@ var SportsbookAdminService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "sportsbook.v1.SportsbookAdminService",
 	HandlerType: (*SportsbookAdminServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListManualReviewPayouts",
+			Handler:    _SportsbookAdminService_ListManualReviewPayouts_Handler,
+		},
+		{
+			MethodName: "ResolveManualReviewPayout",
+			Handler:    _SportsbookAdminService_ResolveManualReviewPayout_Handler,
+		},
 		{
 			MethodName: "ListBets",
 			Handler:    _SportsbookAdminService_ListBets_Handler,

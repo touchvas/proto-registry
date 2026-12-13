@@ -48,7 +48,7 @@ type SportsbookPlayerServiceClient interface {
 	// settlement status.
 	ListBets(ctx context.Context, in *PlayerListBetsRequest, opts ...grpc.CallOption) (*ListBetsResponse, error)
 	// GetBetslip returns one of the player's bets with its events and selections. identifier
-	// is the bet's UUID, its public reference or its operation ID.
+	// is the bet's UUID, public reference, operation ID, or share code.
 	GetBetslip(ctx context.Context, in *PlayerGetBetslipRequest, opts ...grpc.CallOption) (*GetBetslipResponse, error)
 	GetOddsStatus(ctx context.Context, in *GetOddsStatusRequest, opts ...grpc.CallOption) (*GetOddsStatusResponse, error)
 	GetSharedBetslip(ctx context.Context, in *GetSharedBetslipRequest, opts ...grpc.CallOption) (*GetSharedBetslipResponse, error)
@@ -126,7 +126,7 @@ type SportsbookPlayerServiceServer interface {
 	// settlement status.
 	ListBets(context.Context, *PlayerListBetsRequest) (*ListBetsResponse, error)
 	// GetBetslip returns one of the player's bets with its events and selections. identifier
-	// is the bet's UUID, its public reference or its operation ID.
+	// is the bet's UUID, public reference, operation ID, or share code.
 	GetBetslip(context.Context, *PlayerGetBetslipRequest) (*GetBetslipResponse, error)
 	GetOddsStatus(context.Context, *GetOddsStatusRequest) (*GetOddsStatusResponse, error)
 	GetSharedBetslip(context.Context, *GetSharedBetslipRequest) (*GetSharedBetslipResponse, error)

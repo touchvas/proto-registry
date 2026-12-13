@@ -2062,6 +2062,346 @@ func (x *GetSharedBetslipResponse) GetData() *SharedBetslip {
 	return nil
 }
 
+type ListManualReviewPayoutsRequest struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	BeforeWalletOperationId uint64                 `protobuf:"varint,1,opt,name=before_wallet_operation_id,json=beforeWalletOperationId,proto3" json:"before_wallet_operation_id,omitempty"`
+	Limit                   uint32                 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ListManualReviewPayoutsRequest) Reset() {
+	*x = ListManualReviewPayoutsRequest{}
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManualReviewPayoutsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManualReviewPayoutsRequest) ProtoMessage() {}
+
+func (x *ListManualReviewPayoutsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManualReviewPayoutsRequest.ProtoReflect.Descriptor instead.
+func (*ListManualReviewPayoutsRequest) Descriptor() ([]byte, []int) {
+	return file_sportsbook_v1_sportsbook_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ListManualReviewPayoutsRequest) GetBeforeWalletOperationId() uint64 {
+	if x != nil {
+		return x.BeforeWalletOperationId
+	}
+	return 0
+}
+
+func (x *ListManualReviewPayoutsRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ManualReviewPayout struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	WalletOperationId   uint64                 `protobuf:"varint,1,opt,name=wallet_operation_id,json=walletOperationId,proto3" json:"wallet_operation_id,omitempty"`
+	BetId               uint64                 `protobuf:"varint,2,opt,name=bet_id,json=betId,proto3" json:"bet_id,omitempty"`
+	BetUuid             string                 `protobuf:"bytes,3,opt,name=bet_uuid,json=betUuid,proto3" json:"bet_uuid,omitempty"`
+	Reference           string                 `protobuf:"bytes,4,opt,name=reference,proto3" json:"reference,omitempty"`
+	SettlementMessageId uint64                 `protobuf:"varint,5,opt,name=settlement_message_id,json=settlementMessageId,proto3" json:"settlement_message_id,omitempty"`
+	WalletStatus        string                 `protobuf:"bytes,6,opt,name=wallet_status,json=walletStatus,proto3" json:"wallet_status,omitempty"`
+	Attempts            uint32                 `protobuf:"varint,7,opt,name=attempts,proto3" json:"attempts,omitempty"`
+	Amount              string                 `protobuf:"bytes,8,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency            string                 `protobuf:"bytes,9,opt,name=currency,proto3" json:"currency,omitempty"`
+	LastError           string                 `protobuf:"bytes,10,opt,name=last_error,json=lastError,proto3" json:"last_error,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ManualReviewPayout) Reset() {
+	*x = ManualReviewPayout{}
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManualReviewPayout) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManualReviewPayout) ProtoMessage() {}
+
+func (x *ManualReviewPayout) ProtoReflect() protoreflect.Message {
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManualReviewPayout.ProtoReflect.Descriptor instead.
+func (*ManualReviewPayout) Descriptor() ([]byte, []int) {
+	return file_sportsbook_v1_sportsbook_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ManualReviewPayout) GetWalletOperationId() uint64 {
+	if x != nil {
+		return x.WalletOperationId
+	}
+	return 0
+}
+
+func (x *ManualReviewPayout) GetBetId() uint64 {
+	if x != nil {
+		return x.BetId
+	}
+	return 0
+}
+
+func (x *ManualReviewPayout) GetBetUuid() string {
+	if x != nil {
+		return x.BetUuid
+	}
+	return ""
+}
+
+func (x *ManualReviewPayout) GetReference() string {
+	if x != nil {
+		return x.Reference
+	}
+	return ""
+}
+
+func (x *ManualReviewPayout) GetSettlementMessageId() uint64 {
+	if x != nil {
+		return x.SettlementMessageId
+	}
+	return 0
+}
+
+func (x *ManualReviewPayout) GetWalletStatus() string {
+	if x != nil {
+		return x.WalletStatus
+	}
+	return ""
+}
+
+func (x *ManualReviewPayout) GetAttempts() uint32 {
+	if x != nil {
+		return x.Attempts
+	}
+	return 0
+}
+
+func (x *ManualReviewPayout) GetAmount() string {
+	if x != nil {
+		return x.Amount
+	}
+	return ""
+}
+
+func (x *ManualReviewPayout) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *ManualReviewPayout) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+type ListManualReviewPayoutsResponse struct {
+	state                       protoimpl.MessageState `protogen:"open.v1"`
+	StatusCode                  int32                  `protobuf:"varint,1,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"`
+	StatusDescription           string                 `protobuf:"bytes,2,opt,name=status_description,json=statusDescription,proto3" json:"status_description,omitempty"`
+	Data                        []*ManualReviewPayout  `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
+	NextBeforeWalletOperationId uint64                 `protobuf:"varint,4,opt,name=next_before_wallet_operation_id,json=nextBeforeWalletOperationId,proto3" json:"next_before_wallet_operation_id,omitempty"`
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *ListManualReviewPayoutsResponse) Reset() {
+	*x = ListManualReviewPayoutsResponse{}
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManualReviewPayoutsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManualReviewPayoutsResponse) ProtoMessage() {}
+
+func (x *ListManualReviewPayoutsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManualReviewPayoutsResponse.ProtoReflect.Descriptor instead.
+func (*ListManualReviewPayoutsResponse) Descriptor() ([]byte, []int) {
+	return file_sportsbook_v1_sportsbook_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ListManualReviewPayoutsResponse) GetStatusCode() int32 {
+	if x != nil {
+		return x.StatusCode
+	}
+	return 0
+}
+
+func (x *ListManualReviewPayoutsResponse) GetStatusDescription() string {
+	if x != nil {
+		return x.StatusDescription
+	}
+	return ""
+}
+
+func (x *ListManualReviewPayoutsResponse) GetData() []*ManualReviewPayout {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListManualReviewPayoutsResponse) GetNextBeforeWalletOperationId() uint64 {
+	if x != nil {
+		return x.NextBeforeWalletOperationId
+	}
+	return 0
+}
+
+type ResolveManualReviewPayoutRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	WalletOperationId uint64                 `protobuf:"varint,1,opt,name=wallet_operation_id,json=walletOperationId,proto3" json:"wallet_operation_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ResolveManualReviewPayoutRequest) Reset() {
+	*x = ResolveManualReviewPayoutRequest{}
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveManualReviewPayoutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveManualReviewPayoutRequest) ProtoMessage() {}
+
+func (x *ResolveManualReviewPayoutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveManualReviewPayoutRequest.ProtoReflect.Descriptor instead.
+func (*ResolveManualReviewPayoutRequest) Descriptor() ([]byte, []int) {
+	return file_sportsbook_v1_sportsbook_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ResolveManualReviewPayoutRequest) GetWalletOperationId() uint64 {
+	if x != nil {
+		return x.WalletOperationId
+	}
+	return 0
+}
+
+type ResolveManualReviewPayoutResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	StatusCode        int32                  `protobuf:"varint,1,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"`
+	StatusDescription string                 `protobuf:"bytes,2,opt,name=status_description,json=statusDescription,proto3" json:"status_description,omitempty"`
+	WalletOperationId uint64                 `protobuf:"varint,3,opt,name=wallet_operation_id,json=walletOperationId,proto3" json:"wallet_operation_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ResolveManualReviewPayoutResponse) Reset() {
+	*x = ResolveManualReviewPayoutResponse{}
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveManualReviewPayoutResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveManualReviewPayoutResponse) ProtoMessage() {}
+
+func (x *ResolveManualReviewPayoutResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sportsbook_v1_sportsbook_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveManualReviewPayoutResponse.ProtoReflect.Descriptor instead.
+func (*ResolveManualReviewPayoutResponse) Descriptor() ([]byte, []int) {
+	return file_sportsbook_v1_sportsbook_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ResolveManualReviewPayoutResponse) GetStatusCode() int32 {
+	if x != nil {
+		return x.StatusCode
+	}
+	return 0
+}
+
+func (x *ResolveManualReviewPayoutResponse) GetStatusDescription() string {
+	if x != nil {
+		return x.StatusDescription
+	}
+	return ""
+}
+
+func (x *ResolveManualReviewPayoutResponse) GetWalletOperationId() uint64 {
+	if x != nil {
+		return x.WalletOperationId
+	}
+	return 0
+}
+
 var File_sportsbook_v1_sportsbook_proto protoreflect.FileDescriptor
 
 var file_sportsbook_v1_sportsbook_proto_rawDesc = []byte{
@@ -2400,12 +2740,72 @@ var file_sportsbook_v1_sportsbook_proto_rawDesc = []byte{
 	0x69, 0x6f, 0x6e, 0x12, 0x30, 0x0a, 0x04, 0x64, 0x61, 0x74, 0x61, 0x18, 0x03, 0x20, 0x01, 0x28,
 	0x0b, 0x32, 0x1c, 0x2e, 0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2e, 0x76,
 	0x31, 0x2e, 0x53, 0x68, 0x61, 0x72, 0x65, 0x64, 0x42, 0x65, 0x74, 0x73, 0x6c, 0x69, 0x70, 0x52,
-	0x04, 0x64, 0x61, 0x74, 0x61, 0x42, 0x46, 0x5a, 0x44, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e,
-	0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x6f, 0x75, 0x63, 0x68, 0x76, 0x61, 0x73, 0x2f, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x2d, 0x72, 0x65, 0x67, 0x69, 0x73, 0x74, 0x72, 0x79, 0x2f, 0x67, 0x65, 0x6e, 0x2f,
-	0x67, 0x6f, 0x2f, 0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2f, 0x76, 0x31,
-	0x3b, 0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x76, 0x31, 0x62, 0x06, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x04, 0x64, 0x61, 0x74, 0x61, 0x22, 0x73, 0x0a, 0x1e, 0x4c, 0x69, 0x73, 0x74, 0x4d, 0x61, 0x6e,
+	0x75, 0x61, 0x6c, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x3b, 0x0a, 0x1a, 0x62, 0x65, 0x66, 0x6f, 0x72,
+	0x65, 0x5f, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x52, 0x17, 0x62, 0x65, 0x66,
+	0x6f, 0x72, 0x65, 0x57, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x49, 0x64, 0x12, 0x14, 0x0a, 0x05, 0x6c, 0x69, 0x6d, 0x69, 0x74, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x0d, 0x52, 0x05, 0x6c, 0x69, 0x6d, 0x69, 0x74, 0x22, 0xdc, 0x02, 0x0a, 0x12, 0x4d,
+	0x61, 0x6e, 0x75, 0x61, 0x6c, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x61, 0x79, 0x6f, 0x75,
+	0x74, 0x12, 0x2e, 0x0a, 0x13, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f, 0x6f, 0x70, 0x65, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x52, 0x11,
+	0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49,
+	0x64, 0x12, 0x15, 0x0a, 0x06, 0x62, 0x65, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x04, 0x52, 0x05, 0x62, 0x65, 0x74, 0x49, 0x64, 0x12, 0x19, 0x0a, 0x08, 0x62, 0x65, 0x74, 0x5f,
+	0x75, 0x75, 0x69, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x62, 0x65, 0x74, 0x55,
+	0x75, 0x69, 0x64, 0x12, 0x1c, 0x0a, 0x09, 0x72, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65,
+	0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09, 0x72, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63,
+	0x65, 0x12, 0x32, 0x0a, 0x15, 0x73, 0x65, 0x74, 0x74, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x5f,
+	0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x05, 0x20, 0x01, 0x28, 0x04,
+	0x52, 0x13, 0x73, 0x65, 0x74, 0x74, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x4d, 0x65, 0x73, 0x73,
+	0x61, 0x67, 0x65, 0x49, 0x64, 0x12, 0x23, 0x0a, 0x0d, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f,
+	0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x77, 0x61,
+	0x6c, 0x6c, 0x65, 0x74, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x1a, 0x0a, 0x08, 0x61, 0x74,
+	0x74, 0x65, 0x6d, 0x70, 0x74, 0x73, 0x18, 0x07, 0x20, 0x01, 0x28, 0x0d, 0x52, 0x08, 0x61, 0x74,
+	0x74, 0x65, 0x6d, 0x70, 0x74, 0x73, 0x12, 0x16, 0x0a, 0x06, 0x61, 0x6d, 0x6f, 0x75, 0x6e, 0x74,
+	0x18, 0x08, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x61, 0x6d, 0x6f, 0x75, 0x6e, 0x74, 0x12, 0x1a,
+	0x0a, 0x08, 0x63, 0x75, 0x72, 0x72, 0x65, 0x6e, 0x63, 0x79, 0x18, 0x09, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x08, 0x63, 0x75, 0x72, 0x72, 0x65, 0x6e, 0x63, 0x79, 0x12, 0x1d, 0x0a, 0x0a, 0x6c, 0x61,
+	0x73, 0x74, 0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x0a, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09,
+	0x6c, 0x61, 0x73, 0x74, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x22, 0xee, 0x01, 0x0a, 0x1f, 0x4c, 0x69,
+	0x73, 0x74, 0x4d, 0x61, 0x6e, 0x75, 0x61, 0x6c, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x61,
+	0x79, 0x6f, 0x75, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1f, 0x0a,
+	0x0b, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x5f, 0x63, 0x6f, 0x64, 0x65, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x05, 0x52, 0x0a, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x43, 0x6f, 0x64, 0x65, 0x12, 0x2d,
+	0x0a, 0x12, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x5f, 0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70,
+	0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x11, 0x73, 0x74, 0x61, 0x74,
+	0x75, 0x73, 0x44, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x35, 0x0a,
+	0x04, 0x64, 0x61, 0x74, 0x61, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x21, 0x2e, 0x73, 0x70,
+	0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x61, 0x6e, 0x75,
+	0x61, 0x6c, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x52, 0x04,
+	0x64, 0x61, 0x74, 0x61, 0x12, 0x44, 0x0a, 0x1f, 0x6e, 0x65, 0x78, 0x74, 0x5f, 0x62, 0x65, 0x66,
+	0x6f, 0x72, 0x65, 0x5f, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f, 0x6f, 0x70, 0x65, 0x72, 0x61,
+	0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x04, 0x20, 0x01, 0x28, 0x04, 0x52, 0x1b, 0x6e,
+	0x65, 0x78, 0x74, 0x42, 0x65, 0x66, 0x6f, 0x72, 0x65, 0x57, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x4f,
+	0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x22, 0x52, 0x0a, 0x20, 0x52, 0x65,
+	0x73, 0x6f, 0x6c, 0x76, 0x65, 0x4d, 0x61, 0x6e, 0x75, 0x61, 0x6c, 0x52, 0x65, 0x76, 0x69, 0x65,
+	0x77, 0x50, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x2e,
+	0x0a, 0x13, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x52, 0x11, 0x77, 0x61, 0x6c,
+	0x6c, 0x65, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x22, 0xa3,
+	0x01, 0x0a, 0x21, 0x52, 0x65, 0x73, 0x6f, 0x6c, 0x76, 0x65, 0x4d, 0x61, 0x6e, 0x75, 0x61, 0x6c,
+	0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1f, 0x0a, 0x0b, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x5f, 0x63,
+	0x6f, 0x64, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0a, 0x73, 0x74, 0x61, 0x74, 0x75,
+	0x73, 0x43, 0x6f, 0x64, 0x65, 0x12, 0x2d, 0x0a, 0x12, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x5f,
+	0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x11, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x44, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70,
+	0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2e, 0x0a, 0x13, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x5f, 0x6f,
+	0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28,
+	0x04, 0x52, 0x11, 0x77, 0x61, 0x6c, 0x6c, 0x65, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x49, 0x64, 0x42, 0x46, 0x5a, 0x44, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63,
+	0x6f, 0x6d, 0x2f, 0x74, 0x6f, 0x75, 0x63, 0x68, 0x76, 0x61, 0x73, 0x2f, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x2d, 0x72, 0x65, 0x67, 0x69, 0x73, 0x74, 0x72, 0x79, 0x2f, 0x67, 0x65, 0x6e, 0x2f, 0x67,
+	0x6f, 0x2f, 0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2f, 0x76, 0x31, 0x3b,
+	0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x76, 0x31, 0x62, 0x06, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2420,35 +2820,40 @@ func file_sportsbook_v1_sportsbook_proto_rawDescGZIP() []byte {
 	return file_sportsbook_v1_sportsbook_proto_rawDescData
 }
 
-var file_sportsbook_v1_sportsbook_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_sportsbook_v1_sportsbook_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_sportsbook_v1_sportsbook_proto_goTypes = []any{
-	(*SelectionRequest)(nil),          // 0: sportsbook.v1.SelectionRequest
-	(*PricedSelection)(nil),           // 1: sportsbook.v1.PricedSelection
-	(*PlaceBetRequest)(nil),           // 2: sportsbook.v1.PlaceBetRequest
-	(*BetPlacement)(nil),              // 3: sportsbook.v1.BetPlacement
-	(*PlaceBetResponse)(nil),          // 4: sportsbook.v1.PlaceBetResponse
-	(*PlayerListBetsRequest)(nil),     // 5: sportsbook.v1.PlayerListBetsRequest
-	(*AdminListBetsRequest)(nil),      // 6: sportsbook.v1.AdminListBetsRequest
-	(*BetSummary)(nil),                // 7: sportsbook.v1.BetSummary
-	(*BetPage)(nil),                   // 8: sportsbook.v1.BetPage
-	(*ListBetsResponse)(nil),          // 9: sportsbook.v1.ListBetsResponse
-	(*PlayerGetBetslipRequest)(nil),   // 10: sportsbook.v1.PlayerGetBetslipRequest
-	(*AdminGetBetslipRequest)(nil),    // 11: sportsbook.v1.AdminGetBetslipRequest
-	(*BetslipSelection)(nil),          // 12: sportsbook.v1.BetslipSelection
-	(*BetslipEvent)(nil),              // 13: sportsbook.v1.BetslipEvent
-	(*Betslip)(nil),                   // 14: sportsbook.v1.Betslip
-	(*GetBetslipResponse)(nil),        // 15: sportsbook.v1.GetBetslipResponse
-	(*BetLimits)(nil),                 // 16: sportsbook.v1.BetLimits
-	(*SetOperatorLimitsRequest)(nil),  // 17: sportsbook.v1.SetOperatorLimitsRequest
-	(*SetBrandLimitsRequest)(nil),     // 18: sportsbook.v1.SetBrandLimitsRequest
-	(*GetEffectiveLimitsRequest)(nil), // 19: sportsbook.v1.GetEffectiveLimitsRequest
-	(*BetLimitsResponse)(nil),         // 20: sportsbook.v1.BetLimitsResponse
-	(*GetOddsStatusRequest)(nil),      // 21: sportsbook.v1.GetOddsStatusRequest
-	(*SelectionOddsStatus)(nil),       // 22: sportsbook.v1.SelectionOddsStatus
-	(*GetOddsStatusResponse)(nil),     // 23: sportsbook.v1.GetOddsStatusResponse
-	(*GetSharedBetslipRequest)(nil),   // 24: sportsbook.v1.GetSharedBetslipRequest
-	(*SharedBetslip)(nil),             // 25: sportsbook.v1.SharedBetslip
-	(*GetSharedBetslipResponse)(nil),  // 26: sportsbook.v1.GetSharedBetslipResponse
+	(*SelectionRequest)(nil),                  // 0: sportsbook.v1.SelectionRequest
+	(*PricedSelection)(nil),                   // 1: sportsbook.v1.PricedSelection
+	(*PlaceBetRequest)(nil),                   // 2: sportsbook.v1.PlaceBetRequest
+	(*BetPlacement)(nil),                      // 3: sportsbook.v1.BetPlacement
+	(*PlaceBetResponse)(nil),                  // 4: sportsbook.v1.PlaceBetResponse
+	(*PlayerListBetsRequest)(nil),             // 5: sportsbook.v1.PlayerListBetsRequest
+	(*AdminListBetsRequest)(nil),              // 6: sportsbook.v1.AdminListBetsRequest
+	(*BetSummary)(nil),                        // 7: sportsbook.v1.BetSummary
+	(*BetPage)(nil),                           // 8: sportsbook.v1.BetPage
+	(*ListBetsResponse)(nil),                  // 9: sportsbook.v1.ListBetsResponse
+	(*PlayerGetBetslipRequest)(nil),           // 10: sportsbook.v1.PlayerGetBetslipRequest
+	(*AdminGetBetslipRequest)(nil),            // 11: sportsbook.v1.AdminGetBetslipRequest
+	(*BetslipSelection)(nil),                  // 12: sportsbook.v1.BetslipSelection
+	(*BetslipEvent)(nil),                      // 13: sportsbook.v1.BetslipEvent
+	(*Betslip)(nil),                           // 14: sportsbook.v1.Betslip
+	(*GetBetslipResponse)(nil),                // 15: sportsbook.v1.GetBetslipResponse
+	(*BetLimits)(nil),                         // 16: sportsbook.v1.BetLimits
+	(*SetOperatorLimitsRequest)(nil),          // 17: sportsbook.v1.SetOperatorLimitsRequest
+	(*SetBrandLimitsRequest)(nil),             // 18: sportsbook.v1.SetBrandLimitsRequest
+	(*GetEffectiveLimitsRequest)(nil),         // 19: sportsbook.v1.GetEffectiveLimitsRequest
+	(*BetLimitsResponse)(nil),                 // 20: sportsbook.v1.BetLimitsResponse
+	(*GetOddsStatusRequest)(nil),              // 21: sportsbook.v1.GetOddsStatusRequest
+	(*SelectionOddsStatus)(nil),               // 22: sportsbook.v1.SelectionOddsStatus
+	(*GetOddsStatusResponse)(nil),             // 23: sportsbook.v1.GetOddsStatusResponse
+	(*GetSharedBetslipRequest)(nil),           // 24: sportsbook.v1.GetSharedBetslipRequest
+	(*SharedBetslip)(nil),                     // 25: sportsbook.v1.SharedBetslip
+	(*GetSharedBetslipResponse)(nil),          // 26: sportsbook.v1.GetSharedBetslipResponse
+	(*ListManualReviewPayoutsRequest)(nil),    // 27: sportsbook.v1.ListManualReviewPayoutsRequest
+	(*ManualReviewPayout)(nil),                // 28: sportsbook.v1.ManualReviewPayout
+	(*ListManualReviewPayoutsResponse)(nil),   // 29: sportsbook.v1.ListManualReviewPayoutsResponse
+	(*ResolveManualReviewPayoutRequest)(nil),  // 30: sportsbook.v1.ResolveManualReviewPayoutRequest
+	(*ResolveManualReviewPayoutResponse)(nil), // 31: sportsbook.v1.ResolveManualReviewPayoutResponse
 }
 var file_sportsbook_v1_sportsbook_proto_depIdxs = []int32{
 	0,  // 0: sportsbook.v1.PlaceBetRequest.selections:type_name -> sportsbook.v1.SelectionRequest
@@ -2468,11 +2873,12 @@ var file_sportsbook_v1_sportsbook_proto_depIdxs = []int32{
 	22, // 14: sportsbook.v1.GetOddsStatusResponse.data:type_name -> sportsbook.v1.SelectionOddsStatus
 	0,  // 15: sportsbook.v1.SharedBetslip.selections:type_name -> sportsbook.v1.SelectionRequest
 	25, // 16: sportsbook.v1.GetSharedBetslipResponse.data:type_name -> sportsbook.v1.SharedBetslip
-	17, // [17:17] is the sub-list for method output_type
-	17, // [17:17] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	28, // 17: sportsbook.v1.ListManualReviewPayoutsResponse.data:type_name -> sportsbook.v1.ManualReviewPayout
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_sportsbook_v1_sportsbook_proto_init() }
@@ -2486,7 +2892,7 @@ func file_sportsbook_v1_sportsbook_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_sportsbook_v1_sportsbook_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   27,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
