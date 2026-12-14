@@ -2795,7 +2795,7 @@
             }
           }
         },
-        "summary": "GetBetslip returns one of the player's bets with its events and selections. identifier\nis the bet's UUID, its public reference or its operation ID.",
+        "summary": "GetBetslip returns one of the player's bets with its events and selections. identifier\nis the bet's UUID, public reference, operation ID, or share code.",
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]
