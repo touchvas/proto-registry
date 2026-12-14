@@ -15,6 +15,10 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/casino/v1;casinov
 
 // CasinoOperatorAdminService administers the operator's casino.
 service CasinoOperatorAdminService {
+  rpc GetWinAlertSettings(GetWinAlertSettingsRequest) returns (WinAlertSettingsResponse) {
+    option (google.api.http) = {get: "/v1/casino/win-alert-settings/{currency}"};
+  }
+
   rpc ConfigureWinAlertSettings(ConfigureWinAlertSettingsRequest) returns (OperationResponse) {
     option (google.api.http) = {
       put: "/v1/casino/win-alert-settings/{currency}"

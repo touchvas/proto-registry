@@ -24,6 +24,23 @@ message ConfigureWinAlertSettingsRequest {
   string status = 4;
 }
 
+message GetWinAlertSettingsRequest {
+  string currency = 1;
+}
+
+message WinAlertSettings {
+  string currency = 1;
+  string minimum_win = 2;
+  repeated string admin_phones = 3;
+  string status = 4;
+}
+
+message WinAlertSettingsResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  WinAlertSettings data = 3;
+}
+
 message ProviderRequest { string provider_uuid = 1; }
 
 message BrandProviderRequest {
