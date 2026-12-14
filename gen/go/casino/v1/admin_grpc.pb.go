@@ -26,6 +26,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	CasinoOperatorAdminService_GetWinAlertSettings_FullMethodName       = "/casino.v1.CasinoOperatorAdminService/GetWinAlertSettings"
 	CasinoOperatorAdminService_ConfigureWinAlertSettings_FullMethodName = "/casino.v1.CasinoOperatorAdminService/ConfigureWinAlertSettings"
 	CasinoOperatorAdminService_ListAvailableProviders_FullMethodName    = "/casino.v1.CasinoOperatorAdminService/ListAvailableProviders"
 	CasinoOperatorAdminService_SyncProviderGames_FullMethodName         = "/casino.v1.CasinoOperatorAdminService/SyncProviderGames"
@@ -55,6 +56,7 @@ const (
 //
 // CasinoOperatorAdminService administers the operator's casino.
 type CasinoOperatorAdminServiceClient interface {
+	GetWinAlertSettings(ctx context.Context, in *GetWinAlertSettingsRequest, opts ...grpc.CallOption) (*WinAlertSettingsResponse, error)
 	ConfigureWinAlertSettings(ctx context.Context, in *ConfigureWinAlertSettingsRequest, opts ...grpc.CallOption) (*OperationResponse, error)
 	// ListAvailableProviders returns the provider integrations registered in
 	// casino-provider-service, which the operator may assign to its brands.
@@ -114,6 +116,16 @@ type casinoOperatorAdminServiceClient struct {
 
 func NewCasinoOperatorAdminServiceClient(cc grpc.ClientConnInterface) CasinoOperatorAdminServiceClient {
 	return &casinoOperatorAdminServiceClient{cc}
+}
+
+func (c *casinoOperatorAdminServiceClient) GetWinAlertSettings(ctx context.Context, in *GetWinAlertSettingsRequest, opts ...grpc.CallOption) (*WinAlertSettingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WinAlertSettingsResponse)
+	err := c.cc.Invoke(ctx, CasinoOperatorAdminService_GetWinAlertSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *casinoOperatorAdminServiceClient) ConfigureWinAlertSettings(ctx context.Context, in *ConfigureWinAlertSettingsRequest, opts ...grpc.CallOption) (*OperationResponse, error) {
@@ -332,6 +344,7 @@ func (c *casinoOperatorAdminServiceClient) ConfigureBrandGameLimits(ctx context.
 //
 // CasinoOperatorAdminService administers the operator's casino.
 type CasinoOperatorAdminServiceServer interface {
+	GetWinAlertSettings(context.Context, *GetWinAlertSettingsRequest) (*WinAlertSettingsResponse, error)
 	ConfigureWinAlertSettings(context.Context, *ConfigureWinAlertSettingsRequest) (*OperationResponse, error)
 	// ListAvailableProviders returns the provider integrations registered in
 	// casino-provider-service, which the operator may assign to its brands.
@@ -393,6 +406,9 @@ type CasinoOperatorAdminServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCasinoOperatorAdminServiceServer struct{}
 
+func (UnimplementedCasinoOperatorAdminServiceServer) GetWinAlertSettings(context.Context, *GetWinAlertSettingsRequest) (*WinAlertSettingsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetWinAlertSettings not implemented")
+}
 func (UnimplementedCasinoOperatorAdminServiceServer) ConfigureWinAlertSettings(context.Context, *ConfigureWinAlertSettingsRequest) (*OperationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConfigureWinAlertSettings not implemented")
 }
@@ -476,6 +492,24 @@ func RegisterCasinoOperatorAdminServiceServer(s grpc.ServiceRegistrar, srv Casin
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&CasinoOperatorAdminService_ServiceDesc, srv)
+}
+
+func _CasinoOperatorAdminService_GetWinAlertSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWinAlertSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CasinoOperatorAdminServiceServer).GetWinAlertSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CasinoOperatorAdminService_GetWinAlertSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CasinoOperatorAdminServiceServer).GetWinAlertSettings(ctx, req.(*GetWinAlertSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _CasinoOperatorAdminService_ConfigureWinAlertSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -863,6 +897,10 @@ var CasinoOperatorAdminService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "casino.v1.CasinoOperatorAdminService",
 	HandlerType: (*CasinoOperatorAdminServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetWinAlertSettings",
+			Handler:    _CasinoOperatorAdminService_GetWinAlertSettings_Handler,
+		},
 		{
 			MethodName: "ConfigureWinAlertSettings",
 			Handler:    _CasinoOperatorAdminService_ConfigureWinAlertSettings_Handler,
