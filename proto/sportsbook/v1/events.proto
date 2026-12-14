@@ -32,6 +32,19 @@ service EventQueryService {
   rpc GetEvents(EventsRequest) returns (EventsResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/events"};
   }
+
+  // GetEventsMeta returns event metadata (without markets) for up to 32 event IDs.
+  rpc GetEventsMeta(EventsMetaRequest) returns (EventsMetaResponse) {
+    option (google.api.http) = {
+      post: "/v1/sportsbook/events/meta"
+      body: "*"
+    };
+  }
+
+  // SearchEvents searches events by team name, competition, country or sport.
+  rpc SearchEvents(SearchEventsRequest) returns (SearchEventsResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/events/search"};
+  }
 }
 
 message GetEventWithMarketsRequest {
@@ -215,4 +228,25 @@ message Meta {
   repeated string market_type = 9;
   string time = 10;
   string category = 11;
+  string query = 12;
+}
+
+message EventsMetaRequest {
+  // Event IDs to look up (1 to 32).
+  repeated string events = 1;
+}
+
+message EventsMetaResponse {
+  repeated SportEvent events = 1;
+}
+
+message SearchEventsRequest {
+  string query = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message SearchEventsResponse {
+  Meta meta = 1;
+  repeated SportEvent events = 2;
 }

@@ -819,6 +819,16 @@
         "event_id": {
           "type": "string"
         },
+        "event_name": {
+          "type": "string"
+        },
+        "event_start_time": {
+          "description": "UTC start time, e.g. \"2026-12-07T21:25:00Z\".",
+          "type": "string"
+        },
+        "is_live": {
+          "type": "boolean"
+        },
         "is_valid": {
           "type": "boolean"
         },
@@ -828,14 +838,26 @@
         "market_id": {
           "type": "string"
         },
+        "market_name": {
+          "type": "string"
+        },
         "market_type_id": {
           "type": "string"
         },
         "outcome_id": {
           "type": "string"
         },
+        "outcome_name": {
+          "type": "string"
+        },
+        "outcome_status": {
+          "type": "string"
+        },
         "rejection_reason": {
           "description": "Why the selection is refused; empty when valid. One of EVENT_NOT_FOUND, EVENT_CLOSED,\nMARKET_NOT_FOUND, MARKET_SUSPENDED, OUTCOME_NOT_FOUND, OUTCOME_SUSPENDED, PRICE_CHANGED,\nRELATED_CONTINGENCY_SAME_MARKET (two selections from one market).",
+          "type": "string"
+        },
+        "sport_id": {
           "type": "string"
         }
       },
@@ -1229,6 +1251,30 @@
       },
       "type": "object"
     },
+    "sportsbook.v1.EventsMetaRequest": {
+      "properties": {
+        "events": {
+          "description": "Event IDs to look up (1 to 32).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.EventsMetaResponse": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SportEvent",
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "sportsbook.v1.EventsResponse": {
       "properties": {
         "competitions": {
@@ -1470,6 +1516,9 @@
         "product": {
           "type": "string"
         },
+        "query": {
+          "type": "string"
+        },
         "sport_id": {
           "type": "string"
         },
@@ -1584,6 +1633,21 @@
         },
         "starts_at": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.SearchEventsResponse": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SportEvent",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/definitions/sportsbook.v1.Meta"
         }
       },
       "type": "object"
@@ -2980,6 +3044,84 @@
           }
         },
         "summary": "GetEvents returns a page of events with their main markets, filtered by sport, country,\ncompetition, start time and category, and the filters that still have events.",
+        "tags": [
+          "sportsbook.v1.EventQueryService"
+        ]
+      }
+    },
+    "/v1/sportsbook/events/meta": {
+      "post": {
+        "operationId": "sportsbook.v1.EventQueryService.GetEventsMeta",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.EventsMetaRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.EventsMetaResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "GetEventsMeta returns event metadata (without markets) for up to 32 event IDs.",
+        "tags": [
+          "sportsbook.v1.EventQueryService"
+        ]
+      }
+    },
+    "/v1/sportsbook/events/search": {
+      "get": {
+        "operationId": "sportsbook.v1.EventQueryService.SearchEvents",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "format": "int32",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.SearchEventsResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "SearchEvents searches events by team name, competition, country or sport.",
         "tags": [
           "sportsbook.v1.EventQueryService"
         ]
