@@ -675,6 +675,41 @@
       },
       "type": "object"
     },
+    "casino.v1.WinAlertSettings": {
+      "properties": {
+        "admin_phones": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "minimum_win": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.WinAlertSettingsResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/casino.v1.WinAlertSettings"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "identity.admin.v1.Admin": {
       "description": "Admin is a back-office user.",
       "properties": {
@@ -5922,6 +5957,34 @@
       }
     },
     "/v1/casino/win-alert-settings/{currency}": {
+      "get": {
+        "operationId": "casino.v1.CasinoOperatorAdminService.GetWinAlertSettings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "currency",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/casino.v1.WinAlertSettingsResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "casino.v1.CasinoOperatorAdminService"
+        ]
+      },
       "put": {
         "operationId": "casino.v1.CasinoOperatorAdminService.ConfigureWinAlertSettings",
         "parameters": [

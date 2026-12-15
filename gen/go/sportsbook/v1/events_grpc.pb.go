@@ -30,6 +30,8 @@ const (
 	EventQueryService_GetEventWithMarkets_FullMethodName = "/sportsbook.v1.EventQueryService/GetEventWithMarkets"
 	EventQueryService_GetSportsBook_FullMethodName       = "/sportsbook.v1.EventQueryService/GetSportsBook"
 	EventQueryService_GetEvents_FullMethodName           = "/sportsbook.v1.EventQueryService/GetEvents"
+	EventQueryService_GetEventsMeta_FullMethodName       = "/sportsbook.v1.EventQueryService/GetEventsMeta"
+	EventQueryService_SearchEvents_FullMethodName        = "/sportsbook.v1.EventQueryService/SearchEvents"
 )
 
 // EventQueryServiceClient is the client API for EventQueryService service.
@@ -47,6 +49,10 @@ type EventQueryServiceClient interface {
 	// GetEvents returns a page of events with their main markets, filtered by sport, country,
 	// competition, start time and category, and the filters that still have events.
 	GetEvents(ctx context.Context, in *EventsRequest, opts ...grpc.CallOption) (*EventsResponse, error)
+	// GetEventsMeta returns event metadata (without markets) for up to 32 event IDs.
+	GetEventsMeta(ctx context.Context, in *EventsMetaRequest, opts ...grpc.CallOption) (*EventsMetaResponse, error)
+	// SearchEvents searches events by team name, competition, country or sport.
+	SearchEvents(ctx context.Context, in *SearchEventsRequest, opts ...grpc.CallOption) (*SearchEventsResponse, error)
 }
 
 type eventQueryServiceClient struct {
@@ -87,6 +93,26 @@ func (c *eventQueryServiceClient) GetEvents(ctx context.Context, in *EventsReque
 	return out, nil
 }
 
+func (c *eventQueryServiceClient) GetEventsMeta(ctx context.Context, in *EventsMetaRequest, opts ...grpc.CallOption) (*EventsMetaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EventsMetaResponse)
+	err := c.cc.Invoke(ctx, EventQueryService_GetEventsMeta_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventQueryServiceClient) SearchEvents(ctx context.Context, in *SearchEventsRequest, opts ...grpc.CallOption) (*SearchEventsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SearchEventsResponse)
+	err := c.cc.Invoke(ctx, EventQueryService_SearchEvents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // EventQueryServiceServer is the server API for EventQueryService service.
 // All implementations must embed UnimplementedEventQueryServiceServer
 // for forward compatibility.
@@ -102,6 +128,10 @@ type EventQueryServiceServer interface {
 	// GetEvents returns a page of events with their main markets, filtered by sport, country,
 	// competition, start time and category, and the filters that still have events.
 	GetEvents(context.Context, *EventsRequest) (*EventsResponse, error)
+	// GetEventsMeta returns event metadata (without markets) for up to 32 event IDs.
+	GetEventsMeta(context.Context, *EventsMetaRequest) (*EventsMetaResponse, error)
+	// SearchEvents searches events by team name, competition, country or sport.
+	SearchEvents(context.Context, *SearchEventsRequest) (*SearchEventsResponse, error)
 	mustEmbedUnimplementedEventQueryServiceServer()
 }
 
@@ -120,6 +150,12 @@ func (UnimplementedEventQueryServiceServer) GetSportsBook(context.Context, *Spor
 }
 func (UnimplementedEventQueryServiceServer) GetEvents(context.Context, *EventsRequest) (*EventsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetEvents not implemented")
+}
+func (UnimplementedEventQueryServiceServer) GetEventsMeta(context.Context, *EventsMetaRequest) (*EventsMetaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetEventsMeta not implemented")
+}
+func (UnimplementedEventQueryServiceServer) SearchEvents(context.Context, *SearchEventsRequest) (*SearchEventsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SearchEvents not implemented")
 }
 func (UnimplementedEventQueryServiceServer) mustEmbedUnimplementedEventQueryServiceServer() {}
 func (UnimplementedEventQueryServiceServer) testEmbeddedByValue()                           {}
@@ -196,6 +232,42 @@ func _EventQueryService_GetEvents_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EventQueryService_GetEventsMeta_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EventsMetaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventQueryServiceServer).GetEventsMeta(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventQueryService_GetEventsMeta_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventQueryServiceServer).GetEventsMeta(ctx, req.(*EventsMetaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventQueryService_SearchEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SearchEventsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventQueryServiceServer).SearchEvents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventQueryService_SearchEvents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventQueryServiceServer).SearchEvents(ctx, req.(*SearchEventsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // EventQueryService_ServiceDesc is the grpc.ServiceDesc for EventQueryService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -214,6 +286,14 @@ var EventQueryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEvents",
 			Handler:    _EventQueryService_GetEvents_Handler,
+		},
+		{
+			MethodName: "GetEventsMeta",
+			Handler:    _EventQueryService_GetEventsMeta_Handler,
+		},
+		{
+			MethodName: "SearchEvents",
+			Handler:    _EventQueryService_SearchEvents_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

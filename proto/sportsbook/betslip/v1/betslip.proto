@@ -54,6 +54,14 @@ message BetslipValidationResult {
   // MARKET_NOT_FOUND, MARKET_SUSPENDED, OUTCOME_NOT_FOUND, OUTCOME_SUSPENDED, PRICE_CHANGED,
   // RELATED_CONTINGENCY_SAME_MARKET (two selections from one market).
   string rejection_reason = 8;
+  string outcome_name = 9;
+  string market_name = 10;
+  string outcome_status = 11;
+  string event_name = 12;
+  string sport_id = 13;
+  // UTC start time, e.g. "2026-12-07T21:25:00Z".
+  string event_start_time = 14;
+  bool is_live = 15;
 }
 
 message ValidateBetSlipResponse {
