@@ -91,9 +91,8 @@ message LaunchGameRequest {
 
 message SyncProviderGamesRequest {
   string provider_uuid = 1;
-  reserved 2;
-  // Deprecated: synchronization always retrieves the complete catalogue.
-  uint32 batch_size = 3 [deprecated = true];
+  reserved 2, 3;
+  reserved "batch_size";
 }
 
 message CreateBrandRequest {

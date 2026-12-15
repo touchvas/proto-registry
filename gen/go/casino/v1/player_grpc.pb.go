@@ -42,7 +42,7 @@ type CasinoPublicServiceClient interface {
 	// ListCategories returns the brand's active categories, in the brand's priority order.
 	ListCategories(ctx context.Context, in *ListPublicCategoriesRequest, opts ...grpc.CallOption) (*CategoriesResponse, error)
 	// ListGames filters the active brand catalogue by catalog provider, integration, category or name.
-	ListGames(ctx context.Context, in *ListPublicGamesRequest, opts ...grpc.CallOption) (*BrandGamesResponse, error)
+	ListGames(ctx context.Context, in *ListPublicGamesRequest, opts ...grpc.CallOption) (*LobbyGamesResponse, error)
 	// GetEffectiveGameLimits returns a game's stake and win limits in a currency: the game's
 	// own for the brand, else the brand's, else the operator's (source says which).
 	GetEffectiveGameLimits(ctx context.Context, in *GetEffectiveGameLimitsRequest, opts ...grpc.CallOption) (*GameLimitsResponse, error)
@@ -79,9 +79,9 @@ func (c *casinoPublicServiceClient) ListCategories(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *casinoPublicServiceClient) ListGames(ctx context.Context, in *ListPublicGamesRequest, opts ...grpc.CallOption) (*BrandGamesResponse, error) {
+func (c *casinoPublicServiceClient) ListGames(ctx context.Context, in *ListPublicGamesRequest, opts ...grpc.CallOption) (*LobbyGamesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BrandGamesResponse)
+	out := new(LobbyGamesResponse)
 	err := c.cc.Invoke(ctx, CasinoPublicService_ListGames_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -121,7 +121,7 @@ type CasinoPublicServiceServer interface {
 	// ListCategories returns the brand's active categories, in the brand's priority order.
 	ListCategories(context.Context, *ListPublicCategoriesRequest) (*CategoriesResponse, error)
 	// ListGames filters the active brand catalogue by catalog provider, integration, category or name.
-	ListGames(context.Context, *ListPublicGamesRequest) (*BrandGamesResponse, error)
+	ListGames(context.Context, *ListPublicGamesRequest) (*LobbyGamesResponse, error)
 	// GetEffectiveGameLimits returns a game's stake and win limits in a currency: the game's
 	// own for the brand, else the brand's, else the operator's (source says which).
 	GetEffectiveGameLimits(context.Context, *GetEffectiveGameLimitsRequest) (*GameLimitsResponse, error)
@@ -144,7 +144,7 @@ func (UnimplementedCasinoPublicServiceServer) ListProviders(context.Context, *Li
 func (UnimplementedCasinoPublicServiceServer) ListCategories(context.Context, *ListPublicCategoriesRequest) (*CategoriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListCategories not implemented")
 }
-func (UnimplementedCasinoPublicServiceServer) ListGames(context.Context, *ListPublicGamesRequest) (*BrandGamesResponse, error) {
+func (UnimplementedCasinoPublicServiceServer) ListGames(context.Context, *ListPublicGamesRequest) (*LobbyGamesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListGames not implemented")
 }
 func (UnimplementedCasinoPublicServiceServer) GetEffectiveGameLimits(context.Context, *GetEffectiveGameLimitsRequest) (*GameLimitsResponse, error) {

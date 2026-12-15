@@ -35,10 +35,7 @@ service CasinoOperatorAdminService {
   // SyncProviderGames imports a provider's game catalogue. Games keep their UUIDs across
   // syncs.
   rpc SyncProviderGames(SyncProviderGamesRequest) returns (SyncGamesResponse) {
-    option (google.api.http) = {
-      post: "/v1/casino/providers/{provider_uuid}/sync"
-      body: "*"
-    };
+    option (google.api.http) = {post: "/v1/casino/providers/{provider_uuid}/sync"};
   }
 
   // ListProviderGames returns a provider's imported games, including those no brand offers

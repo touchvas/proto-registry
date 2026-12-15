@@ -338,16 +338,6 @@
       },
       "type": "object"
     },
-    "casino.v1.CasinoOperatorAdminService.SyncProviderGamesBody": {
-      "properties": {
-        "batch_size": {
-          "description": "Deprecated: synchronization always retrieves the complete catalogue.",
-          "format": "int64",
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
     "casino.v1.CasinoOperatorAdminService.UpdateBrandProviderBody": {
       "properties": {
         "display_name": {
@@ -5896,14 +5886,6 @@
             "name": "provider_uuid",
             "required": true,
             "type": "string"
-          },
-          {
-            "in": "body",
-            "name": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/casino.v1.CasinoOperatorAdminService.SyncProviderGamesBody"
-            }
           }
         ],
         "responses": {

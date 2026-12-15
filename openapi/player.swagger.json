@@ -30,73 +30,6 @@
       },
       "type": "object"
     },
-    "casino.v1.BrandGame": {
-      "properties": {
-        "brand_status": {
-          "type": "string"
-        },
-        "categories": {
-          "items": {
-            "$ref": "#/definitions/casino.v1.Category",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "display_name": {
-          "type": "string"
-        },
-        "game": {
-          "$ref": "#/definitions/casino.v1.Game"
-        },
-        "image_url": {
-          "type": "string"
-        },
-        "priority": {
-          "format": "int64",
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
-    "casino.v1.BrandGamePage": {
-      "properties": {
-        "items": {
-          "items": {
-            "$ref": "#/definitions/casino.v1.BrandGame",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "page": {
-          "format": "int64",
-          "type": "integer"
-        },
-        "per_page": {
-          "format": "int64",
-          "type": "integer"
-        },
-        "total": {
-          "format": "uint64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "casino.v1.BrandGamesResponse": {
-      "properties": {
-        "data": {
-          "$ref": "#/definitions/casino.v1.BrandGamePage"
-        },
-        "status_code": {
-          "format": "int32",
-          "type": "integer"
-        },
-        "status_description": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "casino.v1.CasinoPublicService.LaunchGameBody": {
       "description": "A real-money launch is still authenticated from the forwarded Authorization metadata.\nplayer_id and player_token remain for compatibility and are checked against that session.",
       "properties": {
@@ -174,50 +107,6 @@
       },
       "type": "object"
     },
-    "casino.v1.Game": {
-      "properties": {
-        "catalog_provider_uuid": {
-          "type": "string"
-        },
-        "id": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "metadata_json": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "provider_game_id": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "provider_game_uuid": {
-          "type": "string"
-        },
-        "provider_id": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "provider_status": {
-          "type": "string"
-        },
-        "provider_uuid": {
-          "type": "string"
-        },
-        "status": {
-          "type": "string"
-        },
-        "thumbnail_url": {
-          "type": "string"
-        },
-        "uuid": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "casino.v1.GameLimits": {
       "properties": {
         "currency": {
@@ -277,6 +166,92 @@
           "type": "string"
         },
         "provider_uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.LobbyGame": {
+      "description": "The lobby keeps the wire field numbers of the original admin-shaped response.",
+      "properties": {
+        "catalog_provider_uuid": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.LobbyGameCategory": {
+      "properties": {
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.LobbyGameItem": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/casino.v1.LobbyGameCategory",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "game": {
+          "$ref": "#/definitions/casino.v1.LobbyGame"
+        },
+        "image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.LobbyGamePage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/casino.v1.LobbyGameItem",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "per_page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total": {
+          "format": "uint64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "casino.v1.LobbyGamesResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/casino.v1.LobbyGamePage"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
           "type": "string"
         }
       },
@@ -2220,7 +2195,7 @@
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/casino.v1.BrandGamesResponse"
+              "$ref": "#/definitions/casino.v1.LobbyGamesResponse"
             }
           },
           "default": {
