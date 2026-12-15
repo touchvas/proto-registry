@@ -37,12 +37,11 @@ const (
 // CasinoPublicService is the brand's lobby: its providers, categories and games, a game's
 // stake limits, and launching a game.
 type CasinoPublicServiceClient interface {
-	// ListProviders returns the brand's active providers, in the brand's priority order.
+	// ListProviders returns providers with visible games for the brand.
 	ListProviders(ctx context.Context, in *ListPublicProvidersRequest, opts ...grpc.CallOption) (*ProvidersResponse, error)
 	// ListCategories returns the brand's active categories, in the brand's priority order.
 	ListCategories(ctx context.Context, in *ListPublicCategoriesRequest, opts ...grpc.CallOption) (*CategoriesResponse, error)
-	// ListGames returns a page of the brand's active games, filtered by provider, category or
-	// name (search).
+	// ListGames filters the active brand catalogue by catalog provider, integration, category or name.
 	ListGames(ctx context.Context, in *ListPublicGamesRequest, opts ...grpc.CallOption) (*BrandGamesResponse, error)
 	// GetEffectiveGameLimits returns a game's stake and win limits in a currency: the game's
 	// own for the brand, else the brand's, else the operator's (source says which).
@@ -117,12 +116,11 @@ func (c *casinoPublicServiceClient) LaunchGame(ctx context.Context, in *LaunchGa
 // CasinoPublicService is the brand's lobby: its providers, categories and games, a game's
 // stake limits, and launching a game.
 type CasinoPublicServiceServer interface {
-	// ListProviders returns the brand's active providers, in the brand's priority order.
+	// ListProviders returns providers with visible games for the brand.
 	ListProviders(context.Context, *ListPublicProvidersRequest) (*ProvidersResponse, error)
 	// ListCategories returns the brand's active categories, in the brand's priority order.
 	ListCategories(context.Context, *ListPublicCategoriesRequest) (*CategoriesResponse, error)
-	// ListGames returns a page of the brand's active games, filtered by provider, category or
-	// name (search).
+	// ListGames filters the active brand catalogue by catalog provider, integration, category or name.
 	ListGames(context.Context, *ListPublicGamesRequest) (*BrandGamesResponse, error)
 	// GetEffectiveGameLimits returns a game's stake and win limits in a currency: the game's
 	// own for the brand, else the brand's, else the operator's (source says which).
