@@ -105,6 +105,7 @@ message BetSummary {
   uint32 settled_selection_count = 18;
   string created_at = 19;
   string updated_at = 20;
+  string share_code = 21;
 }
 
 message BetPage {
@@ -154,6 +155,11 @@ message BetslipEvent {
   string settlement_status = 7;
   uint64 provider_revision = 8;
   repeated BetslipSelection selections = 9;
+  string event_status = 10;
+  string result = 11;
+  string period = 12;
+  string clock = 13;
+  string metadata_at = 14;
 }
 
 message Betslip {
@@ -226,8 +232,21 @@ message GetSharedBetslipRequest {
   string share_code = 1;
 }
 
+message SharedSelection {
+  string match_id = 1;
+  string market_id = 2;
+  string outcome_id = 3;
+  string specifier = 4;
+  string odds = 5;
+  string event_name = 6;
+  string market_name = 7;
+  string outcome_name = 8;
+  string sport_id = 9;
+  string starts_at = 10;
+}
+
 message SharedBetslip {
-  repeated SelectionRequest selections = 1;
+  repeated SharedSelection selections = 1;
   bool booked = 2;
 }
 
