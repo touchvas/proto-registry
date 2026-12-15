@@ -295,6 +295,41 @@ message LaunchResult {
   string provider_uuid = 2;
 }
 
+// The lobby keeps the wire field numbers of the original admin-shaped response.
+message LobbyGame {
+  reserved 1, 3 to 11;
+  string uuid = 2;
+  string catalog_provider_uuid = 12;
+}
+
+message LobbyGameCategory {
+  reserved 1, 3, 4, 7, 8;
+  string uuid = 2;
+  string name = 5;
+  string image_url = 6;
+}
+
+message LobbyGameItem {
+  reserved 4, 5;
+  LobbyGame game = 1;
+  string display_name = 2;
+  string image_url = 3;
+  repeated LobbyGameCategory categories = 6;
+}
+
+message LobbyGamePage {
+  repeated LobbyGameItem items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message LobbyGamesResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  LobbyGamePage data = 3;
+}
+
 message BrandGamePage {
   repeated BrandGame items = 1;
   uint32 page = 2;

@@ -24,7 +24,7 @@ service CasinoPublicService {
   }
 
   // ListGames filters the active brand catalogue by catalog provider, integration, category or name.
-  rpc ListGames(ListPublicGamesRequest) returns (BrandGamesResponse) {
+  rpc ListGames(ListPublicGamesRequest) returns (LobbyGamesResponse) {
     option (google.api.http) = {get: "/v1/casino/games"};
   }
 
