@@ -107,6 +107,7 @@ message Game {
   string thumbnail_url = 10;
   bool active = 11;
   string metadata_json = 13;
+  uint64 catalog_provider_id = 14;
 }
 
 message GetGamesResponse {
@@ -128,6 +129,11 @@ message SyncGamesRequest {
   uint32 batch_size = 6;
 }
 
+message CatalogProvider {
+  uint64 id = 1;
+  string name = 2;
+}
+
 message SyncGamesResponse {
   string request_id = 1;
   string provider_uuid = 2;
@@ -138,6 +144,7 @@ message SyncGamesResponse {
   repeated Game games = 7;
   // True only on the final message after every provider page succeeds.
   bool completed = 8;
+  repeated CatalogProvider catalog_providers = 9;
 }
 
 message UpsertProviderRequest {

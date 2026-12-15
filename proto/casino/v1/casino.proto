@@ -65,6 +65,8 @@ message ListPublicGamesRequest {
   string search = 4;
   uint32 page = 5;
   uint32 per_page = 6;
+  // Filters by the provider UUID returned by the lobby provider list.
+  string catalog_provider_uuid = 7;
 }
 
 message GetEffectiveGameLimitsRequest {
@@ -250,6 +252,7 @@ message Game {
   string metadata_json = 9;
   string provider_status = 10;
   string status = 11;
+  string catalog_provider_uuid = 12;
 }
 
 message Category {

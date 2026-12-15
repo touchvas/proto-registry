@@ -13,7 +13,7 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/casino/v1;casinov
 // CasinoPublicService is the brand's lobby: its providers, categories and games, a game's
 // stake limits, and launching a game.
 service CasinoPublicService {
-  // ListProviders returns the brand's active providers, in the brand's priority order.
+  // ListProviders returns providers with visible games for the brand.
   rpc ListProviders(ListPublicProvidersRequest) returns (ProvidersResponse) {
     option (google.api.http) = {get: "/v1/casino/providers"};
   }
@@ -23,8 +23,7 @@ service CasinoPublicService {
     option (google.api.http) = {get: "/v1/casino/categories"};
   }
 
-  // ListGames returns a page of the brand's active games, filtered by provider, category or
-  // name (search).
+  // ListGames filters the active brand catalogue by catalog provider, integration, category or name.
   rpc ListGames(ListPublicGamesRequest) returns (BrandGamesResponse) {
     option (google.api.http) = {get: "/v1/casino/games"};
   }
