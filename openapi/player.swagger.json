@@ -176,6 +176,9 @@
     },
     "casino.v1.Game": {
       "properties": {
+        "catalog_provider_uuid": {
+          "type": "string"
+        },
         "id": {
           "format": "uint64",
           "type": "string"
@@ -2204,6 +2207,13 @@
             "name": "per_page",
             "required": false,
             "type": "integer"
+          },
+          {
+            "description": "Filters by the provider UUID returned by the lobby provider list.",
+            "in": "query",
+            "name": "catalog_provider_uuid",
+            "required": false,
+            "type": "string"
           }
         ],
         "responses": {
@@ -2220,7 +2230,7 @@
             }
           }
         },
-        "summary": "ListGames returns a page of the brand's active games, filtered by provider, category or\nname (search).",
+        "summary": "ListGames filters the active brand catalogue by catalog provider, integration, category or name.",
         "tags": [
           "casino.v1.CasinoPublicService"
         ]
@@ -2319,7 +2329,7 @@
             }
           }
         },
-        "summary": "ListProviders returns the brand's active providers, in the brand's priority order.",
+        "summary": "ListProviders returns providers with visible games for the brand.",
         "tags": [
           "casino.v1.CasinoPublicService"
         ]

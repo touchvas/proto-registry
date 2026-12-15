@@ -498,6 +498,9 @@
     },
     "casino.v1.Game": {
       "properties": {
+        "catalog_provider_uuid": {
+          "type": "string"
+        },
         "id": {
           "format": "uint64",
           "type": "string"
