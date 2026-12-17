@@ -25,6 +25,17 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SportsbookAdminService_ListJackpotEntries_FullMethodName        = "/sportsbook.v1.SportsbookAdminService/ListJackpotEntries"
+	SportsbookAdminService_ReconcileJackpotEntry_FullMethodName     = "/sportsbook.v1.SportsbookAdminService/ReconcileJackpotEntry"
+	SportsbookAdminService_FinalizeJackpot_FullMethodName           = "/sportsbook.v1.SportsbookAdminService/FinalizeJackpot"
+	SportsbookAdminService_RecordJackpotDraw_FullMethodName         = "/sportsbook.v1.SportsbookAdminService/RecordJackpotDraw"
+	SportsbookAdminService_GetAdminJackpot_FullMethodName           = "/sportsbook.v1.SportsbookAdminService/GetAdminJackpot"
+	SportsbookAdminService_ListAdminJackpots_FullMethodName         = "/sportsbook.v1.SportsbookAdminService/ListAdminJackpots"
+	SportsbookAdminService_PublishJackpot_FullMethodName            = "/sportsbook.v1.SportsbookAdminService/PublishJackpot"
+	SportsbookAdminService_ListJackpotTemplates_FullMethodName      = "/sportsbook.v1.SportsbookAdminService/ListJackpotTemplates"
+	SportsbookAdminService_CreateJackpotTemplate_FullMethodName     = "/sportsbook.v1.SportsbookAdminService/CreateJackpotTemplate"
+	SportsbookAdminService_ListAdminCodeHubBets_FullMethodName      = "/sportsbook.v1.SportsbookAdminService/ListAdminCodeHubBets"
+	SportsbookAdminService_CreateCodeHubBet_FullMethodName          = "/sportsbook.v1.SportsbookAdminService/CreateCodeHubBet"
 	SportsbookAdminService_ListManualReviewPayouts_FullMethodName   = "/sportsbook.v1.SportsbookAdminService/ListManualReviewPayouts"
 	SportsbookAdminService_ResolveManualReviewPayout_FullMethodName = "/sportsbook.v1.SportsbookAdminService/ResolveManualReviewPayout"
 	SportsbookAdminService_ListBets_FullMethodName                  = "/sportsbook.v1.SportsbookAdminService/ListBets"
@@ -40,6 +51,17 @@ const (
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceClient interface {
+	ListJackpotEntries(ctx context.Context, in *ListJackpotEntriesRequest, opts ...grpc.CallOption) (*JackpotEntriesResponse, error)
+	ReconcileJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
+	FinalizeJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	RecordJackpotDraw(ctx context.Context, in *RecordJackpotDrawRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	GetAdminJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	ListAdminJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error)
+	PublishJackpot(ctx context.Context, in *PublishJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	ListJackpotTemplates(ctx context.Context, in *ListJackpotTemplatesRequest, opts ...grpc.CallOption) (*JackpotTemplatesResponse, error)
+	CreateJackpotTemplate(ctx context.Context, in *CreateJackpotTemplateRequest, opts ...grpc.CallOption) (*JackpotTemplateResponse, error)
+	ListAdminCodeHubBets(ctx context.Context, in *ListCodeHubBetsRequest, opts ...grpc.CallOption) (*ListCodeHubBetsResponse, error)
+	CreateCodeHubBet(ctx context.Context, in *CreateCodeHubBetRequest, opts ...grpc.CallOption) (*CreateCodeHubBetResponse, error)
 	ListManualReviewPayouts(ctx context.Context, in *ListManualReviewPayoutsRequest, opts ...grpc.CallOption) (*ListManualReviewPayoutsResponse, error)
 	ResolveManualReviewPayout(ctx context.Context, in *ResolveManualReviewPayoutRequest, opts ...grpc.CallOption) (*ResolveManualReviewPayoutResponse, error)
 	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
@@ -65,6 +87,116 @@ type sportsbookAdminServiceClient struct {
 
 func NewSportsbookAdminServiceClient(cc grpc.ClientConnInterface) SportsbookAdminServiceClient {
 	return &sportsbookAdminServiceClient{cc}
+}
+
+func (c *sportsbookAdminServiceClient) ListJackpotEntries(ctx context.Context, in *ListJackpotEntriesRequest, opts ...grpc.CallOption) (*JackpotEntriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotEntriesResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ListJackpotEntries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) ReconcileJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotEntryResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ReconcileJackpotEntry_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) FinalizeJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_FinalizeJackpot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) RecordJackpotDraw(ctx context.Context, in *RecordJackpotDrawRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_RecordJackpotDraw_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) GetAdminJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_GetAdminJackpot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) ListAdminJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundsResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ListAdminJackpots_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) PublishJackpot(ctx context.Context, in *PublishJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_PublishJackpot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) ListJackpotTemplates(ctx context.Context, in *ListJackpotTemplatesRequest, opts ...grpc.CallOption) (*JackpotTemplatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotTemplatesResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ListJackpotTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) CreateJackpotTemplate(ctx context.Context, in *CreateJackpotTemplateRequest, opts ...grpc.CallOption) (*JackpotTemplateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotTemplateResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_CreateJackpotTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) ListAdminCodeHubBets(ctx context.Context, in *ListCodeHubBetsRequest, opts ...grpc.CallOption) (*ListCodeHubBetsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCodeHubBetsResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_ListAdminCodeHubBets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookAdminServiceClient) CreateCodeHubBet(ctx context.Context, in *CreateCodeHubBetRequest, opts ...grpc.CallOption) (*CreateCodeHubBetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCodeHubBetResponse)
+	err := c.cc.Invoke(ctx, SportsbookAdminService_CreateCodeHubBet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sportsbookAdminServiceClient) ListManualReviewPayouts(ctx context.Context, in *ListManualReviewPayoutsRequest, opts ...grpc.CallOption) (*ListManualReviewPayoutsResponse, error) {
@@ -143,6 +275,17 @@ func (c *sportsbookAdminServiceClient) GetEffectiveLimits(ctx context.Context, i
 //
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceServer interface {
+	ListJackpotEntries(context.Context, *ListJackpotEntriesRequest) (*JackpotEntriesResponse, error)
+	ReconcileJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error)
+	FinalizeJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
+	RecordJackpotDraw(context.Context, *RecordJackpotDrawRequest) (*JackpotRoundResponse, error)
+	GetAdminJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
+	ListAdminJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error)
+	PublishJackpot(context.Context, *PublishJackpotRequest) (*JackpotRoundResponse, error)
+	ListJackpotTemplates(context.Context, *ListJackpotTemplatesRequest) (*JackpotTemplatesResponse, error)
+	CreateJackpotTemplate(context.Context, *CreateJackpotTemplateRequest) (*JackpotTemplateResponse, error)
+	ListAdminCodeHubBets(context.Context, *ListCodeHubBetsRequest) (*ListCodeHubBetsResponse, error)
+	CreateCodeHubBet(context.Context, *CreateCodeHubBetRequest) (*CreateCodeHubBetResponse, error)
 	ListManualReviewPayouts(context.Context, *ListManualReviewPayoutsRequest) (*ListManualReviewPayoutsResponse, error)
 	ResolveManualReviewPayout(context.Context, *ResolveManualReviewPayoutRequest) (*ResolveManualReviewPayoutResponse, error)
 	// ListBets returns a page of bets for the gateway-resolved brand, newest first, filtered by
@@ -170,6 +313,39 @@ type SportsbookAdminServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSportsbookAdminServiceServer struct{}
 
+func (UnimplementedSportsbookAdminServiceServer) ListJackpotEntries(context.Context, *ListJackpotEntriesRequest) (*JackpotEntriesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListJackpotEntries not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) ReconcileJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReconcileJackpotEntry not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) FinalizeJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FinalizeJackpot not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) RecordJackpotDraw(context.Context, *RecordJackpotDrawRequest) (*JackpotRoundResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordJackpotDraw not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) GetAdminJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAdminJackpot not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) ListAdminJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAdminJackpots not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) PublishJackpot(context.Context, *PublishJackpotRequest) (*JackpotRoundResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PublishJackpot not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) ListJackpotTemplates(context.Context, *ListJackpotTemplatesRequest) (*JackpotTemplatesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListJackpotTemplates not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) CreateJackpotTemplate(context.Context, *CreateJackpotTemplateRequest) (*JackpotTemplateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateJackpotTemplate not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) ListAdminCodeHubBets(context.Context, *ListCodeHubBetsRequest) (*ListCodeHubBetsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAdminCodeHubBets not implemented")
+}
+func (UnimplementedSportsbookAdminServiceServer) CreateCodeHubBet(context.Context, *CreateCodeHubBetRequest) (*CreateCodeHubBetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateCodeHubBet not implemented")
+}
 func (UnimplementedSportsbookAdminServiceServer) ListManualReviewPayouts(context.Context, *ListManualReviewPayoutsRequest) (*ListManualReviewPayoutsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListManualReviewPayouts not implemented")
 }
@@ -211,6 +387,204 @@ func RegisterSportsbookAdminServiceServer(s grpc.ServiceRegistrar, srv Sportsboo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SportsbookAdminService_ServiceDesc, srv)
+}
+
+func _SportsbookAdminService_ListJackpotEntries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListJackpotEntriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ListJackpotEntries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ListJackpotEntries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ListJackpotEntries(ctx, req.(*ListJackpotEntriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_ReconcileJackpotEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJackpotEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ReconcileJackpotEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ReconcileJackpotEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ReconcileJackpotEntry(ctx, req.(*GetJackpotEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_FinalizeJackpot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJackpotRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).FinalizeJackpot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_FinalizeJackpot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).FinalizeJackpot(ctx, req.(*GetJackpotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_RecordJackpotDraw_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordJackpotDrawRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).RecordJackpotDraw(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_RecordJackpotDraw_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).RecordJackpotDraw(ctx, req.(*RecordJackpotDrawRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_GetAdminJackpot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJackpotRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).GetAdminJackpot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_GetAdminJackpot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).GetAdminJackpot(ctx, req.(*GetJackpotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_ListAdminJackpots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListJackpotsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ListAdminJackpots(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ListAdminJackpots_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ListAdminJackpots(ctx, req.(*ListJackpotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_PublishJackpot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishJackpotRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).PublishJackpot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_PublishJackpot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).PublishJackpot(ctx, req.(*PublishJackpotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_ListJackpotTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListJackpotTemplatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ListJackpotTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ListJackpotTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ListJackpotTemplates(ctx, req.(*ListJackpotTemplatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_CreateJackpotTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateJackpotTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).CreateJackpotTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_CreateJackpotTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).CreateJackpotTemplate(ctx, req.(*CreateJackpotTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_ListAdminCodeHubBets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCodeHubBetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).ListAdminCodeHubBets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_ListAdminCodeHubBets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).ListAdminCodeHubBets(ctx, req.(*ListCodeHubBetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookAdminService_CreateCodeHubBet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCodeHubBetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookAdminServiceServer).CreateCodeHubBet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookAdminService_CreateCodeHubBet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookAdminServiceServer).CreateCodeHubBet(ctx, req.(*CreateCodeHubBetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SportsbookAdminService_ListManualReviewPayouts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -346,6 +720,50 @@ var SportsbookAdminService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "sportsbook.v1.SportsbookAdminService",
 	HandlerType: (*SportsbookAdminServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListJackpotEntries",
+			Handler:    _SportsbookAdminService_ListJackpotEntries_Handler,
+		},
+		{
+			MethodName: "ReconcileJackpotEntry",
+			Handler:    _SportsbookAdminService_ReconcileJackpotEntry_Handler,
+		},
+		{
+			MethodName: "FinalizeJackpot",
+			Handler:    _SportsbookAdminService_FinalizeJackpot_Handler,
+		},
+		{
+			MethodName: "RecordJackpotDraw",
+			Handler:    _SportsbookAdminService_RecordJackpotDraw_Handler,
+		},
+		{
+			MethodName: "GetAdminJackpot",
+			Handler:    _SportsbookAdminService_GetAdminJackpot_Handler,
+		},
+		{
+			MethodName: "ListAdminJackpots",
+			Handler:    _SportsbookAdminService_ListAdminJackpots_Handler,
+		},
+		{
+			MethodName: "PublishJackpot",
+			Handler:    _SportsbookAdminService_PublishJackpot_Handler,
+		},
+		{
+			MethodName: "ListJackpotTemplates",
+			Handler:    _SportsbookAdminService_ListJackpotTemplates_Handler,
+		},
+		{
+			MethodName: "CreateJackpotTemplate",
+			Handler:    _SportsbookAdminService_CreateJackpotTemplate_Handler,
+		},
+		{
+			MethodName: "ListAdminCodeHubBets",
+			Handler:    _SportsbookAdminService_ListAdminCodeHubBets_Handler,
+		},
+		{
+			MethodName: "CreateCodeHubBet",
+			Handler:    _SportsbookAdminService_CreateCodeHubBet_Handler,
+		},
 		{
 			MethodName: "ListManualReviewPayouts",
 			Handler:    _SportsbookAdminService_ListManualReviewPayouts_Handler,
