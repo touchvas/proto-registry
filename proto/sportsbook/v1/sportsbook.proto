@@ -350,3 +350,176 @@ message CreateCodeHubBetResponse {
   string status_description = 2;
   CodeHubBet data = 3;
 }
+
+message JackpotTemplate {
+  string id = 1;
+  string name = 2;
+  string frequency = 3;
+  uint32 game_count = 4;
+  string currency = 5;
+  string entry_fee = 6;
+  string prize = 7;
+  string created_by = 8;
+}
+
+message JackpotRound {
+  string id = 1;
+  string template_id = 2;
+  string name = 3;
+  string frequency = 4;
+  uint32 game_count = 5;
+  string currency = 6;
+  string entry_fee = 7;
+  string prize = 8;
+  string opens_at = 9;
+  string closes_at = 10;
+  string ends_at = 11;
+  string status = 12;
+  repeated JackpotGame games = 13;
+  uint64 winner_count = 14;
+  uint64 paid_count = 15;
+  string created_by = 16;
+  string finalized_by = 17;
+}
+
+message JackpotGame {
+  uint64 id = 1;
+  string event_id = 2;
+  string market_id = 3;
+  string specifier = 4;
+  string event_name = 5;
+  string market_name = 6;
+  string starts_at = 7;
+  repeated JackpotOption options = 8;
+  string drawn_outcome_id = 9;
+  string drawn_by = 10;
+}
+
+message JackpotOption {
+  string outcome_id = 1;
+  string name = 2;
+  string odds = 3;
+  string status = 4;
+}
+
+message JackpotPick {
+  uint64 game_id = 1;
+  string outcome_id = 2;
+}
+
+message JackpotEntry {
+  string id = 1;
+  string round_id = 2;
+  string currency = 3;
+  string entry_fee = 4;
+  string debit_status = 5;
+  string outcome = 6;
+  string payout = 7;
+  string payout_status = 8;
+  string created_at = 9;
+  repeated JackpotPick picks = 10;
+  string player_id = 11;
+  string debit_reference = 12;
+  string payout_reference = 13;
+  string last_error = 14;
+}
+
+message CreateJackpotTemplateRequest {
+  string name = 1;
+  string frequency = 2;
+  uint32 game_count = 3;
+  string currency = 4;
+  string entry_fee = 5;
+  string prize = 6;
+}
+
+message ListJackpotTemplatesRequest {
+}
+
+message PublishJackpotRequest {
+  string template_id = 1;
+  string opens_at = 2;
+  string closes_at = 3;
+  string ends_at = 4;
+  repeated JackpotFixtureInput fixtures = 5;
+}
+
+message JackpotFixtureInput {
+  string event_id = 1;
+  string market_id = 2;
+  string specifier = 3;
+  repeated JackpotOptionInput options = 4;
+}
+
+message JackpotOptionInput {
+  string outcome_id = 1;
+  string odds = 2;
+}
+
+message ListJackpotsRequest {
+  uint32 page = 1;
+  uint32 per_page = 2;
+}
+
+message GetJackpotRequest {
+  string round_id = 1;
+}
+
+message EnterJackpotRequest {
+  string round_id = 1;
+  repeated JackpotPick picks = 2;
+}
+
+message GetJackpotEntryRequest {
+  string entry_id = 1;
+}
+
+message RecordJackpotDrawRequest {
+  string round_id = 1;
+  uint64 game_id = 2;
+  string outcome_id = 3;
+}
+
+message JackpotTemplateResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  JackpotTemplate data = 3;
+}
+
+message JackpotTemplatesResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  repeated JackpotTemplate data = 3;
+}
+
+message JackpotRoundResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  JackpotRound data = 3;
+}
+
+message JackpotRoundsResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  repeated JackpotRound data = 3;
+}
+
+message JackpotEntryResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  JackpotEntry data = 3;
+}
+
+message ListJackpotEntriesRequest {
+  string round_id = 1;
+  string debit_status = 2;
+  string payout_status = 3;
+  uint32 page = 4;
+  uint32 per_page = 5;
+}
+
+message JackpotEntriesResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  repeated JackpotEntry data = 3;
+}

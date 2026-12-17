@@ -14,6 +14,42 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 service SportsbookAdminService {
+  rpc ListJackpotEntries(ListJackpotEntriesRequest) returns (JackpotEntriesResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/admin/jackpots/{round_id}/entries"};
+  }
+
+  rpc ReconcileJackpotEntry(GetJackpotEntryRequest) returns (JackpotEntryResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/jackpot-entries/{entry_id}/reconcile" body: "*" };
+  }
+
+  rpc FinalizeJackpot(GetJackpotRequest) returns (JackpotRoundResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots/{round_id}/finalize" body: "*" };
+  }
+
+  rpc RecordJackpotDraw(RecordJackpotDrawRequest) returns (JackpotRoundResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots/{round_id}/draw" body: "*" };
+  }
+
+  rpc GetAdminJackpot(GetJackpotRequest) returns (JackpotRoundResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/admin/jackpots/{round_id}"};
+  }
+
+  rpc ListAdminJackpots(ListJackpotsRequest) returns (JackpotRoundsResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/admin/jackpots"};
+  }
+
+  rpc PublishJackpot(PublishJackpotRequest) returns (JackpotRoundResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots" body: "*" };
+  }
+
+  rpc ListJackpotTemplates(ListJackpotTemplatesRequest) returns (JackpotTemplatesResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/admin/jackpot/templates"};
+  }
+
+  rpc CreateJackpotTemplate(CreateJackpotTemplateRequest) returns (JackpotTemplateResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/jackpot/templates" body: "*" };
+  }
+
   rpc ListAdminCodeHubBets(ListCodeHubBetsRequest) returns (ListCodeHubBetsResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/admin/codehub"};
   }

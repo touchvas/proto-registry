@@ -16,6 +16,22 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookPlayerService places a player's bets and lists them.
 service SportsbookPlayerService {
+  rpc GetJackpotEntry(GetJackpotEntryRequest) returns (JackpotEntryResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/jackpot-entries/{entry_id}"};
+  }
+
+  rpc EnterJackpot(EnterJackpotRequest) returns (JackpotEntryResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/jackpots/{round_id}/entries" body: "*" };
+  }
+
+  rpc GetJackpot(GetJackpotRequest) returns (JackpotRoundResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/jackpots/{round_id}"};
+  }
+
+  rpc ListJackpots(ListJackpotsRequest) returns (JackpotRoundsResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/jackpots"};
+  }
+
   rpc ListCodeHubBets(ListCodeHubBetsRequest) returns (ListCodeHubBetsResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/codehub"};
   }
