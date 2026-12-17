@@ -45,6 +45,8 @@ message PlaceBetRequest {
   // Accept any higher or lower odds returned by final ValidateBetSlip validation.
   bool accept_odds_change = 5;
   bool book_bet = 6;
+  // Optional parent code from a shared, booked, or CodeHub slip.
+  string share_code = 7;
 }
 
 message BetPlacement {
@@ -59,6 +61,8 @@ message BetPlacement {
   repeated PricedSelection selections = 9;
   bool duplicate = 10;
   string share_code = 11;
+  string parent_share_code = 14;
+  string share_source = 15;
 }
 
 message PlaceBetResponse {
@@ -106,6 +110,8 @@ message BetSummary {
   string created_at = 19;
   string updated_at = 20;
   string share_code = 21;
+  string parent_share_code = 22;
+  string share_source = 23;
 }
 
 message BetPage {
@@ -243,6 +249,8 @@ message SharedSelection {
   string outcome_name = 8;
   string sport_id = 9;
   string starts_at = 10;
+  string tournament_id = 11;
+  string country_id = 12;
 }
 
 message SharedBetslip {
@@ -289,4 +297,56 @@ message ResolveManualReviewPayoutResponse {
   int32 status_code = 1;
   string status_description = 2;
   uint64 wallet_operation_id = 3;
+}
+
+message CreateCodeHubBetRequest {
+  repeated SelectionRequest selections = 1;
+}
+
+message ListCodeHubBetsRequest {
+  string selection_odds_gt = 1;
+  string selection_odds_lt = 2;
+  string total_odds_gt = 3;
+  string total_odds_lt = 4;
+  uint32 selection_count = 5;
+  string start_date = 6;
+  string end_date = 7;
+  string sport_id = 8;
+  string tournament_id = 9;
+  string country_id = 10;
+  uint32 page = 11;
+  uint32 per_page = 12;
+  // Admin history only.
+  string settlement_status = 13;
+}
+
+message CodeHubBet {
+  string bet_uuid = 1;
+  string share_code = 2;
+  string total_odds = 3;
+  string first_start_at = 4;
+  string created_at = 5;
+  string settlement_status = 6;
+  repeated SharedSelection selections = 7;
+  // Populated on admin responses.
+  string created_by = 8;
+}
+
+message CodeHubPage {
+  repeated CodeHubBet bets = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message ListCodeHubBetsResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  CodeHubPage data = 3;
+}
+
+message CreateCodeHubBetResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  CodeHubBet data = 3;
 }

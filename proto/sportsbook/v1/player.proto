@@ -16,6 +16,10 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookPlayerService places a player's bets and lists them.
 service SportsbookPlayerService {
+  rpc ListCodeHubBets(ListCodeHubBetsRequest) returns (ListCodeHubBetsResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/codehub"};
+  }
+
   // PlaceBet books an unfunded slip when book_bet is true. Cash bets require
   // authorization, a stake, and an Idempotency-Key header (8 to 128 printable
   // ASCII characters). Both modes return a share code on success.

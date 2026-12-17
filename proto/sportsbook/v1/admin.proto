@@ -14,6 +14,14 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 service SportsbookAdminService {
+  rpc ListAdminCodeHubBets(ListCodeHubBetsRequest) returns (ListCodeHubBetsResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/admin/codehub"};
+  }
+
+  rpc CreateCodeHubBet(CreateCodeHubBetRequest) returns (CreateCodeHubBetResponse) {
+    option (google.api.http) = {post: "/v1/sportsbook/admin/codehub" body: "*" };
+  }
+
   rpc ListManualReviewPayouts(ListManualReviewPayoutsRequest) returns (ListManualReviewPayoutsResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/admin/manual-review-payouts"};
   }
