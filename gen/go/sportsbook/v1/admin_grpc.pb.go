@@ -52,15 +52,27 @@ const (
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceClient interface {
 	ListJackpotEntries(ctx context.Context, in *ListJackpotEntriesRequest, opts ...grpc.CallOption) (*JackpotEntriesResponse, error)
+	// ReconcileJackpotEntry reconciles a jackpot entry's wallet debit or payout.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	ReconcileJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
+	// FinalizeJackpot settles a jackpot round once all draws are recorded.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	FinalizeJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	// RecordJackpotDraw records the winning outcome for a game in a jackpot round.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	RecordJackpotDraw(ctx context.Context, in *RecordJackpotDrawRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
 	GetAdminJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
 	ListAdminJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error)
+	// PublishJackpot creates and publishes a jackpot round from a template.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	PublishJackpot(ctx context.Context, in *PublishJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
 	ListJackpotTemplates(ctx context.Context, in *ListJackpotTemplatesRequest, opts ...grpc.CallOption) (*JackpotTemplatesResponse, error)
+	// CreateJackpotTemplate defines a reusable jackpot template. Requires an
+	// Idempotency-Key header (8 to 128 printable ASCII characters).
 	CreateJackpotTemplate(ctx context.Context, in *CreateJackpotTemplateRequest, opts ...grpc.CallOption) (*JackpotTemplateResponse, error)
 	ListAdminCodeHubBets(ctx context.Context, in *ListCodeHubBetsRequest, opts ...grpc.CallOption) (*ListCodeHubBetsResponse, error)
+	// CreateCodeHubBet publishes a curated CodeHub betslip. Requires an
+	// Idempotency-Key header (8 to 128 printable ASCII characters).
 	CreateCodeHubBet(ctx context.Context, in *CreateCodeHubBetRequest, opts ...grpc.CallOption) (*CreateCodeHubBetResponse, error)
 	ListManualReviewPayouts(ctx context.Context, in *ListManualReviewPayoutsRequest, opts ...grpc.CallOption) (*ListManualReviewPayoutsResponse, error)
 	ResolveManualReviewPayout(ctx context.Context, in *ResolveManualReviewPayoutRequest, opts ...grpc.CallOption) (*ResolveManualReviewPayoutResponse, error)
@@ -276,15 +288,27 @@ func (c *sportsbookAdminServiceClient) GetEffectiveLimits(ctx context.Context, i
 // SportsbookAdminService lists any player's bets and sets the operator's and brands' limits.
 type SportsbookAdminServiceServer interface {
 	ListJackpotEntries(context.Context, *ListJackpotEntriesRequest) (*JackpotEntriesResponse, error)
+	// ReconcileJackpotEntry reconciles a jackpot entry's wallet debit or payout.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	ReconcileJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error)
+	// FinalizeJackpot settles a jackpot round once all draws are recorded.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	FinalizeJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
+	// RecordJackpotDraw records the winning outcome for a game in a jackpot round.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	RecordJackpotDraw(context.Context, *RecordJackpotDrawRequest) (*JackpotRoundResponse, error)
 	GetAdminJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
 	ListAdminJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error)
+	// PublishJackpot creates and publishes a jackpot round from a template.
+	// Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
 	PublishJackpot(context.Context, *PublishJackpotRequest) (*JackpotRoundResponse, error)
 	ListJackpotTemplates(context.Context, *ListJackpotTemplatesRequest) (*JackpotTemplatesResponse, error)
+	// CreateJackpotTemplate defines a reusable jackpot template. Requires an
+	// Idempotency-Key header (8 to 128 printable ASCII characters).
 	CreateJackpotTemplate(context.Context, *CreateJackpotTemplateRequest) (*JackpotTemplateResponse, error)
 	ListAdminCodeHubBets(context.Context, *ListCodeHubBetsRequest) (*ListCodeHubBetsResponse, error)
+	// CreateCodeHubBet publishes a curated CodeHub betslip. Requires an
+	// Idempotency-Key header (8 to 128 printable ASCII characters).
 	CreateCodeHubBet(context.Context, *CreateCodeHubBetRequest) (*CreateCodeHubBetResponse, error)
 	ListManualReviewPayouts(context.Context, *ListManualReviewPayoutsRequest) (*ListManualReviewPayoutsResponse, error)
 	ResolveManualReviewPayout(context.Context, *ResolveManualReviewPayoutRequest) (*ResolveManualReviewPayoutResponse, error)

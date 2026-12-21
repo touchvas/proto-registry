@@ -20,6 +20,9 @@ service SportsbookPlayerService {
     option (google.api.http) = {get: "/v1/sportsbook/jackpot-entries/{entry_id}"};
   }
 
+  // EnterJackpot submits a player's picks for an open jackpot round. Requires
+  // authorization and an Idempotency-Key header (8 to 128 printable ASCII
+  // characters).
   rpc EnterJackpot(EnterJackpotRequest) returns (JackpotEntryResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/jackpots/{round_id}/entries" body: "*" };
   }

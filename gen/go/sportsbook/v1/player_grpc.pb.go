@@ -46,6 +46,9 @@ const (
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceClient interface {
 	GetJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
+	// EnterJackpot submits a player's picks for an open jackpot round. Requires
+	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
+	// characters).
 	EnterJackpot(ctx context.Context, in *EnterJackpotRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
 	GetJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
 	ListJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error)
@@ -179,6 +182,9 @@ func (c *sportsbookPlayerServiceClient) GetSharedBetslip(ctx context.Context, in
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceServer interface {
 	GetJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error)
+	// EnterJackpot submits a player's picks for an open jackpot round. Requires
+	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
+	// characters).
 	EnterJackpot(context.Context, *EnterJackpotRequest) (*JackpotEntryResponse, error)
 	GetJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
 	ListJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error)

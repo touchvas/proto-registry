@@ -3182,6 +3182,15 @@
         "operationId": "sportsbook.v1.SportsbookPlayerService.PlaceBet",
         "parameters": [
           {
+            "description": "Required for cash bets (book_bet=false). Unique key (8 to 128 printable ASCII characters) so retries do not duplicate the action.",
+            "in": "header",
+            "maxLength": 128,
+            "minLength": 8,
+            "name": "Idempotency-Key",
+            "required": false,
+            "type": "string"
+          },
+          {
             "in": "body",
             "name": "body",
             "required": true,
@@ -3782,6 +3791,15 @@
             "type": "string"
           },
           {
+            "description": "Unique key (8 to 128 printable ASCII characters) so retries do not duplicate the action.",
+            "in": "header",
+            "maxLength": 128,
+            "minLength": 8,
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string"
+          },
+          {
             "in": "body",
             "name": "body",
             "required": true,
@@ -3804,6 +3822,7 @@
             }
           }
         },
+        "summary": "EnterJackpot submits a player's picks for an open jackpot round. Requires\nauthorization and an Idempotency-Key header (8 to 128 printable ASCII\ncharacters).",
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]
