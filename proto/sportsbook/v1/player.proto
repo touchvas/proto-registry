@@ -50,6 +50,9 @@ service SportsbookPlayerService {
   // PlaceBet books an unfunded slip when book_bet is true. Cash bets require
   // authorization, a stake, and an Idempotency-Key header (8 to 128 printable
   // ASCII characters). Both modes return a share code on success.
+  // Signed ComboBet uses is_combo=true, fixture_id, signature_token and offered_price.
+  // Supply at least two unique same-fixture selections. A verified combined quote
+  // determines total odds. A shared ComboBet requires a fresh quote for the player.
   rpc PlaceBet(PlaceBetRequest) returns (PlaceBetResponse) {
     option (google.api.http) = {
       post: "/v1/sportsbook/bets"

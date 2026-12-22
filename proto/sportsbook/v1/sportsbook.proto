@@ -47,6 +47,12 @@ message PlaceBetRequest {
   bool book_bet = 6;
   // Optional parent code from a shared, booked, or CodeHub slip.
   string share_code = 7;
+
+  // Signed ComboBet fields. Combined price is verified by ComboBuilder.
+  bool is_combo = 8;
+  string signature_token = 9;
+  string offered_price = 10;
+  string fixture_id = 11;
 }
 
 message BetPlacement {
@@ -63,6 +69,9 @@ message BetPlacement {
   string share_code = 11;
   string parent_share_code = 14;
   string share_source = 15;
+
+  // Signed ComboBet fields. Combined price is verified by ComboBuilder.
+  string bet_type = 16;
 }
 
 message PlaceBetResponse {
@@ -218,6 +227,9 @@ message BetLimitsResponse {
 
 message GetOddsStatusRequest {
   repeated SelectionRequest selections = 1;
+
+  // Signed ComboBet fields. Combined price is verified by ComboBuilder.
+  bool is_combo = 2;
 }
 
 message SelectionOddsStatus {
@@ -256,6 +268,10 @@ message SharedSelection {
 message SharedBetslip {
   repeated SharedSelection selections = 1;
   bool booked = 2;
+
+  // Signed ComboBet fields. Combined price is verified by ComboBuilder.
+  bool is_combo = 3;
+  string total_odds = 4;
 }
 
 message GetSharedBetslipResponse {
