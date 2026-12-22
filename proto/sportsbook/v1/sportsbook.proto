@@ -383,6 +383,7 @@ message JackpotRound {
 }
 
 message JackpotGame {
+  // Jackpot game identifier used as picks[].game_id in EnterJackpot.
   uint64 id = 1;
   string event_id = 2;
   string market_id = 3;
@@ -403,6 +404,8 @@ message JackpotOption {
 }
 
 message JackpotPick {
+  // Required. Use games[].id from GetJackpot, not games[].event_id.
+  // For a round whose games have id 1 and 2, submit game_id 1 and 2.
   uint64 game_id = 1;
   string outcome_id = 2;
 }
@@ -422,6 +425,7 @@ message JackpotEntry {
   string debit_reference = 12;
   string payout_reference = 13;
   string last_error = 14;
+  string round_name = 15;
 }
 
 message CreateJackpotTemplateRequest {
@@ -522,4 +526,24 @@ message JackpotEntriesResponse {
   int32 status_code = 1;
   string status_description = 2;
   repeated JackpotEntry data = 3;
+}
+
+message ListPlayerJackpotEntriesRequest {
+  uint32 page = 1;
+  uint32 per_page = 2;
+  string round_id = 3;
+  string outcome = 4;
+}
+
+message JackpotEntryPage {
+  repeated JackpotEntry items = 1;
+  uint64 total = 2;
+  uint32 page = 3;
+  uint32 per_page = 4;
+}
+
+message ListPlayerJackpotEntriesResponse {
+  int32 status_code = 1;
+  string status_description = 2;
+  JackpotEntryPage data = 3;
 }

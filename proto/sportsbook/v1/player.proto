@@ -16,10 +16,21 @@ option go_package = "github.com/touchvas/proto-registry/gen/go/sportsbook/v1;spo
 
 // SportsbookPlayerService places a player's bets and lists them.
 service SportsbookPlayerService {
+  // ListJackpotEntries returns the authenticated player's history, newest first,
+  // including entries from closed and settled rounds. Requires authorization metadata.
+  // round_id and outcome are optional filters. page defaults to 1, per_page to 20 (max 100).
+  rpc ListJackpotEntries(ListPlayerJackpotEntriesRequest) returns (ListPlayerJackpotEntriesResponse) {
+    option (google.api.http) = {get: "/v1/sportsbook/jackpot-entries"};
+  }
+
   rpc GetJackpotEntry(GetJackpotEntryRequest) returns (JackpotEntryResponse) {
     option (google.api.http) = {get: "/v1/sportsbook/jackpot-entries/{entry_id}"};
   }
 
+  // EnterJackpot requires authorization and idempotency-key gRPC metadata.
+  // Through the HTTP gateway send Authorization and Idempotency-Key headers.
+  // The key is 8-128 printable ASCII characters. Reuse it for retries of one entry.
+  // picks[].game_id is games[].id from GetJackpot, not the upstream event_id.
   rpc EnterJackpot(EnterJackpotRequest) returns (JackpotEntryResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/jackpots/{round_id}/entries" body: "*" };
   }
