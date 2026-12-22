@@ -6,8 +6,8 @@
 //     wallet and casino), not google.rpc.Status;
 //   - each operation is tagged and named by its full service name, so two modules' services of
 //     the same name (identity's and wallet's AuditService) stay apart;
-//   - the headers a client authenticates and names its brand with are declared, for "Try it
-//     out".
+//   - the headers a client authenticates, names its brand, or deduplicates retries with
+//     (e.g. Idempotency-Key) are declared, for "Try it out".
 //
 // make openapi runs it; see the Makefile.
 package main
@@ -58,6 +58,50 @@ var profiles = map[string]struct {
 
 // codedErrorPackages answer errors as {code, number, message}; the others as {"error"}.
 var codedErrorPackages = []string{"wallet."}
+
+type idempotencyKeySpec struct {
+	required    bool
+	description string
+}
+
+const idempotencyKeyFormat = "Unique key (8 to 128 printable ASCII characters) so retries do not duplicate the action."
+
+// idempotencyKeyOps lists operations that accept an Idempotency-Key HTTP header,
+// so Swagger UI exposes an input field for it under Parameters.
+var idempotencyKeyOps = map[string]idempotencyKeySpec{
+	"sportsbook.v1.SportsbookPlayerService.PlaceBet": {
+		required:    false,
+		description: "Required for cash bets (book_bet=false). " + idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookPlayerService.EnterJackpot": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.CreateCodeHubBet": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.CreateJackpotTemplate": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.PublishJackpot": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.RecordJackpotDraw": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.FinalizeJackpot": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+	"sportsbook.v1.SportsbookAdminService.ReconcileJackpotEntry": {
+		required:    true,
+		description: idempotencyKeyFormat,
+	},
+}
 
 func main() {
 	image := flag.String("image", "", "file descriptor set of the protos (buf build --as-file-descriptor-set)")
@@ -156,9 +200,22 @@ func finish(doc map[string]any, files *protoregistry.Files, profile string, prot
 				return fmt.Errorf("%s %s: no annotated method serves it", strings.ToUpper(verb), path)
 			}
 			service := string(md.Parent().FullName())
+			opID := service + "." + string(md.Name())
 			o["tags"] = []any{service}
-			o["operationId"] = service + "." + string(md.Name())
+			o["operationId"] = opID
 			tags[service] = true
+
+			if spec, ok := idempotencyKeyOps[opID]; ok {
+				addHeaderParam(o, map[string]any{
+					"name":        "Idempotency-Key",
+					"in":          "header",
+					"type":        "string",
+					"required":    spec.required,
+					"description": spec.description,
+					"minLength":   8,
+					"maxLength":   128,
+				})
+			}
 
 			errorBody := "Error"
 			for _, prefix := range codedErrorPackages {
@@ -354,4 +411,21 @@ func object(props map[string]any) map[string]any {
 
 func str(description string) map[string]any {
 	return map[string]any{"type": "string", "description": description}
+}
+
+// addHeaderParam inserts a header parameter before any body parameter, avoiding duplicates.
+func addHeaderParam(op map[string]any, param map[string]any) {
+	params, _ := op["parameters"].([]any)
+	name, _ := param["name"].(string)
+	insertAt := len(params)
+	for i, existing := range params {
+		m, _ := existing.(map[string]any)
+		if m["in"] == "header" && m["name"] == name {
+			return
+		}
+		if insertAt == len(params) && m["in"] == "body" {
+			insertAt = i
+		}
+	}
+	op["parameters"] = slices.Insert(params, insertAt, any(param))
 }

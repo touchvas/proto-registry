@@ -18,14 +18,20 @@ service SportsbookAdminService {
     option (google.api.http) = {get: "/v1/sportsbook/admin/jackpots/{round_id}/entries"};
   }
 
+  // ReconcileJackpotEntry reconciles a jackpot entry's wallet debit or payout.
+  // Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc ReconcileJackpotEntry(GetJackpotEntryRequest) returns (JackpotEntryResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/jackpot-entries/{entry_id}/reconcile" body: "*" };
   }
 
+  // FinalizeJackpot settles a jackpot round once all draws are recorded.
+  // Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc FinalizeJackpot(GetJackpotRequest) returns (JackpotRoundResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots/{round_id}/finalize" body: "*" };
   }
 
+  // RecordJackpotDraw records the winning outcome for a game in a jackpot round.
+  // Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc RecordJackpotDraw(RecordJackpotDrawRequest) returns (JackpotRoundResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots/{round_id}/draw" body: "*" };
   }
@@ -38,6 +44,8 @@ service SportsbookAdminService {
     option (google.api.http) = {get: "/v1/sportsbook/admin/jackpots"};
   }
 
+  // PublishJackpot creates and publishes a jackpot round from a template.
+  // Requires an Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc PublishJackpot(PublishJackpotRequest) returns (JackpotRoundResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/jackpots" body: "*" };
   }
@@ -46,6 +54,8 @@ service SportsbookAdminService {
     option (google.api.http) = {get: "/v1/sportsbook/admin/jackpot/templates"};
   }
 
+  // CreateJackpotTemplate defines a reusable jackpot template. Requires an
+  // Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc CreateJackpotTemplate(CreateJackpotTemplateRequest) returns (JackpotTemplateResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/jackpot/templates" body: "*" };
   }
@@ -54,6 +64,8 @@ service SportsbookAdminService {
     option (google.api.http) = {get: "/v1/sportsbook/admin/codehub"};
   }
 
+  // CreateCodeHubBet publishes a curated CodeHub betslip. Requires an
+  // Idempotency-Key header (8 to 128 printable ASCII characters).
   rpc CreateCodeHubBet(CreateCodeHubBetRequest) returns (CreateCodeHubBetResponse) {
     option (google.api.http) = {post: "/v1/sportsbook/admin/codehub" body: "*" };
   }

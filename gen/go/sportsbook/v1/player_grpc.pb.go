@@ -27,6 +27,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SportsbookPlayerService_GetJackpotEntry_FullMethodName  = "/sportsbook.v1.SportsbookPlayerService/GetJackpotEntry"
+	SportsbookPlayerService_EnterJackpot_FullMethodName     = "/sportsbook.v1.SportsbookPlayerService/EnterJackpot"
+	SportsbookPlayerService_GetJackpot_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/GetJackpot"
+	SportsbookPlayerService_ListJackpots_FullMethodName     = "/sportsbook.v1.SportsbookPlayerService/ListJackpots"
+	SportsbookPlayerService_ListCodeHubBets_FullMethodName  = "/sportsbook.v1.SportsbookPlayerService/ListCodeHubBets"
 	SportsbookPlayerService_PlaceBet_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/PlaceBet"
 	SportsbookPlayerService_ListBets_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/ListBets"
 	SportsbookPlayerService_GetBetslip_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/GetBetslip"
@@ -40,6 +45,14 @@ const (
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceClient interface {
+	GetJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
+	// EnterJackpot submits a player's picks for an open jackpot round. Requires
+	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
+	// characters).
+	EnterJackpot(ctx context.Context, in *EnterJackpotRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
+	GetJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
+	ListJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error)
+	ListCodeHubBets(ctx context.Context, in *ListCodeHubBetsRequest, opts ...grpc.CallOption) (*ListCodeHubBetsResponse, error)
 	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
 	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
 	// ASCII characters). Both modes return a share code on success.
@@ -60,6 +73,56 @@ type sportsbookPlayerServiceClient struct {
 
 func NewSportsbookPlayerServiceClient(cc grpc.ClientConnInterface) SportsbookPlayerServiceClient {
 	return &sportsbookPlayerServiceClient{cc}
+}
+
+func (c *sportsbookPlayerServiceClient) GetJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotEntryResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_GetJackpotEntry_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookPlayerServiceClient) EnterJackpot(ctx context.Context, in *EnterJackpotRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotEntryResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_EnterJackpot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookPlayerServiceClient) GetJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_GetJackpot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookPlayerServiceClient) ListJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JackpotRoundsResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_ListJackpots_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sportsbookPlayerServiceClient) ListCodeHubBets(ctx context.Context, in *ListCodeHubBetsRequest, opts ...grpc.CallOption) (*ListCodeHubBetsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCodeHubBetsResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_ListCodeHubBets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sportsbookPlayerServiceClient) PlaceBet(ctx context.Context, in *PlaceBetRequest, opts ...grpc.CallOption) (*PlaceBetResponse, error) {
@@ -118,6 +181,14 @@ func (c *sportsbookPlayerServiceClient) GetSharedBetslip(ctx context.Context, in
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceServer interface {
+	GetJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error)
+	// EnterJackpot submits a player's picks for an open jackpot round. Requires
+	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
+	// characters).
+	EnterJackpot(context.Context, *EnterJackpotRequest) (*JackpotEntryResponse, error)
+	GetJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
+	ListJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error)
+	ListCodeHubBets(context.Context, *ListCodeHubBetsRequest) (*ListCodeHubBetsResponse, error)
 	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
 	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
 	// ASCII characters). Both modes return a share code on success.
@@ -140,6 +211,21 @@ type SportsbookPlayerServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSportsbookPlayerServiceServer struct{}
 
+func (UnimplementedSportsbookPlayerServiceServer) GetJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetJackpotEntry not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) EnterJackpot(context.Context, *EnterJackpotRequest) (*JackpotEntryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EnterJackpot not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) GetJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetJackpot not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) ListJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListJackpots not implemented")
+}
+func (UnimplementedSportsbookPlayerServiceServer) ListCodeHubBets(context.Context, *ListCodeHubBetsRequest) (*ListCodeHubBetsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListCodeHubBets not implemented")
+}
 func (UnimplementedSportsbookPlayerServiceServer) PlaceBet(context.Context, *PlaceBetRequest) (*PlaceBetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlaceBet not implemented")
 }
@@ -175,6 +261,96 @@ func RegisterSportsbookPlayerServiceServer(s grpc.ServiceRegistrar, srv Sportsbo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SportsbookPlayerService_ServiceDesc, srv)
+}
+
+func _SportsbookPlayerService_GetJackpotEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJackpotEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).GetJackpotEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_GetJackpotEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).GetJackpotEntry(ctx, req.(*GetJackpotEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookPlayerService_EnterJackpot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnterJackpotRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).EnterJackpot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_EnterJackpot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).EnterJackpot(ctx, req.(*EnterJackpotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookPlayerService_GetJackpot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJackpotRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).GetJackpot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_GetJackpot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).GetJackpot(ctx, req.(*GetJackpotRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookPlayerService_ListJackpots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListJackpotsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).ListJackpots(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_ListJackpots_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).ListJackpots(ctx, req.(*ListJackpotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SportsbookPlayerService_ListCodeHubBets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCodeHubBetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).ListCodeHubBets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_ListCodeHubBets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).ListCodeHubBets(ctx, req.(*ListCodeHubBetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SportsbookPlayerService_PlaceBet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -274,6 +450,26 @@ var SportsbookPlayerService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "sportsbook.v1.SportsbookPlayerService",
 	HandlerType: (*SportsbookPlayerServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetJackpotEntry",
+			Handler:    _SportsbookPlayerService_GetJackpotEntry_Handler,
+		},
+		{
+			MethodName: "EnterJackpot",
+			Handler:    _SportsbookPlayerService_EnterJackpot_Handler,
+		},
+		{
+			MethodName: "GetJackpot",
+			Handler:    _SportsbookPlayerService_GetJackpot_Handler,
+		},
+		{
+			MethodName: "ListJackpots",
+			Handler:    _SportsbookPlayerService_ListJackpots_Handler,
+		},
+		{
+			MethodName: "ListCodeHubBets",
+			Handler:    _SportsbookPlayerService_ListCodeHubBets_Handler,
+		},
 		{
 			MethodName: "PlaceBet",
 			Handler:    _SportsbookPlayerService_PlaceBet_Handler,

@@ -907,6 +907,9 @@
         "duplicate": {
           "type": "boolean"
         },
+        "parent_share_code": {
+          "type": "string"
+        },
         "possible_win": {
           "type": "string"
         },
@@ -921,6 +924,9 @@
           "type": "array"
         },
         "share_code": {
+          "type": "string"
+        },
+        "share_source": {
           "type": "string"
         },
         "stake": {
@@ -965,6 +971,9 @@
         "operator_id": {
           "type": "string"
         },
+        "parent_share_code": {
+          "type": "string"
+        },
         "payout": {
           "type": "string"
         },
@@ -989,6 +998,12 @@
           "type": "integer"
         },
         "settlement_status": {
+          "type": "string"
+        },
+        "share_code": {
+          "type": "string"
+        },
+        "share_source": {
           "type": "string"
         },
         "stake": {
@@ -1032,10 +1047,16 @@
     },
     "sportsbook.v1.BetslipEvent": {
       "properties": {
+        "clock": {
+          "type": "string"
+        },
         "event_id": {
           "type": "string"
         },
         "event_name": {
+          "type": "string"
+        },
+        "event_status": {
           "type": "string"
         },
         "id": {
@@ -1045,8 +1066,17 @@
         "live": {
           "type": "boolean"
         },
+        "metadata_at": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
         "provider_revision": {
           "format": "uint64",
+          "type": "string"
+        },
+        "result": {
           "type": "string"
         },
         "selections": {
@@ -1099,6 +1129,64 @@
           "type": "string"
         },
         "specifier": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.CodeHubBet": {
+      "properties": {
+        "bet_uuid": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "created_by": {
+          "description": "Populated on admin responses.",
+          "type": "string"
+        },
+        "first_start_at": {
+          "type": "string"
+        },
+        "selections": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.SharedSelection",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "settlement_status": {
+          "type": "string"
+        },
+        "share_code": {
+          "type": "string"
+        },
+        "total_odds": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.CodeHubPage": {
+      "properties": {
+        "bets": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.CodeHubBet",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "per_page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total": {
+          "format": "uint64",
           "type": "string"
         }
       },
@@ -1380,10 +1468,257 @@
       },
       "type": "object"
     },
+    "sportsbook.v1.JackpotEntry": {
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "debit_reference": {
+          "type": "string"
+        },
+        "debit_status": {
+          "type": "string"
+        },
+        "entry_fee": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "last_error": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "payout": {
+          "type": "string"
+        },
+        "payout_reference": {
+          "type": "string"
+        },
+        "payout_status": {
+          "type": "string"
+        },
+        "picks": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotPick",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "player_id": {
+          "type": "string"
+        },
+        "round_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotEntryResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportsbook.v1.JackpotEntry"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotGame": {
+      "properties": {
+        "drawn_by": {
+          "type": "string"
+        },
+        "drawn_outcome_id": {
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "market_id": {
+          "type": "string"
+        },
+        "market_name": {
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotOption",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "specifier": {
+          "type": "string"
+        },
+        "starts_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotOption": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "odds": {
+          "type": "string"
+        },
+        "outcome_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotPick": {
+      "properties": {
+        "game_id": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "outcome_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotRound": {
+      "properties": {
+        "closes_at": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "ends_at": {
+          "type": "string"
+        },
+        "entry_fee": {
+          "type": "string"
+        },
+        "finalized_by": {
+          "type": "string"
+        },
+        "frequency": {
+          "type": "string"
+        },
+        "game_count": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotGame",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "opens_at": {
+          "type": "string"
+        },
+        "paid_count": {
+          "format": "uint64",
+          "type": "string"
+        },
+        "prize": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "winner_count": {
+          "format": "uint64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotRoundResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportsbook.v1.JackpotRound"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotRoundsResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotRound",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "sportsbook.v1.ListBetsResponse": {
       "properties": {
         "data": {
           "$ref": "#/definitions/sportsbook.v1.BetPage"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.ListCodeHubBetsResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportsbook.v1.CodeHubPage"
         },
         "status_code": {
           "format": "int32",
@@ -1553,6 +1888,10 @@
           },
           "type": "array"
         },
+        "share_code": {
+          "description": "Optional parent code from a shared, booked, or CodeHub slip.",
+          "type": "string"
+        },
         "source": {
           "type": "string"
         },
@@ -1678,10 +2017,51 @@
         },
         "selections": {
           "items": {
-            "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
+            "$ref": "#/definitions/sportsbook.v1.SharedSelection",
             "type": "object"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.SharedSelection": {
+      "properties": {
+        "country_id": {
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "market_id": {
+          "type": "string"
+        },
+        "market_name": {
+          "type": "string"
+        },
+        "match_id": {
+          "type": "string"
+        },
+        "odds": {
+          "type": "string"
+        },
+        "outcome_id": {
+          "type": "string"
+        },
+        "outcome_name": {
+          "type": "string"
+        },
+        "specifier": {
+          "type": "string"
+        },
+        "sport_id": {
+          "type": "string"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "tournament_id": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -1795,6 +2175,18 @@
         "sports": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SportMeta",
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.SportsbookPlayerService.EnterJackpotBody": {
+      "properties": {
+        "picks": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotPick",
             "type": "object"
           },
           "type": "array"
@@ -2790,6 +3182,15 @@
         "operationId": "sportsbook.v1.SportsbookPlayerService.PlaceBet",
         "parameters": [
           {
+            "description": "Required for cash bets (book_bet=false). Unique key (8 to 128 printable ASCII characters) so retries do not duplicate the action.",
+            "in": "header",
+            "maxLength": 128,
+            "minLength": 8,
+            "name": "Idempotency-Key",
+            "required": false,
+            "type": "string"
+          },
+          {
             "in": "body",
             "name": "body",
             "required": true,
@@ -2942,6 +3343,112 @@
         "summary": "ValidateBetSlip checks each selection against the current markets: is_valid is false, with\nthe reason, for one whose market is closed or whose odds moved (current_price is the odds\nnow). The slip is valid only when every selection is.",
         "tags": [
           "sportsbook.betslip.v1.BetSlipService"
+        ]
+      }
+    },
+    "/v1/sportsbook/codehub": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.ListCodeHubBets",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "selection_odds_gt",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "selection_odds_lt",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "total_odds_gt",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "total_odds_lt",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "selection_count",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "in": "query",
+            "name": "start_date",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "end_date",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "sport_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "tournament_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "country_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Admin history only.",
+            "in": "query",
+            "name": "settlement_status",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.ListCodeHubBetsResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
         ]
       }
     },
@@ -3172,6 +3679,152 @@
         "summary": "GetEventWithMarkets returns an event with its open markets and their outcomes, as a flat\nlist (markets) or grouped by market type (market_groups).",
         "tags": [
           "sportsbook.v1.EventQueryService"
+        ]
+      }
+    },
+    "/v1/sportsbook/jackpot-entries/{entry_id}": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.GetJackpotEntry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "entry_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.JackpotEntryResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
+    "/v1/sportsbook/jackpots": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.ListJackpots",
+        "parameters": [
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.JackpotRoundsResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
+    "/v1/sportsbook/jackpots/{round_id}": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.GetJackpot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "round_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.JackpotRoundResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
+    "/v1/sportsbook/jackpots/{round_id}/entries": {
+      "post": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.EnterJackpot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "round_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Unique key (8 to 128 printable ASCII characters) so retries do not duplicate the action.",
+            "in": "header",
+            "maxLength": 128,
+            "minLength": 8,
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.SportsbookPlayerService.EnterJackpotBody"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.JackpotEntryResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "EnterJackpot submits a player's picks for an open jackpot round. Requires\nauthorization and an Idempotency-Key header (8 to 128 printable ASCII\ncharacters).",
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
         ]
       }
     },
