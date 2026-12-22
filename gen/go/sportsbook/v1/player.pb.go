@@ -37,9 +37,19 @@ var file_sportsbook_v1_player_proto_rawDesc = []byte{
 	0x67, 0x6c, 0x65, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x61, 0x6e, 0x6e, 0x6f, 0x74, 0x61, 0x74, 0x69,
 	0x6f, 0x6e, 0x73, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1e, 0x73, 0x70, 0x6f, 0x72, 0x74,
 	0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2f, 0x76, 0x31, 0x2f, 0x73, 0x70, 0x6f, 0x72, 0x74, 0x73, 0x62,
-	0x6f, 0x6f, 0x6b, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x32, 0xc3, 0x0a, 0x0a, 0x17, 0x53, 0x70,
+	0x6f, 0x6f, 0x6b, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x32, 0xe3, 0x0b, 0x0a, 0x17, 0x53, 0x70,
 	0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65,
-	0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x90, 0x01, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x4a, 0x61, 0x63,
+	0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x9d, 0x01, 0x0a, 0x12, 0x4c, 0x69, 0x73, 0x74, 0x4a, 0x61,
+	0x63, 0x6b, 0x70, 0x6f, 0x74, 0x45, 0x6e, 0x74, 0x72, 0x69, 0x65, 0x73, 0x12, 0x2e, 0x2e, 0x73,
+	0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73,
+	0x74, 0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x4a, 0x61, 0x63, 0x6b, 0x70, 0x6f, 0x74, 0x45, 0x6e,
+	0x74, 0x72, 0x69, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x73,
+	0x70, 0x6f, 0x72, 0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73,
+	0x74, 0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x4a, 0x61, 0x63, 0x6b, 0x70, 0x6f, 0x74, 0x45, 0x6e,
+	0x74, 0x72, 0x69, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x26, 0x82,
+	0xd3, 0xe4, 0x93, 0x02, 0x20, 0x12, 0x1e, 0x2f, 0x76, 0x31, 0x2f, 0x73, 0x70, 0x6f, 0x72, 0x74,
+	0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2f, 0x6a, 0x61, 0x63, 0x6b, 0x70, 0x6f, 0x74, 0x2d, 0x65, 0x6e,
+	0x74, 0x72, 0x69, 0x65, 0x73, 0x12, 0x90, 0x01, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x4a, 0x61, 0x63,
 	0x6b, 0x70, 0x6f, 0x74, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x25, 0x2e, 0x73, 0x70, 0x6f, 0x72,
 	0x74, 0x73, 0x62, 0x6f, 0x6f, 0x6b, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x61, 0x63,
 	0x6b, 0x70, 0x6f, 0x74, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
@@ -130,49 +140,53 @@ var file_sportsbook_v1_player_proto_rawDesc = []byte{
 }
 
 var file_sportsbook_v1_player_proto_goTypes = []any{
-	(*GetJackpotEntryRequest)(nil),   // 0: sportsbook.v1.GetJackpotEntryRequest
-	(*EnterJackpotRequest)(nil),      // 1: sportsbook.v1.EnterJackpotRequest
-	(*GetJackpotRequest)(nil),        // 2: sportsbook.v1.GetJackpotRequest
-	(*ListJackpotsRequest)(nil),      // 3: sportsbook.v1.ListJackpotsRequest
-	(*ListCodeHubBetsRequest)(nil),   // 4: sportsbook.v1.ListCodeHubBetsRequest
-	(*PlaceBetRequest)(nil),          // 5: sportsbook.v1.PlaceBetRequest
-	(*PlayerListBetsRequest)(nil),    // 6: sportsbook.v1.PlayerListBetsRequest
-	(*PlayerGetBetslipRequest)(nil),  // 7: sportsbook.v1.PlayerGetBetslipRequest
-	(*GetOddsStatusRequest)(nil),     // 8: sportsbook.v1.GetOddsStatusRequest
-	(*GetSharedBetslipRequest)(nil),  // 9: sportsbook.v1.GetSharedBetslipRequest
-	(*JackpotEntryResponse)(nil),     // 10: sportsbook.v1.JackpotEntryResponse
-	(*JackpotRoundResponse)(nil),     // 11: sportsbook.v1.JackpotRoundResponse
-	(*JackpotRoundsResponse)(nil),    // 12: sportsbook.v1.JackpotRoundsResponse
-	(*ListCodeHubBetsResponse)(nil),  // 13: sportsbook.v1.ListCodeHubBetsResponse
-	(*PlaceBetResponse)(nil),         // 14: sportsbook.v1.PlaceBetResponse
-	(*ListBetsResponse)(nil),         // 15: sportsbook.v1.ListBetsResponse
-	(*GetBetslipResponse)(nil),       // 16: sportsbook.v1.GetBetslipResponse
-	(*GetOddsStatusResponse)(nil),    // 17: sportsbook.v1.GetOddsStatusResponse
-	(*GetSharedBetslipResponse)(nil), // 18: sportsbook.v1.GetSharedBetslipResponse
+	(*ListPlayerJackpotEntriesRequest)(nil),  // 0: sportsbook.v1.ListPlayerJackpotEntriesRequest
+	(*GetJackpotEntryRequest)(nil),           // 1: sportsbook.v1.GetJackpotEntryRequest
+	(*EnterJackpotRequest)(nil),              // 2: sportsbook.v1.EnterJackpotRequest
+	(*GetJackpotRequest)(nil),                // 3: sportsbook.v1.GetJackpotRequest
+	(*ListJackpotsRequest)(nil),              // 4: sportsbook.v1.ListJackpotsRequest
+	(*ListCodeHubBetsRequest)(nil),           // 5: sportsbook.v1.ListCodeHubBetsRequest
+	(*PlaceBetRequest)(nil),                  // 6: sportsbook.v1.PlaceBetRequest
+	(*PlayerListBetsRequest)(nil),            // 7: sportsbook.v1.PlayerListBetsRequest
+	(*PlayerGetBetslipRequest)(nil),          // 8: sportsbook.v1.PlayerGetBetslipRequest
+	(*GetOddsStatusRequest)(nil),             // 9: sportsbook.v1.GetOddsStatusRequest
+	(*GetSharedBetslipRequest)(nil),          // 10: sportsbook.v1.GetSharedBetslipRequest
+	(*ListPlayerJackpotEntriesResponse)(nil), // 11: sportsbook.v1.ListPlayerJackpotEntriesResponse
+	(*JackpotEntryResponse)(nil),             // 12: sportsbook.v1.JackpotEntryResponse
+	(*JackpotRoundResponse)(nil),             // 13: sportsbook.v1.JackpotRoundResponse
+	(*JackpotRoundsResponse)(nil),            // 14: sportsbook.v1.JackpotRoundsResponse
+	(*ListCodeHubBetsResponse)(nil),          // 15: sportsbook.v1.ListCodeHubBetsResponse
+	(*PlaceBetResponse)(nil),                 // 16: sportsbook.v1.PlaceBetResponse
+	(*ListBetsResponse)(nil),                 // 17: sportsbook.v1.ListBetsResponse
+	(*GetBetslipResponse)(nil),               // 18: sportsbook.v1.GetBetslipResponse
+	(*GetOddsStatusResponse)(nil),            // 19: sportsbook.v1.GetOddsStatusResponse
+	(*GetSharedBetslipResponse)(nil),         // 20: sportsbook.v1.GetSharedBetslipResponse
 }
 var file_sportsbook_v1_player_proto_depIdxs = []int32{
-	0,  // 0: sportsbook.v1.SportsbookPlayerService.GetJackpotEntry:input_type -> sportsbook.v1.GetJackpotEntryRequest
-	1,  // 1: sportsbook.v1.SportsbookPlayerService.EnterJackpot:input_type -> sportsbook.v1.EnterJackpotRequest
-	2,  // 2: sportsbook.v1.SportsbookPlayerService.GetJackpot:input_type -> sportsbook.v1.GetJackpotRequest
-	3,  // 3: sportsbook.v1.SportsbookPlayerService.ListJackpots:input_type -> sportsbook.v1.ListJackpotsRequest
-	4,  // 4: sportsbook.v1.SportsbookPlayerService.ListCodeHubBets:input_type -> sportsbook.v1.ListCodeHubBetsRequest
-	5,  // 5: sportsbook.v1.SportsbookPlayerService.PlaceBet:input_type -> sportsbook.v1.PlaceBetRequest
-	6,  // 6: sportsbook.v1.SportsbookPlayerService.ListBets:input_type -> sportsbook.v1.PlayerListBetsRequest
-	7,  // 7: sportsbook.v1.SportsbookPlayerService.GetBetslip:input_type -> sportsbook.v1.PlayerGetBetslipRequest
-	8,  // 8: sportsbook.v1.SportsbookPlayerService.GetOddsStatus:input_type -> sportsbook.v1.GetOddsStatusRequest
-	9,  // 9: sportsbook.v1.SportsbookPlayerService.GetSharedBetslip:input_type -> sportsbook.v1.GetSharedBetslipRequest
-	10, // 10: sportsbook.v1.SportsbookPlayerService.GetJackpotEntry:output_type -> sportsbook.v1.JackpotEntryResponse
-	10, // 11: sportsbook.v1.SportsbookPlayerService.EnterJackpot:output_type -> sportsbook.v1.JackpotEntryResponse
-	11, // 12: sportsbook.v1.SportsbookPlayerService.GetJackpot:output_type -> sportsbook.v1.JackpotRoundResponse
-	12, // 13: sportsbook.v1.SportsbookPlayerService.ListJackpots:output_type -> sportsbook.v1.JackpotRoundsResponse
-	13, // 14: sportsbook.v1.SportsbookPlayerService.ListCodeHubBets:output_type -> sportsbook.v1.ListCodeHubBetsResponse
-	14, // 15: sportsbook.v1.SportsbookPlayerService.PlaceBet:output_type -> sportsbook.v1.PlaceBetResponse
-	15, // 16: sportsbook.v1.SportsbookPlayerService.ListBets:output_type -> sportsbook.v1.ListBetsResponse
-	16, // 17: sportsbook.v1.SportsbookPlayerService.GetBetslip:output_type -> sportsbook.v1.GetBetslipResponse
-	17, // 18: sportsbook.v1.SportsbookPlayerService.GetOddsStatus:output_type -> sportsbook.v1.GetOddsStatusResponse
-	18, // 19: sportsbook.v1.SportsbookPlayerService.GetSharedBetslip:output_type -> sportsbook.v1.GetSharedBetslipResponse
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	0,  // 0: sportsbook.v1.SportsbookPlayerService.ListJackpotEntries:input_type -> sportsbook.v1.ListPlayerJackpotEntriesRequest
+	1,  // 1: sportsbook.v1.SportsbookPlayerService.GetJackpotEntry:input_type -> sportsbook.v1.GetJackpotEntryRequest
+	2,  // 2: sportsbook.v1.SportsbookPlayerService.EnterJackpot:input_type -> sportsbook.v1.EnterJackpotRequest
+	3,  // 3: sportsbook.v1.SportsbookPlayerService.GetJackpot:input_type -> sportsbook.v1.GetJackpotRequest
+	4,  // 4: sportsbook.v1.SportsbookPlayerService.ListJackpots:input_type -> sportsbook.v1.ListJackpotsRequest
+	5,  // 5: sportsbook.v1.SportsbookPlayerService.ListCodeHubBets:input_type -> sportsbook.v1.ListCodeHubBetsRequest
+	6,  // 6: sportsbook.v1.SportsbookPlayerService.PlaceBet:input_type -> sportsbook.v1.PlaceBetRequest
+	7,  // 7: sportsbook.v1.SportsbookPlayerService.ListBets:input_type -> sportsbook.v1.PlayerListBetsRequest
+	8,  // 8: sportsbook.v1.SportsbookPlayerService.GetBetslip:input_type -> sportsbook.v1.PlayerGetBetslipRequest
+	9,  // 9: sportsbook.v1.SportsbookPlayerService.GetOddsStatus:input_type -> sportsbook.v1.GetOddsStatusRequest
+	10, // 10: sportsbook.v1.SportsbookPlayerService.GetSharedBetslip:input_type -> sportsbook.v1.GetSharedBetslipRequest
+	11, // 11: sportsbook.v1.SportsbookPlayerService.ListJackpotEntries:output_type -> sportsbook.v1.ListPlayerJackpotEntriesResponse
+	12, // 12: sportsbook.v1.SportsbookPlayerService.GetJackpotEntry:output_type -> sportsbook.v1.JackpotEntryResponse
+	12, // 13: sportsbook.v1.SportsbookPlayerService.EnterJackpot:output_type -> sportsbook.v1.JackpotEntryResponse
+	13, // 14: sportsbook.v1.SportsbookPlayerService.GetJackpot:output_type -> sportsbook.v1.JackpotRoundResponse
+	14, // 15: sportsbook.v1.SportsbookPlayerService.ListJackpots:output_type -> sportsbook.v1.JackpotRoundsResponse
+	15, // 16: sportsbook.v1.SportsbookPlayerService.ListCodeHubBets:output_type -> sportsbook.v1.ListCodeHubBetsResponse
+	16, // 17: sportsbook.v1.SportsbookPlayerService.PlaceBet:output_type -> sportsbook.v1.PlaceBetResponse
+	17, // 18: sportsbook.v1.SportsbookPlayerService.ListBets:output_type -> sportsbook.v1.ListBetsResponse
+	18, // 19: sportsbook.v1.SportsbookPlayerService.GetBetslip:output_type -> sportsbook.v1.GetBetslipResponse
+	19, // 20: sportsbook.v1.SportsbookPlayerService.GetOddsStatus:output_type -> sportsbook.v1.GetOddsStatusResponse
+	20, // 21: sportsbook.v1.SportsbookPlayerService.GetSharedBetslip:output_type -> sportsbook.v1.GetSharedBetslipResponse
+	11, // [11:22] is the sub-list for method output_type
+	0,  // [0:11] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

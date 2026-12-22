@@ -898,6 +898,10 @@
         "balance": {
           "type": "string"
         },
+        "bet_type": {
+          "description": "Signed ComboBet fields. Combined price is verified by ComboBuilder.",
+          "type": "string"
+        },
         "bet_uuid": {
           "type": "string"
         },
@@ -1424,6 +1428,10 @@
     },
     "sportsbook.v1.GetOddsStatusRequest": {
       "properties": {
+        "is_combo": {
+          "description": "Signed ComboBet fields. Combined price is verified by ComboBuilder.",
+          "type": "boolean"
+        },
         "selections": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
@@ -1515,6 +1523,33 @@
         },
         "round_id": {
           "type": "string"
+        },
+        "round_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.JackpotEntryPage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sportsbook.v1.JackpotEntry",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "per_page": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "total": {
+          "format": "uint64",
+          "type": "string"
         }
       },
       "type": "object"
@@ -1549,6 +1584,7 @@
           "type": "string"
         },
         "id": {
+          "description": "Jackpot game identifier used as picks[].game_id in EnterJackpot.",
           "format": "uint64",
           "type": "string"
         },
@@ -1594,6 +1630,7 @@
     "sportsbook.v1.JackpotPick": {
       "properties": {
         "game_id": {
+          "description": "Required. Use games[].id from GetJackpot, not games[].event_id.\nFor a round whose games have id 1 and 2, submit game_id 1 and 2.",
           "format": "uint64",
           "type": "string"
         },
@@ -1719,6 +1756,21 @@
       "properties": {
         "data": {
           "$ref": "#/definitions/sportsbook.v1.CodeHubPage"
+        },
+        "status_code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "status_description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sportsbook.v1.ListPlayerJackpotEntriesResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/sportsbook.v1.JackpotEntryPage"
         },
         "status_code": {
           "format": "int32",
@@ -1881,6 +1933,16 @@
         "book_bet": {
           "type": "boolean"
         },
+        "fixture_id": {
+          "type": "string"
+        },
+        "is_combo": {
+          "description": "Signed ComboBet fields. Combined price is verified by ComboBuilder.",
+          "type": "boolean"
+        },
+        "offered_price": {
+          "type": "string"
+        },
         "selections": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SelectionRequest",
@@ -1890,6 +1952,9 @@
         },
         "share_code": {
           "description": "Optional parent code from a shared, booked, or CodeHub slip.",
+          "type": "string"
+        },
+        "signature_token": {
           "type": "string"
         },
         "source": {
@@ -2015,12 +2080,19 @@
         "booked": {
           "type": "boolean"
         },
+        "is_combo": {
+          "description": "Signed ComboBet fields. Combined price is verified by ComboBuilder.",
+          "type": "boolean"
+        },
         "selections": {
           "items": {
             "$ref": "#/definitions/sportsbook.v1.SharedSelection",
             "type": "object"
           },
           "type": "array"
+        },
+        "total_odds": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -3213,7 +3285,7 @@
             }
           }
         },
-        "summary": "PlaceBet books an unfunded slip when book_bet is true. Cash bets require\nauthorization, a stake, and an Idempotency-Key header (8 to 128 printable\nASCII characters). Both modes return a share code on success.",
+        "summary": "PlaceBet books an unfunded slip when book_bet is true. Cash bets require\nauthorization, a stake, and an Idempotency-Key header (8 to 128 printable\nASCII characters). Both modes return a share code on success.\nSigned ComboBet uses is_combo=true, fixture_id, signature_token and offered_price.\nSupply at least two unique same-fixture selections. A verified combined quote\ndetermines total odds. A shared ComboBet requires a fresh quote for the player.",
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]
@@ -3682,6 +3754,57 @@
         ]
       }
     },
+    "/v1/sportsbook/jackpot-entries": {
+      "get": {
+        "operationId": "sportsbook.v1.SportsbookPlayerService.ListJackpotEntries",
+        "parameters": [
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "format": "int64",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "in": "query",
+            "name": "round_id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/sportsbook.v1.ListPlayerJackpotEntriesResponse"
+            }
+          },
+          "default": {
+            "description": "The request failed; the HTTP status says how.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "ListJackpotEntries returns the authenticated player's history, newest first,\nincluding entries from closed and settled rounds. Requires authorization metadata.\nround_id and outcome are optional filters. page defaults to 1, per_page to 20 (max 100).",
+        "tags": [
+          "sportsbook.v1.SportsbookPlayerService"
+        ]
+      }
+    },
     "/v1/sportsbook/jackpot-entries/{entry_id}": {
       "get": {
         "operationId": "sportsbook.v1.SportsbookPlayerService.GetJackpotEntry",
@@ -3822,7 +3945,7 @@
             }
           }
         },
-        "summary": "EnterJackpot submits a player's picks for an open jackpot round. Requires\nauthorization and an Idempotency-Key header (8 to 128 printable ASCII\ncharacters).",
+        "summary": "EnterJackpot requires authorization and idempotency-key gRPC metadata.\nThrough the HTTP gateway send Authorization and Idempotency-Key headers.\nThe key is 8-128 printable ASCII characters. Reuse it for retries of one entry.\npicks[].game_id is games[].id from GetJackpot, not the upstream event_id.",
         "tags": [
           "sportsbook.v1.SportsbookPlayerService"
         ]

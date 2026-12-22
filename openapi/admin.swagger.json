@@ -2144,6 +2144,9 @@
         },
         "round_id": {
           "type": "string"
+        },
+        "round_name": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -2199,6 +2202,7 @@
           "type": "string"
         },
         "id": {
+          "description": "Jackpot game identifier used as picks[].game_id in EnterJackpot.",
           "format": "uint64",
           "type": "string"
         },
@@ -2255,6 +2259,7 @@
     "sportsbook.v1.JackpotPick": {
       "properties": {
         "game_id": {
+          "description": "Required. Use games[].id from GetJackpot, not games[].event_id.\nFor a round whose games have id 1 and 2, submit game_id 1 and 2.",
           "format": "uint64",
           "type": "string"
         },
@@ -7231,7 +7236,6 @@
             }
           }
         },
-        "summary": "CreateCodeHubBet publishes a curated CodeHub betslip. Requires an\nIdempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -7279,7 +7283,6 @@
             }
           }
         },
-        "summary": "ReconcileJackpotEntry reconciles a jackpot entry's wallet debit or payout.\nRequires an Idempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -7341,7 +7344,6 @@
             }
           }
         },
-        "summary": "CreateJackpotTemplate defines a reusable jackpot template. Requires an\nIdempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -7419,7 +7421,6 @@
             }
           }
         },
-        "summary": "PublishJackpot creates and publishes a jackpot round from a template.\nRequires an Idempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -7497,7 +7498,6 @@
             }
           }
         },
-        "summary": "RecordJackpotDraw records the winning outcome for a game in a jackpot round.\nRequires an Idempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]
@@ -7601,7 +7601,6 @@
             }
           }
         },
-        "summary": "FinalizeJackpot settles a jackpot round once all draws are recorded.\nRequires an Idempotency-Key header (8 to 128 printable ASCII characters).",
         "tags": [
           "sportsbook.v1.SportsbookAdminService"
         ]

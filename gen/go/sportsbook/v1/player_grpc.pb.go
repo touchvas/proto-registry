@@ -27,16 +27,17 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SportsbookPlayerService_GetJackpotEntry_FullMethodName  = "/sportsbook.v1.SportsbookPlayerService/GetJackpotEntry"
-	SportsbookPlayerService_EnterJackpot_FullMethodName     = "/sportsbook.v1.SportsbookPlayerService/EnterJackpot"
-	SportsbookPlayerService_GetJackpot_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/GetJackpot"
-	SportsbookPlayerService_ListJackpots_FullMethodName     = "/sportsbook.v1.SportsbookPlayerService/ListJackpots"
-	SportsbookPlayerService_ListCodeHubBets_FullMethodName  = "/sportsbook.v1.SportsbookPlayerService/ListCodeHubBets"
-	SportsbookPlayerService_PlaceBet_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/PlaceBet"
-	SportsbookPlayerService_ListBets_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/ListBets"
-	SportsbookPlayerService_GetBetslip_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/GetBetslip"
-	SportsbookPlayerService_GetOddsStatus_FullMethodName    = "/sportsbook.v1.SportsbookPlayerService/GetOddsStatus"
-	SportsbookPlayerService_GetSharedBetslip_FullMethodName = "/sportsbook.v1.SportsbookPlayerService/GetSharedBetslip"
+	SportsbookPlayerService_ListJackpotEntries_FullMethodName = "/sportsbook.v1.SportsbookPlayerService/ListJackpotEntries"
+	SportsbookPlayerService_GetJackpotEntry_FullMethodName    = "/sportsbook.v1.SportsbookPlayerService/GetJackpotEntry"
+	SportsbookPlayerService_EnterJackpot_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/EnterJackpot"
+	SportsbookPlayerService_GetJackpot_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/GetJackpot"
+	SportsbookPlayerService_ListJackpots_FullMethodName       = "/sportsbook.v1.SportsbookPlayerService/ListJackpots"
+	SportsbookPlayerService_ListCodeHubBets_FullMethodName    = "/sportsbook.v1.SportsbookPlayerService/ListCodeHubBets"
+	SportsbookPlayerService_PlaceBet_FullMethodName           = "/sportsbook.v1.SportsbookPlayerService/PlaceBet"
+	SportsbookPlayerService_ListBets_FullMethodName           = "/sportsbook.v1.SportsbookPlayerService/ListBets"
+	SportsbookPlayerService_GetBetslip_FullMethodName         = "/sportsbook.v1.SportsbookPlayerService/GetBetslip"
+	SportsbookPlayerService_GetOddsStatus_FullMethodName      = "/sportsbook.v1.SportsbookPlayerService/GetOddsStatus"
+	SportsbookPlayerService_GetSharedBetslip_FullMethodName   = "/sportsbook.v1.SportsbookPlayerService/GetSharedBetslip"
 )
 
 // SportsbookPlayerServiceClient is the client API for SportsbookPlayerService service.
@@ -45,10 +46,15 @@ const (
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceClient interface {
+	// ListJackpotEntries returns the authenticated player's history, newest first,
+	// including entries from closed and settled rounds. Requires authorization metadata.
+	// round_id and outcome are optional filters. page defaults to 1, per_page to 20 (max 100).
+	ListJackpotEntries(ctx context.Context, in *ListPlayerJackpotEntriesRequest, opts ...grpc.CallOption) (*ListPlayerJackpotEntriesResponse, error)
 	GetJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
-	// EnterJackpot submits a player's picks for an open jackpot round. Requires
-	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
-	// characters).
+	// EnterJackpot requires authorization and idempotency-key gRPC metadata.
+	// Through the HTTP gateway send Authorization and Idempotency-Key headers.
+	// The key is 8-128 printable ASCII characters. Reuse it for retries of one entry.
+	// picks[].game_id is games[].id from GetJackpot, not the upstream event_id.
 	EnterJackpot(ctx context.Context, in *EnterJackpotRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error)
 	GetJackpot(ctx context.Context, in *GetJackpotRequest, opts ...grpc.CallOption) (*JackpotRoundResponse, error)
 	ListJackpots(ctx context.Context, in *ListJackpotsRequest, opts ...grpc.CallOption) (*JackpotRoundsResponse, error)
@@ -56,6 +62,9 @@ type SportsbookPlayerServiceClient interface {
 	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
 	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
 	// ASCII characters). Both modes return a share code on success.
+	// Signed ComboBet uses is_combo=true, fixture_id, signature_token and offered_price.
+	// Supply at least two unique same-fixture selections. A verified combined quote
+	// determines total odds. A shared ComboBet requires a fresh quote for the player.
 	PlaceBet(ctx context.Context, in *PlaceBetRequest, opts ...grpc.CallOption) (*PlaceBetResponse, error)
 	// ListBets returns a page of the player's bets, newest first, filtered by placement or
 	// settlement status.
@@ -73,6 +82,16 @@ type sportsbookPlayerServiceClient struct {
 
 func NewSportsbookPlayerServiceClient(cc grpc.ClientConnInterface) SportsbookPlayerServiceClient {
 	return &sportsbookPlayerServiceClient{cc}
+}
+
+func (c *sportsbookPlayerServiceClient) ListJackpotEntries(ctx context.Context, in *ListPlayerJackpotEntriesRequest, opts ...grpc.CallOption) (*ListPlayerJackpotEntriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPlayerJackpotEntriesResponse)
+	err := c.cc.Invoke(ctx, SportsbookPlayerService_ListJackpotEntries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sportsbookPlayerServiceClient) GetJackpotEntry(ctx context.Context, in *GetJackpotEntryRequest, opts ...grpc.CallOption) (*JackpotEntryResponse, error) {
@@ -181,10 +200,15 @@ func (c *sportsbookPlayerServiceClient) GetSharedBetslip(ctx context.Context, in
 //
 // SportsbookPlayerService places a player's bets and lists them.
 type SportsbookPlayerServiceServer interface {
+	// ListJackpotEntries returns the authenticated player's history, newest first,
+	// including entries from closed and settled rounds. Requires authorization metadata.
+	// round_id and outcome are optional filters. page defaults to 1, per_page to 20 (max 100).
+	ListJackpotEntries(context.Context, *ListPlayerJackpotEntriesRequest) (*ListPlayerJackpotEntriesResponse, error)
 	GetJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error)
-	// EnterJackpot submits a player's picks for an open jackpot round. Requires
-	// authorization and an Idempotency-Key header (8 to 128 printable ASCII
-	// characters).
+	// EnterJackpot requires authorization and idempotency-key gRPC metadata.
+	// Through the HTTP gateway send Authorization and Idempotency-Key headers.
+	// The key is 8-128 printable ASCII characters. Reuse it for retries of one entry.
+	// picks[].game_id is games[].id from GetJackpot, not the upstream event_id.
 	EnterJackpot(context.Context, *EnterJackpotRequest) (*JackpotEntryResponse, error)
 	GetJackpot(context.Context, *GetJackpotRequest) (*JackpotRoundResponse, error)
 	ListJackpots(context.Context, *ListJackpotsRequest) (*JackpotRoundsResponse, error)
@@ -192,6 +216,9 @@ type SportsbookPlayerServiceServer interface {
 	// PlaceBet books an unfunded slip when book_bet is true. Cash bets require
 	// authorization, a stake, and an Idempotency-Key header (8 to 128 printable
 	// ASCII characters). Both modes return a share code on success.
+	// Signed ComboBet uses is_combo=true, fixture_id, signature_token and offered_price.
+	// Supply at least two unique same-fixture selections. A verified combined quote
+	// determines total odds. A shared ComboBet requires a fresh quote for the player.
 	PlaceBet(context.Context, *PlaceBetRequest) (*PlaceBetResponse, error)
 	// ListBets returns a page of the player's bets, newest first, filtered by placement or
 	// settlement status.
@@ -211,6 +238,9 @@ type SportsbookPlayerServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSportsbookPlayerServiceServer struct{}
 
+func (UnimplementedSportsbookPlayerServiceServer) ListJackpotEntries(context.Context, *ListPlayerJackpotEntriesRequest) (*ListPlayerJackpotEntriesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListJackpotEntries not implemented")
+}
 func (UnimplementedSportsbookPlayerServiceServer) GetJackpotEntry(context.Context, *GetJackpotEntryRequest) (*JackpotEntryResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetJackpotEntry not implemented")
 }
@@ -261,6 +291,24 @@ func RegisterSportsbookPlayerServiceServer(s grpc.ServiceRegistrar, srv Sportsbo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SportsbookPlayerService_ServiceDesc, srv)
+}
+
+func _SportsbookPlayerService_ListJackpotEntries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPlayerJackpotEntriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SportsbookPlayerServiceServer).ListJackpotEntries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SportsbookPlayerService_ListJackpotEntries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SportsbookPlayerServiceServer).ListJackpotEntries(ctx, req.(*ListPlayerJackpotEntriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SportsbookPlayerService_GetJackpotEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -450,6 +498,10 @@ var SportsbookPlayerService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "sportsbook.v1.SportsbookPlayerService",
 	HandlerType: (*SportsbookPlayerServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListJackpotEntries",
+			Handler:    _SportsbookPlayerService_ListJackpotEntries_Handler,
+		},
 		{
 			MethodName: "GetJackpotEntry",
 			Handler:    _SportsbookPlayerService_GetJackpotEntry_Handler,
